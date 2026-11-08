@@ -142,8 +142,7 @@ final class GymRankUITests: XCTestCase {
         XCTAssertTrue(guardar.isEnabled, "o Guardar esta desactivado (falta nome ou exercicio)")
         guardar.tap()
 
-        let cartao = app.staticTexts.containing(
-            NSPredicate(format: "label CONTAINS[c] %@", "eito")).firstMatch
+        let cartao = app.buttons["cartaoRotina"].firstMatch
         XCTAssertTrue(cartao.waitForExistence(timeout: 8), "a rotina nao apareceu na lista")
         cartao.tap()
 

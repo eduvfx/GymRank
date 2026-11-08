@@ -43,6 +43,7 @@ struct RoutinesView: View {
                             cartao(rotina)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityIdentifier("cartaoRotina")
                     }
                 }
                 .padding(16)
