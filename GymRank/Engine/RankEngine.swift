@@ -260,6 +260,21 @@ enum RankEngine {
     }
 
     /// 1RM estimado por Epley: peso × (1 + reps/30).
+    static let ancorasPercentil: [(indice: Int, percentil: Double)] = [
+        (0, 0), (3, 5), (6, 20), (9, 35), (12, 50), (15, 65), (18, 80), (21, 95)
+    ]
+
+    static func percentil(for position: RankPosition, progress: Double) -> Int {
+        let valor = Double(position.index) + min(1, max(0, progress))
+        if position.isOlympia { return min(99, 95 + Int(4 * min(1, max(0, progress)))) }
+        guard let seguinte = ancorasPercentil.first(where: { Double($0.indice) > valor }) else { return 95 }
+        let anterior = ancorasPercentil.last(where: { Double($0.indice) <= valor }) ?? (0, 0)
+        let passo = Double(seguinte.indice - anterior.indice)
+        let fracao = passo > 0 ? (valor - Double(anterior.indice)) / passo : 0
+        let total = anterior.percentil + fracao * (seguinte.percentil - anterior.percentil)
+        return min(99, max(0, Int(total.rounded())))
+    }
+
     static func oneRepMax(pesoKg: Double, reps: Int) -> Double {
         guard reps > 0 else { return 0 }
         if reps == 1 { return pesoKg }

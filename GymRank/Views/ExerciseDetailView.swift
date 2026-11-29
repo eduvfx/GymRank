@@ -77,6 +77,9 @@ struct ExerciseDetailView: View {
             Text(linha1RM(meu))
                 .font(.caption)
                 .foregroundStyle(Color.gymMuted)
+            Text("Mais forte do que \(RankEngine.percentil(for: meu.position, progress: meu.progress))% dos praticantes")
+                .font(.caption2)
+                .foregroundStyle(Color.gymMuted)
             if meu.position.isOlympia {
                 Text("\(meu.olympiaPoints) pontos · sistema sem tecto")
                     .font(.system(size: 12, weight: .bold))

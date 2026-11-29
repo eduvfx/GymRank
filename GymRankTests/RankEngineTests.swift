@@ -144,4 +144,16 @@ final class RankEngineTests: XCTestCase {
         XCTAssertTrue(RankEngine.position(forScore: 99).isOlympia)
         XCTAssertGreaterThan(RankEngine.aggregatePoints(forScore: 23), 1000)
     }
+
+    func testPercentilCresceAoLongoDaEscada() {
+        let inicio = RankEngine.percentil(for: RankPosition.from(index: 0), progress: 0)
+        let diamante = RankEngine.percentil(for: RankPosition.from(index: 12), progress: 0)
+        let tita = RankEngine.percentil(for: RankPosition.from(index: 18), progress: 0)
+        let olympia = RankEngine.percentil(for: RankPosition(rank: .olympia, division: 1), progress: 1)
+        XCTAssertEqual(inicio, 0)
+        XCTAssertEqual(diamante, 50)
+        XCTAssertEqual(tita, 80)
+        XCTAssertGreaterThanOrEqual(olympia, 95)
+        XCTAssertLessThanOrEqual(olympia, 99)
+    }
 }
