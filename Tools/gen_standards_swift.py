@@ -15,9 +15,12 @@ OUT = os.path.join(ROOT, 'GymRank', 'Engine', 'StandardsData.swift')
 d = json.load(open(DATA, encoding='utf-8'))
 
 # ordem fixa das partes do corpo (taxonomia usada na app)
-PARTS = ['Chest', 'Back', 'Shoulders', 'Biceps', 'Triceps', 'Legs', 'Calves', 'Core']
-PT = {'Chest': 'Peito', 'Back': 'Costas', 'Shoulders': 'Ombros', 'Biceps': 'Bíceps',
-      'Triceps': 'Tríceps', 'Legs': 'Pernas', 'Calves': 'Gémeos', 'Core': 'Core'}
+PARTS = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs', 'Calves', 'Core']
+PT = {'Chest': 'Peito', 'Back': 'Costas', 'Shoulders': 'Ombros', 'Arms': 'Braços',
+      'Legs': 'Pernas', 'Calves': 'Gémeos', 'Core': 'Core'}
+PARTE_SWIFT = {'Chest': 'chest', 'Back': 'back', 'Shoulders': 'shoulders', 'Biceps': 'arms',
+               'Triceps': 'arms', 'Forearm': 'arms', 'Arms': 'arms', 'Legs': 'legs',
+               'Calves': 'calves', 'Core': 'core'}
 
 rows = []
 def _ordem(kv):
@@ -68,10 +71,8 @@ lines.append('    static let all: [StandardEntry] = [')
 for r in rows:
     ms = ', '.join(f'{x:.0f}' for x in r['m'])
     fs = ', '.join(f'{x:.0f}' for x in r['f'])
-    nota = ''  # marca os limiares femininos estimados (ver Tools/standards.json)
-    if r.get('fem_estimado'):
-        nota = '  // limiares femininos estimados (ver Tools/standards.json)'
-    lines.append(f'        StandardEntry(id: "{r["id"]}", nome: "{r["nome"]}", parte: .{r["parte"].lower()}, '
+    nota = ''
+    lines.append(f'        StandardEntry(id: "{r["id"]}", nome: "{r["nome"]}", parte: .{PARTE_SWIFT.get(r["parte"], r["parte"].lower())}, '
                  f'exp: {r["exp"]:.3f},\n'
                  f'                      male: [{ms}],\n'
                  f'                      female: [{fs}]),{nota}')

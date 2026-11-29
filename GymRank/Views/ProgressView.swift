@@ -92,7 +92,7 @@ struct ProgressTabView: View {
                                 Text("\(pts) pontos no Olympia").font(.caption2)
                                     .foregroundStyle(summary.overallPosition?.rank.color ?? Color.gymMuted)
                             }
-                            Text("Média das oito partes do corpo com registos.")
+                            Text("Média das sete partes do corpo com registos.")
                                 .font(.caption2).foregroundStyle(Color.gymMuted)
                         }
                     }

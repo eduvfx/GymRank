@@ -22,30 +22,19 @@ enum Sex: String, Codable, CaseIterable, Identifiable {
 }
 
 enum BodyPart: String, Codable, CaseIterable, Identifiable {
-    case chest, back, shoulders, biceps, triceps, legs, calves, core
+    case chest, back, shoulders, arms, legs, calves, core
+
     var id: String { rawValue }
+
     var nome: String {
         switch self {
         case .chest: return "Peito"
         case .back: return "Costas"
         case .shoulders: return "Ombros"
-        case .biceps: return "Bíceps"
-        case .triceps: return "Tríceps"
+        case .arms: return "Braços"
         case .legs: return "Pernas"
         case .calves: return "Gémeos"
         case .core: return "Core"
-        }
-    }
-    var icon: String {
-        switch self {
-        case .chest: return "figure.strengthtraining.traditional"
-        case .back: return "figure.rower"
-        case .shoulders: return "figure.arms.open"
-        case .biceps: return "figure.strengthtraining.functional"
-        case .triceps: return "figure.cooldown"
-        case .legs: return "figure.step.training"
-        case .calves: return "figure.walk"
-        case .core: return "figure.core.training"
         }
     }
 }

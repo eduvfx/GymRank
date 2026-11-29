@@ -40,7 +40,7 @@ APP_SOURCES = [
     'Views/LogWorkoutView.swift', 'Views/HistoryView.swift', 'Views/ProgressView.swift',
     'Views/RanksView.swift', 'Views/ProfileView.swift',
     'Views/RoutinesView.swift', 'Views/RoutineDetailView.swift',
-    'Views/ActiveWorkoutView.swift', 'Views/PhotoExerciseView.swift',
+    'Views/ActiveWorkoutView.swift', 'Views/PhotoExerciseView.swift', 'Views/BodyPartIcon.swift',
 ]
 
 print('== 1. ficheiros ==')
