@@ -34,7 +34,7 @@ enum BodyPart: String, Codable, CaseIterable, Identifiable {
         case .arms: return "Braços"
         case .legs: return "Pernas"
         case .calves: return "Gémeos"
-        case .core: return "Core"
+        case .core: return "Abdominais"
         }
     }
 }

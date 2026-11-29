@@ -76,8 +76,8 @@ struct DashboardView: View {
                             BodyPartView(profile: profile, part: part.part)
                         } label: {
                             HStack(spacing: 12) {
-                                BodyPartIcon(parte: part.part, size: 24)
-                                    .frame(width: 26)
+                                BodyPartIcon(parte: part.part, size: 26)
+                                    .frame(width: 30)
                                 VStack(alignment: .leading, spacing: 3) {
                                     Text(part.part.nome)
                                         .font(.system(size: 14, weight: .semibold))
