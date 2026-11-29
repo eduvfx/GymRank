@@ -142,6 +142,10 @@ check(len(fotos) == 46, f'fotos de exercicio no catalogo ({len(fotos)}/46)')
 check('fotosExercicio' in views['Views/ExerciseDetailView.swift'], 'detalhe do exercicio mostra as fotos')
 check('var simbolo' in engine_text, 'cada rank tem simbolo proprio')
 check('struct RankIcone' in views['Views/Theme.swift'], 'existe a vista do icone de rank')
+icones_rank = [d for d in os.listdir(os.path.join(ROOT, 'GymRank', 'Assets.xcassets')) if d.startswith('rank-')]
+check(len(icones_rank) == 8, f'oito imagens de rank no catalogo ({len(icones_rank)}/8)')
+check('Image("rank-' in views['Views/Theme.swift'], 'icone de rank vem do catalogo')
+
 check('RankIcone(rank: rank' in views['Views/RanksView.swift'], 'lista dos ranks usa os icones')
 
 

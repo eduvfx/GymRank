@@ -35,8 +35,11 @@ struct RankIcone: View {
     var size: CGFloat = 24
 
     var body: some View {
-        Image(systemName: rank.simbolo)
-            .font(.system(size: size * 0.5, weight: .bold))
+        Image("rank-\(rank.chave)")
+            .renderingMode(.template)
+            .resizable()
+            .scaledToFit()
+            .frame(width: size * 0.56, height: size * 0.56)
             .foregroundStyle(rank.color)
             .frame(width: size, height: size)
             .background(Circle().fill(rank.color.opacity(0.16)))
@@ -51,8 +54,11 @@ struct RankBadge: View {
 
     var body: some View {
         HStack(spacing: 5) {
-            Image(systemName: position.rank.simbolo)
-                .font(.system(size: compact ? 8 : 10, weight: .bold))
+            Image("rank-\(position.rank.chave)")
+                .renderingMode(.template)
+                .resizable()
+                .scaledToFit()
+                .frame(width: compact ? 9 : 11, height: compact ? 9 : 11)
             Text(position.nome.uppercased())
                 .font(.system(size: compact ? 8.5 : 11, weight: .heavy, design: .rounded))
                 .kerning(0.5)
