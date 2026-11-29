@@ -72,7 +72,7 @@ final class GymRankUITests: XCTestCase {
         _ = app.navigationBars["Calculadora de rank"].waitForExistence(timeout: 8)
         app.buttons["guardarRank"].tap()
 
-        // Painel → Peito → Bench Press
+        app.tabBars.buttons["Painel"].tap()
         let peito = app.staticTexts["Peito"]
         XCTAssertTrue(peito.waitForExistence(timeout: 8))
         peito.tap()
@@ -166,9 +166,10 @@ final class GymRankUITests: XCTestCase {
         app.buttons["abrirCalculadora"].tap()
         XCTAssertTrue(app.navigationBars["Calculadora de rank"].waitForExistence(timeout: 8),
                       "nao abriu a calculadora de rank")
-        XCTAssertTrue(app.otherElements["resultadoRank"].waitForExistence(timeout: 6)
-                      || app.staticTexts["Rank calculado"].exists,
-                      "a calculadora devia mostrar o rank calculado")
+        let umRM = app.staticTexts.containing(
+            NSPredicate(format: "label CONTAINS[c] %@", "kg")).firstMatch
+        XCTAssertTrue(umRM.waitForExistence(timeout: 6),
+                      "a calculadora devia mostrar o 1RM calculado")
 
         let descartar = app.buttons["descartarRank"]
         XCTAssertTrue(descartar.waitForExistence(timeout: 5), "faltou a opcao de nao guardar")
