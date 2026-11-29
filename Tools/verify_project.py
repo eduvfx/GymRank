@@ -50,6 +50,9 @@ for rel in APP_SOURCES:
 check(os.path.isfile(os.path.join(ROOT, 'GymRankTests', 'RankEngineTests.swift')), 'existe GymRankTests/RankEngineTests.swift')
 check(os.path.isfile(os.path.join(ROOT, 'GymRankTests', 'SessionTests.swift')), 'existe GymRankTests/SessionTests.swift')
 check(os.path.isfile(os.path.join(ROOT, 'GymRankUITests', 'GymRankUITests.swift')), 'existe GymRankUITests/GymRankUITests.swift')
+for chave in ['chest', 'back', 'shoulders', 'arms', 'legs', 'calves', 'core']:
+    check(os.path.isfile(os.path.join(ROOT, 'GymRank', 'Assets.xcassets', f'parte-{chave}.imageset', 'Contents.json')),
+          f'icone parte-{chave}')
 for asset in ['Contents.json', 'AppIcon.appiconset/Contents.json', 'AccentColor.colorset/Contents.json']:
     check(os.path.isfile(os.path.join(ROOT, 'GymRank', 'Assets.xcassets', asset)), f'asset {asset}')
 check(os.path.isfile(PBX), 'existe project.pbxproj')
