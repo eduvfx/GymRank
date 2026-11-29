@@ -55,9 +55,12 @@ final class GymRankUITests: XCTestCase {
                       "não abriu a calculadora de rank")
         shot("03-calculadora-rank")
 
-        let guardar = app.buttons["guardarRank"]
-        XCTAssertTrue(guardar.waitForExistence(timeout: 5))
-        guardar.tap()
+        let interruptor = app.switches["switchGuardarRank"]
+        XCTAssertTrue(interruptor.waitForExistence(timeout: 5))
+        if (interruptor.value as? String) == "0" { interruptor.tap() }
+        let calcular = app.buttons["botaoCalcular"]
+        XCTAssertTrue(calcular.waitForExistence(timeout: 5))
+        calcular.tap()
 
         app.tabBars.buttons["Histórico"].tap()
         XCTAssertTrue(app.navigationBars["Histórico"].waitForExistence(timeout: 8))
@@ -70,7 +73,7 @@ final class GymRankUITests: XCTestCase {
 
         app.buttons["abrirCalculadora"].tap()
         _ = app.navigationBars["Calculadora de rank"].waitForExistence(timeout: 8)
-        app.buttons["guardarRank"].tap()
+        app.buttons["botaoCalcular"].tap()
 
         app.tabBars.buttons["Painel"].tap()
         let peito = app.staticTexts["Peito"]
@@ -166,24 +169,31 @@ final class GymRankUITests: XCTestCase {
         app.buttons["abrirCalculadora"].tap()
         XCTAssertTrue(app.navigationBars["Calculadora de rank"].waitForExistence(timeout: 8),
                       "nao abriu a calculadora de rank")
+
+        let interruptor = app.switches["switchGuardarRank"]
+        XCTAssertTrue(interruptor.waitForExistence(timeout: 6), "faltou o interruptor de guardar")
+        if (interruptor.value as? String) == "1" { interruptor.tap() }
+
+        let calcular = app.buttons["botaoCalcular"]
+        XCTAssertTrue(calcular.waitForExistence(timeout: 5), "faltou o botao Calcular")
+        calcular.tap()
+
+        let soCalculado = app.staticTexts.containing(
+            NSPredicate(format: "label CONTAINS[c] %@", "Só calculado")).firstMatch
+        XCTAssertTrue(soCalculado.waitForExistence(timeout: 6),
+                      "com o interruptor desligado devia dizer que nao guardou")
+
         let umRM = app.staticTexts.containing(
             NSPredicate(format: "label CONTAINS[c] %@", "kg")).firstMatch
         XCTAssertTrue(umRM.waitForExistence(timeout: 6),
-                      "a calculadora devia mostrar o 1RM calculado")
+                      "a calculadora devia mostrar o 1RM")
 
-        let descartar = app.buttons["descartarRank"]
-        XCTAssertTrue(descartar.waitForExistence(timeout: 5), "faltou a opcao de nao guardar")
-        descartar.tap()
-        let naoGuardado = app.staticTexts.containing(
-            NSPredicate(format: "label CONTAINS[c] %@", "Não guardado")).firstMatch
-        XCTAssertTrue(naoGuardado.waitForExistence(timeout: 5),
-                      "ao recusar devia dizer que nada foi guardado")
-
-        app.buttons["guardarRank"].tap()
+        interruptor.tap()
+        calcular.tap()
         let guardado = app.staticTexts.containing(
             NSPredicate(format: "label CONTAINS[c] %@", "Rank guardado")).firstMatch
-        XCTAssertTrue(guardado.waitForExistence(timeout: 5),
-                      "ao aceitar devia confirmar que o rank ficou guardado")
+        XCTAssertTrue(guardado.waitForExistence(timeout: 6),
+                      "com o interruptor ligado devia confirmar que guardou")
 
         app.tabBars.buttons["Histórico"].tap()
         XCTAssertTrue(app.navigationBars["Histórico"].waitForExistence(timeout: 8))

@@ -131,8 +131,9 @@ check('RankPosition.total' in views['Views/ExerciseDetailView.swift'], 'a escada
 check('ForEach(0..<RankPosition.total' in views['Views/ExerciseDetailView.swift'], 'laco sobre os 22 niveis')
 check('olympiaPoints' in views['Views/ExerciseDetailView.swift'], 'o detalhe mostra os pontos do Olympia')
 check('RankEngine.thresholds' in views['Views/CalculadoraRankView.swift'], 'registo calcula o rank ao vivo')
-check('guardarRank' in views['Views/CalculadoraRankView.swift'], 'calculadora pergunta se guarda')
-check('descartarRank' in views['Views/CalculadoraRankView.swift'], 'calculadora permite nao guardar')
+check('switchGuardarRank' in views['Views/CalculadoraRankView.swift'], 'calculadora tem interruptor de guardar')
+check('botaoCalcular' in views['Views/CalculadoraRankView.swift'], 'calculadora tem botao Calcular')
+check('Só calculado' in views['Views/CalculadoraRankView.swift'], 'sem guardar explica o que aconteceu')
 check('Calculadora de rank' in views['Views/CalculadoraRankView.swift'], 'ecra chama-se calculadora de rank')
 check('CalculadoraRankView' in views['Views/DashboardView.swift'], 'painel abre a calculadora')
 fotos = [d for d in os.listdir(os.path.join(ROOT, 'GymRank', 'Assets.xcassets')) if d.startswith('exercicio-')]

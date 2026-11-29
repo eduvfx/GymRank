@@ -11,6 +11,8 @@ struct CalculadoraRankView: View {
     @State private var selecionado = ""
     @State private var peso: Double = 60
     @State private var reps: Int = 5
+    @State private var guardarRank = false
+    @State private var calculado = false
     @State private var mensagem: String?
 
     private var comStandard: [Exercise] {
@@ -54,8 +56,10 @@ struct CalculadoraRankView: View {
                     campoExercicio
                     campoPeso
                     campoReps
-                    cartaoResultado
-                    cartaoGuardar
+                    cartaoAcao
+                    if calculado {
+                        cartaoResultado
+                    }
                 }
                 .padding(16)
             }
@@ -63,6 +67,9 @@ struct CalculadoraRankView: View {
         .navigationTitle("Calculadora de rank")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear(perform: preparar)
+        .onChange(of: selecionado) { _, _ in calculado = false }
+        .onChange(of: peso) { _, _ in calculado = false }
+        .onChange(of: reps) { _, _ in calculado = false }
     }
 
     private var campoExercicio: some View {
@@ -108,6 +115,45 @@ struct CalculadoraRankView: View {
         }
     }
 
+    private var cartaoAcao: some View {
+        GymCard {
+            VStack(alignment: .leading, spacing: 12) {
+                Toggle(isOn: $guardarRank) {
+                    Text("Guardar rank")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(.white)
+                }
+                .tint(Color.gymAccent)
+                .accessibilityIdentifier("switchGuardarRank")
+                botaoCalcular
+                textoMensagem
+            }
+        }
+    }
+
+    private var botaoCalcular: some View {
+        Button(action: calcular) {
+            Text("Calcular")
+                .font(.system(size: 16, weight: .bold))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 13)
+                .background(RoundedRectangle(cornerRadius: 14).fill(Color.gymAccent))
+                .foregroundStyle(.white)
+        }
+        .disabled(exercicio == nil)
+        .accessibilityIdentifier("botaoCalcular")
+    }
+
+    @ViewBuilder
+    private var textoMensagem: some View {
+        if let mensagem {
+            Text(mensagem)
+                .font(.caption2)
+                .foregroundStyle(Color.gymMuted)
+                .accessibilityIdentifier("mensagemCalculadora")
+        }
+    }
+
     private var cartaoResultado: some View {
         GymCard {
             VStack(alignment: .leading, spacing: 8) {
@@ -147,57 +193,25 @@ struct CalculadoraRankView: View {
             .foregroundStyle(Color.gymMuted)
     }
 
-    private var cartaoGuardar: some View {
-        GymCard {
-            VStack(alignment: .leading, spacing: 10) {
-                SectionTitle(text: "Queres guardar este rank?")
-                botaoGuardar
-                botaoDescartar
-                textoMensagem
-            }
-        }
-    }
-
-    private var botaoGuardar: some View {
-        Button(action: guardar) {
-            Text("Guardar rank")
-                .font(.system(size: 16, weight: .bold))
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 13)
-                .background(RoundedRectangle(cornerRadius: 14).fill(Color.gymAccent))
-                .foregroundStyle(.white)
-        }
-        .disabled(exercicio == nil)
-        .accessibilityIdentifier("guardarRank")
-    }
-
-    private var botaoDescartar: some View {
-        Button(action: descartar) {
-            Text("Não guardar")
-                .font(.system(size: 15, weight: .semibold))
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 12)
-                .background(RoundedRectangle(cornerRadius: 14).stroke(Color.gymLine, lineWidth: 1))
-                .foregroundStyle(Color.gymMuted)
-        }
-        .accessibilityIdentifier("descartarRank")
-    }
-
-    @ViewBuilder
-    private var textoMensagem: some View {
-        if let mensagem {
-            Text(mensagem)
-                .font(.caption2)
-                .foregroundStyle(Color.gymMuted)
-                .accessibilityIdentifier("mensagemCalculadora")
-        }
-    }
-
     private func preparar() {
         if let preselect {
             selecionado = preselect.standardID
         } else if selecionado.isEmpty, let first = comStandard.first?.standardID {
             selecionado = first
+        }
+    }
+
+    private func calcular() {
+        guard exercicio != nil, posicao != nil else {
+            mensagem = "Escolhe um exercício que tenha tabela de rank."
+            calculado = false
+            return
+        }
+        calculado = true
+        if guardarRank {
+            guardar()
+        } else {
+            mensagem = "Só calculado. O rank não foi guardado."
         }
     }
 
@@ -211,9 +225,5 @@ struct CalculadoraRankView: View {
                                   series: 1))
         try? context.save()
         mensagem = "Rank guardado. Já conta para o histórico e para o rank desta parte do corpo."
-    }
-
-    private func descartar() {
-        mensagem = "Não guardado. Podes ajustar o peso ou as repetições e calcular outra vez."
     }
 }
