@@ -18,7 +18,7 @@ struct RanksView: View {
                     VStack(spacing: 6) {
                         ForEach(Rank.allCases) { rank in
                             HStack(spacing: 10) {
-                                Circle().fill(rank.color).frame(width: 10, height: 10)
+                                RankIcone(rank: rank, size: 26)
                                 Text(rank.nome)
                                     .font(.system(size: 13, weight: .bold))
                                     .foregroundStyle(rank.color)

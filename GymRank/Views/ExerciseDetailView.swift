@@ -149,9 +149,7 @@ struct ExerciseDetailView: View {
         let atual = meu?.position == posicao
         let limite = limiares.cuts[index]
         return HStack(spacing: 8) {
-            Circle()
-                .fill(posicao.rank.color)
-                .frame(width: atual ? 10 : 7, height: atual ? 10 : 7)
+            RankIcone(rank: posicao.rank, size: atual ? 26 : 20)
             Text(posicao.nome)
                 .font(.system(size: 11.5, weight: atual ? .heavy : .regular))
                 .foregroundStyle(atual ? posicao.rank.color : .white)

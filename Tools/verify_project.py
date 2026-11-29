@@ -123,6 +123,7 @@ if os.path.isfile(data_json):
           'standards.json e StandardsData.swift concordam no numero de exercicios')
 
 print('== 5. vistas ==')
+engine_text = open(os.path.join(ROOT, 'GymRank', 'Engine', 'RankEngine.swift'), encoding='utf-8').read()
 views = {rel: read(os.path.join(ROOT, 'GymRank', rel)) for rel in APP_SOURCES if rel.startswith('Views/')}
 for rel, src in views.items():
     if 'RankBadge(' in src:
@@ -139,6 +140,10 @@ check('CalculadoraRankView' in views['Views/DashboardView.swift'], 'painel abre 
 fotos = [d for d in os.listdir(os.path.join(ROOT, 'GymRank', 'Assets.xcassets')) if d.startswith('exercicio-')]
 check(len(fotos) == 46, f'fotos de exercicio no catalogo ({len(fotos)}/46)')
 check('fotosExercicio' in views['Views/ExerciseDetailView.swift'], 'detalhe do exercicio mostra as fotos')
+check('var simbolo' in engine_text, 'cada rank tem simbolo proprio')
+check('struct RankIcone' in views['Views/Theme.swift'], 'existe a vista do icone de rank')
+check('RankIcone(rank: rank' in views['Views/RanksView.swift'], 'lista dos ranks usa os icones')
+
 
 check('@Query' in views['Views/HistoryView.swift'] and 'onDelete' in views['Views/HistoryView.swift'],
       'historico permite apagar (CRUD)')

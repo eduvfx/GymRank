@@ -30,20 +30,38 @@ extension Rank {
     var color: Color { Color(hex: hex) }
 }
 
-/// Selo da posição na escada (ex.: "DIAMANTE 2" ou "OLYMPIA").
+struct RankIcone: View {
+    let rank: Rank
+    var size: CGFloat = 24
+
+    var body: some View {
+        Image(systemName: rank.simbolo)
+            .font(.system(size: size * 0.5, weight: .bold))
+            .foregroundStyle(rank.color)
+            .frame(width: size, height: size)
+            .background(Circle().fill(rank.color.opacity(0.16)))
+            .overlay(Circle().stroke(rank.color.opacity(0.4), lineWidth: 1))
+            .accessibilityHidden(true)
+    }
+}
+
 struct RankBadge: View {
     let position: RankPosition
     var compact: Bool = false
 
     var body: some View {
-        Text(position.nome.uppercased())
-            .font(.system(size: compact ? 8.5 : 11, weight: .heavy, design: .rounded))
-            .kerning(0.5)
-            .foregroundStyle(position.rank.color)
-            .padding(.horizontal, compact ? 7 : 10)
-            .padding(.vertical, compact ? 2 : 4)
-            .background(Capsule().fill(position.rank.color.opacity(0.14)))
-            .overlay(Capsule().stroke(position.rank.color.opacity(0.45), lineWidth: 1))
+        HStack(spacing: 5) {
+            Image(systemName: position.rank.simbolo)
+                .font(.system(size: compact ? 8 : 10, weight: .bold))
+            Text(position.nome.uppercased())
+                .font(.system(size: compact ? 8.5 : 11, weight: .heavy, design: .rounded))
+                .kerning(0.5)
+        }
+        .foregroundStyle(position.rank.color)
+        .padding(.horizontal, compact ? 7 : 10)
+        .padding(.vertical, compact ? 2 : 4)
+        .background(Capsule().fill(position.rank.color.opacity(0.14)))
+        .overlay(Capsule().stroke(position.rank.color.opacity(0.45), lineWidth: 1))
     }
 }
 

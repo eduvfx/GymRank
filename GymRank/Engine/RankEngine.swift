@@ -65,6 +65,19 @@ enum Rank: Int, Codable, CaseIterable, Comparable, Identifiable {
         }
     }
 
+    var simbolo: String {
+        switch self {
+        case .bronze: return "medal.fill"
+        case .prata: return "seal.fill"
+        case .ouro: return "rosette"
+        case .platina: return "shield.lefthalf.filled"
+        case .diamante: return "diamond.fill"
+        case .campeao: return "trophy.fill"
+        case .tita: return "crown.fill"
+        case .olympia: return "flame.fill"
+        }
+    }
+
     var hex: String {
         switch self {
         case .bronze: return "CD7F32"
