@@ -7,7 +7,6 @@ struct CalculadoraRankView: View {
     let preselect: Exercise?
 
     @Environment(\.modelContext) private var context
-    @Environment(\.dismiss) private var dismiss
 
     @State private var selecionado = ""
     @State private var peso: Double = 60
@@ -40,125 +39,165 @@ struct CalculadoraRankView: View {
         return limiares.olympiaPoints(forUMRM: umRM)
     }
 
+    private var textoFalta: String? {
+        guard pontos == nil, let limiares else { return nil }
+        guard let next = limiares.kilosToNext(value: umRM) else { return nil }
+        let falta = String(format: "%.1f", next.falta)
+        return "Faltam \(falta) kg para \(next.next.nome)."
+    }
+
     var body: some View {
         ZStack {
             Color.gymBackground.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
-                    GymCard {
-                        VStack(alignment: .leading, spacing: 6) {
-                            SectionTitle(text: "Exercício")
-                            Picker("Exercício", selection: $selecionado) {
-                                ForEach(comStandard) { ex in
-                                    Text(ex.nome).tag(ex.standardID)
-                                }
-                            }
-                            .pickerStyle(.menu)
-                            .accessibilityIdentifier("pickerExercicio")
-                        }
-                    }
-
-                    GymCard {
-                        VStack(alignment: .leading, spacing: 10) {
-                            SectionTitle(text: "Peso levantado")
-                            Stepper(value: $peso, in: 0...500, step: 0.5) {
-                                Text(String(format: "%.1f kg", peso))
-                                    .font(.system(size: 18, weight: .bold))
-                                    .foregroundStyle(.white)
-                            }
-                            .accessibilityIdentifier("stepperPeso")
-                        }
-                    }
-
-                    GymCard {
-                        VStack(alignment: .leading, spacing: 10) {
-                            SectionTitle(text: "Repetições")
-                            Stepper(value: $reps, in: 1...30) {
-                                Text("\(reps)")
-                                    .font(.system(size: 18, weight: .bold))
-                                    .foregroundStyle(.white)
-                            }
-                            .accessibilityIdentifier("stepperReps")
-                        }
-                    }
-
-                    GymCard {
-                        VStack(alignment: .leading, spacing: 8) {
-                            SectionTitle(text: "Rank calculado")
-                            HStack(alignment: .firstTextBaseline) {
-                                Text(String(format: "%.1f kg", umRM))
-                                    .font(.system(size: 26, weight: .heavy, design: .rounded))
-                                    .foregroundStyle(.white)
-                                Spacer()
-                                if let posicao {
-                                    RankBadge(position: posicao)
-                                }
-                            }
-                            .accessibilityIdentifier("resultadoRank")
-                            if let pontos {
-                                Text("\(pontos) pontos no Olympia. A pontuação sobe sem tecto.")
-                                    .font(.caption2)
-                                    .foregroundStyle(Color.gymMuted)
-                            } else if let limiares, let posicao, let next = limiares.kilosToNext(value: umRM) {
-                                Text("Faltam \(String(format: "%.1f", next.falta)) kg para \(next.next.nome).")
-                                    .font(.caption2)
-                                    .foregroundStyle(Color.gymMuted)
-                            }
-                            Text("1RM = peso × (1 + repetições/30).")
-                                .font(.caption2)
-                                .foregroundStyle(Color.gymMuted)
-                        }
-                    }
-
-                    GymCard {
-                        VStack(alignment: .leading, spacing: 10) {
-                            SectionTitle(text: "Queres guardar este rank?")
-                            Button {
-                                guardar()
-                            } label: {
-                                Text("Guardar rank")
-                                    .font(.system(size: 16, weight: .bold))
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 13)
-                                    .background(RoundedRectangle(cornerRadius: 14).fill(Color.gymAccent))
-                                    .foregroundStyle(.white)
-                            }
-                            .disabled(exercicio == nil)
-                            .accessibilityIdentifier("guardarRank")
-
-                            Button {
-                                descartar()
-                            } label: {
-                                Text("Não guardar")
-                                    .font(.system(size: 15, weight: .semibold))
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 12)
-                                    .background(RoundedRectangle(cornerRadius: 14)
-                                        .stroke(Color.gymLine, lineWidth: 1))
-                                    .foregroundStyle(Color.gymMuted)
-                            }
-                            .accessibilityIdentifier("descartarRank")
-
-                            if let mensagem {
-                                Text(mensagem)
-                                    .font(.caption2)
-                                    .foregroundStyle(Color.gymMuted)
-                                    .accessibilityIdentifier("mensagemCalculadora")
-                            }
-                        }
-                    }
+                    campoExercicio
+                    campoPeso
+                    campoReps
+                    cartaoResultado
+                    cartaoGuardar
                 }
                 .padding(16)
             }
         }
         .navigationTitle("Calculadora de rank")
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear {
-            if let preselect {
-                selecionado = preselect.standardID
-            } else if selecionado.isEmpty, let first = comStandard.first?.standardID {
-                selecionado = first
+        .onAppear(perform: preparar)
+    }
+
+    private var campoExercicio: some View {
+        GymCard {
+            VStack(alignment: .leading, spacing: 6) {
+                SectionTitle(text: "Exercício")
+                Picker("Exercício", selection: $selecionado) {
+                    ForEach(comStandard) { ex in
+                        Text(ex.nome).tag(ex.standardID)
+                    }
+                }
+                .pickerStyle(.menu)
+                .accessibilityIdentifier("pickerExercicio")
             }
+        }
+    }
+
+    private var campoPeso: some View {
+        GymCard {
+            VStack(alignment: .leading, spacing: 10) {
+                SectionTitle(text: "Peso levantado")
+                Stepper(value: $peso, in: 0...500, step: 0.5) {
+                    Text(String(format: "%.1f kg", peso))
+                        .font(.system(size: 18, weight: .bold))
+                        .foregroundStyle(.white)
+                }
+                .accessibilityIdentifier("stepperPeso")
+            }
+        }
+    }
+
+    private var campoReps: some View {
+        GymCard {
+            VStack(alignment: .leading, spacing: 10) {
+                SectionTitle(text: "Repetições")
+                Stepper(value: $reps, in: 1...30) {
+                    Text("\(reps)")
+                        .font(.system(size: 18, weight: .bold))
+                        .foregroundStyle(.white)
+                }
+                .accessibilityIdentifier("stepperReps")
+            }
+        }
+    }
+
+    private var cartaoResultado: some View {
+        GymCard {
+            VStack(alignment: .leading, spacing: 8) {
+                SectionTitle(text: "Rank calculado")
+                linhaUmRM
+                textoDetalhe
+            }
+        }
+    }
+
+    private var linhaUmRM: some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text(String(format: "%.1f kg", umRM))
+                .font(.system(size: 26, weight: .heavy, design: .rounded))
+                .foregroundStyle(.white)
+            Spacer()
+            if let posicao {
+                RankBadge(position: posicao)
+            }
+        }
+        .accessibilityIdentifier("resultadoRank")
+    }
+
+    @ViewBuilder
+    private var textoDetalhe: some View {
+        if let pontos {
+            Text("\(pontos) pontos no Olympia. A pontuação sobe sem tecto.")
+                .font(.caption2)
+                .foregroundStyle(Color.gymMuted)
+        } else if let textoFalta {
+            Text(textoFalta)
+                .font(.caption2)
+                .foregroundStyle(Color.gymMuted)
+        }
+        Text("1RM = peso × (1 + repetições/30).")
+            .font(.caption2)
+            .foregroundStyle(Color.gymMuted)
+    }
+
+    private var cartaoGuardar: some View {
+        GymCard {
+            VStack(alignment: .leading, spacing: 10) {
+                SectionTitle(text: "Queres guardar este rank?")
+                botaoGuardar
+                botaoDescartar
+                textoMensagem
+            }
+        }
+    }
+
+    private var botaoGuardar: some View {
+        Button(action: guardar) {
+            Text("Guardar rank")
+                .font(.system(size: 16, weight: .bold))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 13)
+                .background(RoundedRectangle(cornerRadius: 14).fill(Color.gymAccent))
+                .foregroundStyle(.white)
+        }
+        .disabled(exercicio == nil)
+        .accessibilityIdentifier("guardarRank")
+    }
+
+    private var botaoDescartar: some View {
+        Button(action: descartar) {
+            Text("Não guardar")
+                .font(.system(size: 15, weight: .semibold))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 12)
+                .background(RoundedRectangle(cornerRadius: 14).stroke(Color.gymLine, lineWidth: 1))
+                .foregroundStyle(Color.gymMuted)
+        }
+        .accessibilityIdentifier("descartarRank")
+    }
+
+    @ViewBuilder
+    private var textoMensagem: some View {
+        if let mensagem {
+            Text(mensagem)
+                .font(.caption2)
+                .foregroundStyle(Color.gymMuted)
+                .accessibilityIdentifier("mensagemCalculadora")
+        }
+    }
+
+    private func preparar() {
+        if let preselect {
+            selecionado = preselect.standardID
+        } else if selecionado.isEmpty, let first = comStandard.first?.standardID {
+            selecionado = first
         }
     }
 
