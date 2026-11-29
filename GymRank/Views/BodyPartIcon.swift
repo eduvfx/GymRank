@@ -6,11 +6,9 @@ struct BodyPartIcon: View {
 
     var body: some View {
         Image("parte-\(parte.rawValue)")
-            .renderingMode(.template)
             .resizable()
             .scaledToFit()
             .frame(width: size, height: size)
-            .foregroundStyle(Color.gymAccent)
             .accessibilityHidden(true)
     }
 }

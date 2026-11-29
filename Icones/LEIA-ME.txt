@@ -1,0 +1,13 @@
+Poe aqui os ficheiros dos icones (SVG ou PNG), um por parte do corpo.
+O nome do ficheiro tem de comecar por uma destas palavras:
+
+  peito.svg        -> Peito
+  costas.svg       -> Costas
+  ombros.svg       -> Ombros
+  bracos.svg       -> Bracos
+  pernas.svg       -> Pernas
+  gemeos.svg       -> Gemeos
+  abdominais.svg   -> Abdominais
+
+Depois:  python Tools/importar_icones.py
+O script recolore para a cor da app, centra, gera 1x/2x/3x e actualiza Assets.xcassets.

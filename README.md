@@ -3,6 +3,12 @@
 App iOS nativa em Swift/SwiftUI para treinar no ginásio com um sistema de ranks. Projecto individual de
 **Desenvolvimento para Dispositivos Móveis** (MEI, ESTG/IPLeiria, 2026/2027).
 
+## Creditos
+
+Icones das partes do corpo: pack «Muscles», de Siwat V, via Flaticon
+(https://www.flaticon.com/packs/muscles-14228732). Licenca gratuita com atribuicao;
+as cores originais foram alteradas para a paleta da aplicacao.
+
 ## O que faz
 
 - **Perfil** com nome, idade, peso, altura, sexo e descanso padrão. Idade e peso são obrigatórios: os
