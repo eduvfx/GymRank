@@ -38,7 +38,8 @@ struct BodyPartIcon: View {
             case .chest:
                 pintar(bloco(0.36, 0.25, 0.28, 0.15), forte)
             case .back:
-                pintar(bloco(0.36, 0.25, 0.28, 0.34), forte)
+                pintar(bloco(0.36, 0.25, 0.12, 0.32), forte)
+                pintar(bloco(0.52, 0.25, 0.12, 0.32), forte)
             case .shoulders:
                 pintar(Path(ellipseIn: CGRect(x: 0.28 * w, y: 0.19 * h, width: 0.13 * w, height: 0.12 * h)), forte)
                 pintar(Path(ellipseIn: CGRect(x: 0.59 * w, y: 0.19 * h, width: 0.13 * w, height: 0.12 * h)), forte)
