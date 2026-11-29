@@ -84,7 +84,7 @@ enum Rank: Int, Codable, CaseIterable, Comparable, Identifiable {
         case .prata: return "BFC7CE"
         case .ouro: return "F5C518"
         case .platina: return "8FE3E8"
-        case .diamante: return "3A66D0"
+        case .diamante: return "6C8FE6"
         case .campeao: return "CC6BE8"
         case .tita: return "FF6B4A"
         case .olympia: return "F2F4F8"
