@@ -135,6 +135,10 @@ check('guardarRank' in views['Views/CalculadoraRankView.swift'], 'calculadora pe
 check('descartarRank' in views['Views/CalculadoraRankView.swift'], 'calculadora permite nao guardar')
 check('Calculadora de rank' in views['Views/CalculadoraRankView.swift'], 'ecra chama-se calculadora de rank')
 check('CalculadoraRankView' in views['Views/DashboardView.swift'], 'painel abre a calculadora')
+fotos = [d for d in os.listdir(os.path.join(ROOT, 'GymRank', 'Assets.xcassets')) if d.startswith('exercicio-')]
+check(len(fotos) == 46, f'fotos de exercicio no catalogo ({len(fotos)}/46)')
+check('fotosExercicio' in views['Views/ExerciseDetailView.swift'], 'detalhe do exercicio mostra as fotos')
+
 check('@Query' in views['Views/HistoryView.swift'] and 'onDelete' in views['Views/HistoryView.swift'],
       'historico permite apagar (CRUD)')
 check('WgerClient' not in views['Views/ProfileView.swift'], 'sem cliente wger (catalogo so com exercicios com rank)')

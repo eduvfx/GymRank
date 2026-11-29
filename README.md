@@ -5,6 +5,10 @@ App iOS nativa em Swift/SwiftUI para treinar no ginásio com um sistema de ranks
 
 ## Creditos
 
+Fotografias dos exercicios: free-exercise-db (Unlicense, dominio publico),
+https://github.com/yuhonas/free-exercise-db.
+
+
 Icones das partes do corpo: pack «Muscles», de Siwat V, via Flaticon
 (https://www.flaticon.com/packs/muscles-14228732). Licenca gratuita com atribuicao;
 as cores originais foram alteradas para a paleta da aplicacao.
