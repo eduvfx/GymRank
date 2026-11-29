@@ -158,6 +158,5 @@ final class GymRankUITests: XCTestCase {
         XCTAssertTrue(app.buttons["adicionarPorFoto"].waitForExistence(timeout: 8),
                       "o treino devia permitir acrescentar exercicio por fotografia")
         shot("09-acrescentar-exercicio")
-        app.buttons["Fechar"].firstMatch.tap()
     }
 }

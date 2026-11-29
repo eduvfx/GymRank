@@ -70,7 +70,7 @@ struct RoutinesView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(rotina.nome)
                         .font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
-                    Text(meus.isEmpty ? "sem exercícios" : "\(meus.count) exercícios · \(series) séries")
+                    Text(meus.isEmpty ? "sem exercícios" : (meus.count == 1 ? "\(meus.count) exercício · \(series) séries" : "\(meus.count) exercícios · \(series) séries"))
                         .font(.caption).foregroundStyle(Color.gymMuted)
                     if !rotina.notas.isEmpty {
                         Text(rotina.notas).font(.caption2).foregroundStyle(Color.gymMuted).lineLimit(1)
