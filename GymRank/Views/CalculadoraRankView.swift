@@ -134,7 +134,7 @@ struct CalculadoraRankView: View {
                                     .frame(maxWidth: .infinity)
                                     .padding(.vertical, 12)
                                     .background(RoundedRectangle(cornerRadius: 14)
-                                        .stroke(Color.gymBorder, lineWidth: 1))
+                                        .stroke(Color.gymLine, lineWidth: 1))
                                     .foregroundStyle(Color.gymMuted)
                             }
                             .accessibilityIdentifier("descartarRank")
