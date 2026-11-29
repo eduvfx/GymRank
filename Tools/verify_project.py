@@ -37,7 +37,7 @@ APP_SOURCES = [
     'Models/Models.swift',
     'Views/Theme.swift', 'Views/RootView.swift', 'Views/OnboardingView.swift',
     'Views/DashboardView.swift', 'Views/BodyPartView.swift', 'Views/ExerciseDetailView.swift',
-    'Views/LogWorkoutView.swift', 'Views/HistoryView.swift', 'Views/ProgressView.swift',
+    'Views/CalculadoraRankView.swift', 'Views/HistoryView.swift', 'Views/ProgressView.swift',
     'Views/RanksView.swift', 'Views/ProfileView.swift',
     'Views/RoutinesView.swift', 'Views/RoutineDetailView.swift',
     'Views/ActiveWorkoutView.swift', 'Views/PhotoExerciseView.swift', 'Views/BodyPartIcon.swift',
@@ -130,7 +130,11 @@ for rel, src in views.items():
 check('RankPosition.total' in views['Views/ExerciseDetailView.swift'], 'a escada desenha os 22 niveis')
 check('ForEach(0..<RankPosition.total' in views['Views/ExerciseDetailView.swift'], 'laco sobre os 22 niveis')
 check('olympiaPoints' in views['Views/ExerciseDetailView.swift'], 'o detalhe mostra os pontos do Olympia')
-check('RankEngine.thresholds' in views['Views/LogWorkoutView.swift'], 'registo calcula o rank ao vivo')
+check('RankEngine.thresholds' in views['Views/CalculadoraRankView.swift'], 'registo calcula o rank ao vivo')
+check('guardarRank' in views['Views/CalculadoraRankView.swift'], 'calculadora pergunta se guarda')
+check('descartarRank' in views['Views/CalculadoraRankView.swift'], 'calculadora permite nao guardar')
+check('Calculadora de rank' in views['Views/CalculadoraRankView.swift'], 'ecra chama-se calculadora de rank')
+check('CalculadoraRankView' in views['Views/DashboardView.swift'], 'painel abre a calculadora')
 check('@Query' in views['Views/HistoryView.swift'] and 'onDelete' in views['Views/HistoryView.swift'],
       'historico permite apagar (CRUD)')
 check('WgerClient' not in views['Views/ProfileView.swift'], 'sem cliente wger (catalogo so com exercicios com rank)')

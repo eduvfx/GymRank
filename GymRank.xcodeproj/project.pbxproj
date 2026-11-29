@@ -20,7 +20,7 @@
 		BB000000000000000000003B /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000003A /* DashboardView.swift */; };
 		BB000000000000000000003D /* BodyPartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000003C /* BodyPartView.swift */; };
 		BB000000000000000000003F /* ExerciseDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000003E /* ExerciseDetailView.swift */; };
-		BB0000000000000000000041 /* LogWorkoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000040 /* LogWorkoutView.swift */; };
+		BB0000000000000000000041 /* CalculadoraRankView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000040 /* CalculadoraRankView.swift */; };
 		BB0000000000000000000043 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000042 /* HistoryView.swift */; };
 		BB0000000000000000000045 /* ProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000044 /* ProgressView.swift */; };
 		BB0000000000000000000047 /* RanksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000046 /* RanksView.swift */; };
@@ -50,7 +50,7 @@
 		BB000000000000000000003A /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
 		BB000000000000000000003C /* BodyPartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BodyPartView.swift; sourceTree = "<group>"; };
 		BB000000000000000000003E /* ExerciseDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseDetailView.swift; sourceTree = "<group>"; };
-		BB0000000000000000000040 /* LogWorkoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogWorkoutView.swift; sourceTree = "<group>"; };
+		BB0000000000000000000040 /* CalculadoraRankView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalculadoraRankView.swift; sourceTree = "<group>"; };
 		BB0000000000000000000042 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
 		BB0000000000000000000044 /* ProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressView.swift; sourceTree = "<group>"; };
 		BB0000000000000000000046 /* RanksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RanksView.swift; sourceTree = "<group>"; };
@@ -164,7 +164,7 @@
 				BB000000000000000000003A /* DashboardView.swift */,
 				BB000000000000000000003C /* BodyPartView.swift */,
 				BB000000000000000000003E /* ExerciseDetailView.swift */,
-				BB0000000000000000000040 /* LogWorkoutView.swift */,
+				BB0000000000000000000040 /* CalculadoraRankView.swift */,
 				BB0000000000000000000042 /* HistoryView.swift */,
 				BB0000000000000000000044 /* ProgressView.swift */,
 				BB0000000000000000000046 /* RanksView.swift */,
@@ -335,7 +335,7 @@
 				BB000000000000000000003B /* DashboardView.swift in Sources */,
 				BB000000000000000000003D /* BodyPartView.swift in Sources */,
 				BB000000000000000000003F /* ExerciseDetailView.swift in Sources */,
-				BB0000000000000000000041 /* LogWorkoutView.swift in Sources */,
+				BB0000000000000000000041 /* CalculadoraRankView.swift in Sources */,
 				BB0000000000000000000043 /* HistoryView.swift in Sources */,
 				BB0000000000000000000045 /* ProgressView.swift in Sources */,
 				BB0000000000000000000047 /* RanksView.swift in Sources */,

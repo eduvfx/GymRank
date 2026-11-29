@@ -50,12 +50,12 @@ final class GymRankUITests: XCTestCase {
     func test02_LogWorkoutAndSeeItInHistory() {
         garantirPerfil()
 
-        app.buttons["registarTreino"].tap()
-        XCTAssertTrue(app.navigationBars["Registar treino"].waitForExistence(timeout: 8),
-                      "não abriu o ecrã de registo")
-        shot("03-registar-treino")
+        app.buttons["abrirCalculadora"].tap()
+        XCTAssertTrue(app.navigationBars["Calculadora de rank"].waitForExistence(timeout: 8),
+                      "não abriu a calculadora de rank")
+        shot("03-calculadora-rank")
 
-        let guardar = app.buttons["guardarTreino"]
+        let guardar = app.buttons["guardarRank"]
         XCTAssertTrue(guardar.waitForExistence(timeout: 5))
         guardar.tap()
 
@@ -68,9 +68,9 @@ final class GymRankUITests: XCTestCase {
     func test03_ExerciseDetailShowsTwentyTwoLevels() {
         garantirPerfil()
 
-        app.buttons["registarTreino"].tap()
-        _ = app.navigationBars["Registar treino"].waitForExistence(timeout: 8)
-        app.buttons["guardarTreino"].tap()
+        app.buttons["abrirCalculadora"].tap()
+        _ = app.navigationBars["Calculadora de rank"].waitForExistence(timeout: 8)
+        app.buttons["guardarRank"].tap()
 
         // Painel → Peito → Bench Press
         let peito = app.staticTexts["Peito"]
@@ -158,5 +158,34 @@ final class GymRankUITests: XCTestCase {
         XCTAssertTrue(app.buttons["adicionarPorFoto"].waitForExistence(timeout: 8),
                       "o treino devia permitir acrescentar exercicio por fotografia")
         shot("09-acrescentar-exercicio")
+    }
+
+    func test06_CalculatorAsksBeforeSavingTheRank() {
+        garantirPerfil()
+
+        app.buttons["abrirCalculadora"].tap()
+        XCTAssertTrue(app.navigationBars["Calculadora de rank"].waitForExistence(timeout: 8),
+                      "nao abriu a calculadora de rank")
+        XCTAssertTrue(app.otherElements["resultadoRank"].waitForExistence(timeout: 6)
+                      || app.staticTexts["Rank calculado"].exists,
+                      "a calculadora devia mostrar o rank calculado")
+
+        let descartar = app.buttons["descartarRank"]
+        XCTAssertTrue(descartar.waitForExistence(timeout: 5), "faltou a opcao de nao guardar")
+        descartar.tap()
+        let naoGuardado = app.staticTexts.containing(
+            NSPredicate(format: "label CONTAINS[c] %@", "Não guardado")).firstMatch
+        XCTAssertTrue(naoGuardado.waitForExistence(timeout: 5),
+                      "ao recusar devia dizer que nada foi guardado")
+
+        app.buttons["guardarRank"].tap()
+        let guardado = app.staticTexts.containing(
+            NSPredicate(format: "label CONTAINS[c] %@", "Rank guardado")).firstMatch
+        XCTAssertTrue(guardado.waitForExistence(timeout: 5),
+                      "ao aceitar devia confirmar que o rank ficou guardado")
+
+        app.tabBars.buttons["Histórico"].tap()
+        XCTAssertTrue(app.navigationBars["Histórico"].waitForExistence(timeout: 8))
+        XCTAssertGreaterThanOrEqual(app.cells.count, 1, "o rank guardado devia entrar no historico")
     }
 }

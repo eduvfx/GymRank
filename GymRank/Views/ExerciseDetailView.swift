@@ -163,9 +163,9 @@ struct ExerciseDetailView: View {
 
     private var botaoRegistar: some View {
         NavigationLink {
-            LogWorkoutView(profile: profile, exercises: exercises, preselect: exercise)
+            CalculadoraRankView(profile: profile, exercises: exercises, preselect: exercise)
         } label: {
-            Text("Registar série")
+            Text("Calcular rank com este exercício")
                 .font(.system(size: 16, weight: .bold))
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 13)

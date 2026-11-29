@@ -102,16 +102,16 @@ struct DashboardView: View {
                     }
 
                     NavigationLink {
-                        LogWorkoutView(profile: profile, exercises: exercises, preselect: nil)
+                        CalculadoraRankView(profile: profile, exercises: exercises, preselect: nil)
                     } label: {
-                        Text("＋  Registar treino")
+                        Text("＋  Calculadora de rank")
                             .font(.system(size: 16, weight: .bold))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 13)
                             .background(RoundedRectangle(cornerRadius: 14).fill(Color.gymAccent))
                             .foregroundStyle(.white)
                     }
-                    .accessibilityIdentifier("registarTreino")
+                    .accessibilityIdentifier("abrirCalculadora")
                     .padding(.top, 6)
                 }
                 .padding(16)
