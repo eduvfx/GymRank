@@ -69,27 +69,14 @@ struct ExerciseDetailView: View {
     }
 
     private var fotos: some View {
-        HStack(spacing: 10) {
-            foto("exercicio-\(chave)-inicio", legenda: "Início")
-            foto("exercicio-\(chave)-fim", legenda: "Fim")
-        }
-        .accessibilityIdentifier("fotosExercicio")
-    }
-
-    private func foto(_ nome: String, legenda: String) -> some View {
-        VStack(spacing: 4) {
-            Image(nome)
-                .resizable()
-                .scaledToFill()
-                .frame(maxWidth: .infinity)
-                .frame(height: 120)
-                .clipped()
-                .clipShape(RoundedRectangle(cornerRadius: 12))
-                .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.gymLine, lineWidth: 1))
-            Text(legenda)
-                .font(.caption2)
-                .foregroundStyle(Color.gymMuted)
-        }
+        Image("exercicio-\(chave)-fim")
+            .resizable()
+            .scaledToFit()
+            .frame(maxWidth: .infinity)
+            .frame(height: 200)
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.gymLine, lineWidth: 1))
+            .accessibilityIdentifier("fotoExercicio")
     }
 
     private var corPosicao: Color {
