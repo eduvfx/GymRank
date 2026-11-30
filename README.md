@@ -5,8 +5,8 @@ App iOS nativa em Swift/SwiftUI para treinar no ginásio com um sistema de ranks
 
 ## Creditos
 
-Ilustracoes dos exercicios: Everkinetic (CC BY-SA 4.0), https://github.com/everkinetic/data.
-Fotografia do Hip Thrust: free-exercise-db (Unlicense), https://github.com/yuhonas/free-exercise-db.
+Ilustracoes dos exercicios: open-exercise-illustrations (CC0, dominio publico),
+https://github.com/hitmanrepo/open-exercise-illustrations.
 
 
 Icones das partes do corpo: pack «Muscles», de Siwat V, via Flaticon
