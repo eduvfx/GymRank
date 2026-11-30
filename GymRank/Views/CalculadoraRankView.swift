@@ -11,9 +11,12 @@ struct CalculadoraRankView: View {
     @State private var selecionado = ""
     @State private var peso: Double = 60
     @State private var reps: Int = 5
+    @State private var pesoTexto = "60.0"
+    @State private var repsTexto = "5"
     @State private var guardarRank = false
     @State private var calculado = false
     @State private var mensagem: String?
+    @State private var aEscolher = false
 
     private var comStandard: [Exercise] {
         exercises.filter { $0.standard != nil }.sorted { $0.nome < $1.nome }
@@ -67,6 +70,11 @@ struct CalculadoraRankView: View {
         .navigationTitle("Calculadora de rank")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear(perform: preparar)
+        .sheet(isPresented: $aEscolher) {
+            SeletorExercicio(exercicios: comStandard, selecionado: $selecionado) {
+                aEscolher = false
+            }
+        }
         .onChange(of: selecionado) { _, _ in calculado = false }
         .onChange(of: peso) { _, _ in calculado = false }
         .onChange(of: reps) { _, _ in calculado = false }
@@ -74,14 +82,34 @@ struct CalculadoraRankView: View {
 
     private var campoExercicio: some View {
         GymCard {
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 8) {
                 SectionTitle(text: "Exercício")
-                Picker("Exercício", selection: $selecionado) {
-                    ForEach(comStandard) { ex in
-                        Text(ex.nome).tag(ex.standardID)
+                Button {
+                    aEscolher = true
+                } label: {
+                    HStack(spacing: 10) {
+                        if let exercicio {
+                            Image("exercicio-\(exercicio.standardID)-fim")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 56, height: 56)
+                                .background(RoundedRectangle(cornerRadius: 10).fill(Color.gymCard2))
+                        }
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(exercicio?.nome ?? "Escolher exercício")
+                                .font(.system(size: 15, weight: .semibold))
+                                .foregroundStyle(.white)
+                            if let parte = exercicio?.parte {
+                                Text(parte.nome).font(.caption2).foregroundStyle(Color.gymMuted)
+                            }
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.down").foregroundStyle(Color.gymMuted)
                     }
+                    .padding(8)
+                    .background(RoundedRectangle(cornerRadius: 12).fill(Color.gymCard2))
                 }
-                .pickerStyle(.menu)
+                .buttonStyle(.plain)
                 .accessibilityIdentifier("pickerExercicio")
             }
         }
@@ -89,28 +117,60 @@ struct CalculadoraRankView: View {
 
     private var campoPeso: some View {
         GymCard {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 8) {
                 SectionTitle(text: "Peso levantado")
-                Stepper(value: $peso, in: 0...500, step: 0.5) {
-                    Text(String(format: "%.1f kg", peso))
-                        .font(.system(size: 18, weight: .bold))
+                HStack(spacing: 10) {
+                    TextField("0.0", text: $pesoTexto)
+                        .keyboardType(.decimalPad)
+                        .font(.system(size: 22, weight: .heavy, design: .rounded))
                         .foregroundStyle(.white)
+                        .padding(10)
+                        .background(RoundedRectangle(cornerRadius: 10).fill(Color.gymCard2))
+                        .onChange(of: pesoTexto) { _, novo in
+                            if let valor = Double(novo.replacingOccurrences(of: ",", with: ".")) {
+                                peso = max(0, min(500, valor))
+                            }
+                        }
+                        .accessibilityIdentifier("campoPeso")
+                    Text("kg").foregroundStyle(Color.gymMuted)
+                    Spacer()
+                    Button("−2,5") { ajustarPeso(-2.5) }
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundStyle(Color.gymAccent)
+                    Button("+2,5") { ajustarPeso(2.5) }
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundStyle(Color.gymAccent)
                 }
-                .accessibilityIdentifier("stepperPeso")
             }
         }
     }
 
     private var campoReps: some View {
         GymCard {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 8) {
                 SectionTitle(text: "Repetições")
-                Stepper(value: $reps, in: 1...30) {
-                    Text("\(reps)")
-                        .font(.system(size: 18, weight: .bold))
+                HStack(spacing: 10) {
+                    TextField("5", text: $repsTexto)
+                        .keyboardType(.numberPad)
+                        .font(.system(size: 22, weight: .heavy, design: .rounded))
                         .foregroundStyle(.white)
+                        .padding(10)
+                        .background(RoundedRectangle(cornerRadius: 10).fill(Color.gymCard2))
+                        .onChange(of: repsTexto) { _, novo in
+                            if let valor = Int(novo.filter { $0.isNumber }), valor > 0 {
+                                reps = min(30, valor)
+                            }
+                        }
+                        .accessibilityIdentifier("campoReps")
+                    Text("reps").foregroundStyle(Color.gymMuted)
+                    Spacer()
+                    Button("−") { ajustarReps(-1) }
+                        .font(.system(size: 16, weight: .bold))
+                        .foregroundStyle(Color.gymAccent)
+                    Button("+") { ajustarReps(1) }
+                        .font(.system(size: 16, weight: .bold))
+                        .foregroundStyle(Color.gymAccent)
                 }
-                .accessibilityIdentifier("stepperReps")
             }
         }
     }
@@ -193,7 +253,19 @@ struct CalculadoraRankView: View {
             .foregroundStyle(Color.gymMuted)
     }
 
+    private func ajustarPeso(_ delta: Double) {
+        peso = max(0, min(500, peso + delta))
+        pesoTexto = String(format: "%.1f", peso)
+    }
+
+    private func ajustarReps(_ delta: Int) {
+        reps = max(1, min(30, reps + delta))
+        repsTexto = "\(reps)"
+    }
+
     private func preparar() {
+        pesoTexto = String(format: "%.1f", peso)
+        repsTexto = "\(reps)"
         if let preselect {
             selecionado = preselect.standardID
         } else if selecionado.isEmpty, let first = comStandard.first?.standardID {
@@ -225,5 +297,57 @@ struct CalculadoraRankView: View {
                                   series: 1))
         try? context.save()
         mensagem = "Rank guardado. Já conta para o histórico e para o rank desta parte do corpo."
+    }
+}
+
+struct SeletorExercicio: View {
+    let exercicios: [Exercise]
+    @Binding var selecionado: String
+    var escolher: () -> Void
+
+    @State private var procura = ""
+
+    private var filtrados: [Exercise] {
+        guard !procura.isEmpty else { return exercicios }
+        return exercicios.filter { $0.nome.localizedCaseInsensitiveContains(procura) }
+    }
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                Color.gymBackground.ignoresSafeArea()
+                List(filtrados) { ex in
+                    Button {
+                        selecionado = ex.standardID
+                        escolher()
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image("exercicio-\(ex.standardID)-fim")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 64, height: 64)
+                                .background(RoundedRectangle(cornerRadius: 10).fill(Color.gymCard2))
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(ex.nome)
+                                    .font(.system(size: 15, weight: .semibold))
+                                    .foregroundStyle(.white)
+                                Text(ex.parte.nome)
+                                    .font(.caption2)
+                                    .foregroundStyle(Color.gymMuted)
+                            }
+                            Spacer()
+                            if ex.standardID == selecionado {
+                                Image(systemName: "checkmark").foregroundStyle(Color.gymAccent)
+                            }
+                        }
+                    }
+                    .listRowBackground(Color.gymCard)
+                }
+                .scrollContentBackground(.hidden)
+                .searchable(text: $procura, prompt: "Procurar exercício")
+            }
+            .navigationTitle("Exercício")
+            .navigationBarTitleDisplayMode(.inline)
+        }
     }
 }

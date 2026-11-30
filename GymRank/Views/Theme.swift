@@ -86,7 +86,15 @@ struct RankRing: View {
                 .stroke(position?.rank.color ?? Color.gymLine,
                         style: StrokeStyle(lineWidth: 14, lineCap: .round))
                 .rotationEffect(.degrees(-90))
-            VStack(spacing: 1) {
+            VStack(spacing: 2) {
+                if let position {
+                    Image("rank-\(position.rank.chave)")
+                        .renderingMode(.template)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 22, height: 22)
+                        .foregroundStyle(position.rank.color)
+                }
                 Text(position?.rank.nome ?? "—")
                     .font(.system(size: 19, weight: .heavy, design: .rounded))
                     .foregroundStyle(position?.rank.color ?? Color.gymMuted)
