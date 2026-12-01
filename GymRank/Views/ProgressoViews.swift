@@ -34,9 +34,27 @@ struct BodyGraph: View {
 struct CalendarioTreinos: View {
     let dias: Set<Date>
 
-    @State private var mes = Date()
+    @State private var mes = Calendar.current.startOfDay(for: Date())
 
     private var calendario: Calendar { Calendar.current }
+
+    private var diasDoMesComTreino: Set<Date> {
+        Set(dias.filter { calendario.isDate($0, equalTo: mes, toGranularity: .month) })
+    }
+
+    private var mesesDisponiveis: [Date] {
+        let hoje = calendario.startOfDay(for: Date())
+        guard let primeiro = dias.min() else { return [hoje] }
+        var lista: [Date] = []
+        var cursor = calendario.date(from: calendario.dateComponents([.year, .month], from: primeiro)) ?? hoje
+        let limite = calendario.date(from: calendario.dateComponents([.year, .month], from: hoje)) ?? hoje
+        while cursor <= limite {
+            lista.append(cursor)
+            guard let proximo = calendario.date(byAdding: .month, value: 1, to: cursor) else { break }
+            cursor = proximo
+        }
+        return lista.isEmpty ? [limite] : lista
+    }
 
     private var tituloMes: String {
         let f = DateFormatter()
@@ -45,51 +63,113 @@ struct CalendarioTreinos: View {
         return f.string(from: mes).capitalized
     }
 
-    private var diasDoMes: [Date?] {
+    private func etiqueta(_ data: Date) -> String {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "pt_PT")
+        f.dateFormat = "MMM"
+        return f.string(from: data).replacingOccurrences(of: ".", with: "").capitalized
+    }
+
+    private var celulas: [Date?] {
         guard let intervalo = calendario.range(of: .day, in: .month, for: mes),
               let primeiro = calendario.date(from: calendario.dateComponents([.year, .month], from: mes))
         else { return [] }
         let deslocamento = (calendario.component(.weekday, from: primeiro) + 5) % 7
-        var celulas: [Date?] = Array(repeating: nil, count: deslocamento)
+        var lista: [Date?] = Array(repeating: nil, count: deslocamento)
         for dia in intervalo {
-            celulas.append(calendario.date(byAdding: .day, value: dia - 1, to: primeiro))
+            lista.append(calendario.date(byAdding: .day, value: dia - 1, to: primeiro))
         }
-        return celulas
+        while lista.count % 7 != 0 { lista.append(nil) }
+        return lista
     }
 
+    private var podeRecuar: Bool { mesesDisponiveis.contains { $0 < mes } }
+    private var podeAvancar: Bool { mesesDisponiveis.contains { $0 > mes } }
+
     var body: some View {
-        VStack(spacing: 8) {
-            HStack {
-                Button { mes = calendario.date(byAdding: .month, value: -1, to: mes) ?? mes } label: {
-                    Image(systemName: "chevron.left").foregroundStyle(Color.gymAccent)
+        VStack(spacing: 10) {
+            HStack(spacing: 4) {
+                Button {
+                    if let anterior = mesesDisponiveis.last(where: { $0 < mes }) { mes = anterior }
+                } label: {
+                    Image(systemName: "chevron.left")
+                        .font(.system(size: 13, weight: .bold))
+                        .frame(width: 30, height: 26)
+                        .foregroundStyle(podeRecuar ? Color.gymAccent : Color.gymMuted.opacity(0.4))
                 }
-                Spacer()
-                Text(tituloMes).font(.system(size: 15, weight: .bold)).foregroundStyle(.white)
-                Spacer()
-                Button { mes = calendario.date(byAdding: .month, value: 1, to: mes) ?? mes } label: {
-                    Image(systemName: "chevron.right").foregroundStyle(Color.gymAccent)
+                .buttonStyle(.plain)
+
+                Text(tituloMes)
+                    .font(.system(size: 14, weight: .bold))
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity)
+
+                Button {
+                    if let seguinte = mesesDisponiveis.first(where: { $0 > mes }) { mes = seguinte }
+                } label: {
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 13, weight: .bold))
+                        .frame(width: 30, height: 26)
+                        .foregroundStyle(podeAvancar ? Color.gymAccent : Color.gymMuted.opacity(0.4))
+                }
+                .buttonStyle(.plain)
+            }
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 6) {
+                    ForEach(mesesDisponiveis.suffix(12), id: \.self) { candidato in
+                        let escolhido = calendario.isDate(candidato, equalTo: mes, toGranularity: .month)
+                        let temTreino = dias.contains { calendario.isDate($0, equalTo: candidato, toGranularity: .month) }
+                        Button {
+                            mes = candidato
+                        } label: {
+                            HStack(spacing: 4) {
+                                Text(etiqueta(candidato))
+                                    .font(.system(size: 11, weight: escolhido ? .bold : .regular))
+                                    .foregroundStyle(escolhido ? Color.white : Color.gymMuted)
+                                if temTreino {
+                                    Circle()
+                                        .fill(escolhido ? Color.white : Color.gymAccent)
+                                        .frame(width: 5, height: 5)
+                                }
+                            }
+                            .padding(.horizontal, 9)
+                            .padding(.vertical, 5)
+                            .background(Capsule().fill(escolhido ? Color.gymAccent : Color.gymCard2))
+                        }
+                        .buttonStyle(.plain)
+                    }
                 }
             }
 
-            HStack(spacing: 0) {
+            let colunas = Array(repeating: GridItem(.flexible(), spacing: 2), count: 7)
+
+            LazyVGrid(columns: colunas, spacing: 4) {
                 ForEach(Array(["S", "T", "Q", "Q", "S", "S", "D"].enumerated()), id: \.offset) { _, letra in
-                    Text(letra).font(.system(size: 11, weight: .bold))
+                    Text(letra)
+                        .font(.system(size: 10, weight: .bold))
                         .foregroundStyle(Color.gymMuted)
                         .frame(maxWidth: .infinity)
                 }
             }
 
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 5), count: 7), spacing: 6) {
-                ForEach(Array(diasDoMes.enumerated()), id: \.offset) { _, data in
+            LazyVGrid(columns: colunas, spacing: 4) {
+                ForEach(Array(celulas.enumerated()), id: \.offset) { _, data in
                     if let data {
                         let treinou = dias.contains(calendario.startOfDay(for: data))
+                        let hoje = calendario.isDateInToday(data)
                         Text("\(calendario.component(.day, from: data))")
-                            .font(.system(size: 13, weight: treinou ? .heavy : .regular))
-                            .foregroundStyle(treinou ? Color.white : Color.gymMuted)
-                            .frame(width: 32, height: 32)
-                            .background(Circle().fill(treinou ? Color.gymAccent : Color.clear))
+                            .font(.system(size: 12, weight: treinou || hoje ? .heavy : .regular))
+                            .foregroundStyle(treinou ? Color.white : (hoje ? Color.gymAccent : Color.gymMuted))
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 30)
+                            .background(
+                                Circle()
+                                    .fill(treinou ? Color.gymAccent : (hoje ? Color.gymCard2 : Color.clear))
+                                    .frame(width: 30, height: 30)
+                            )
                     } else {
-                        Color.clear.frame(width: 32, height: 32)
+                        Color.clear.frame(maxWidth: .infinity).frame(height: 30)
                     }
                 }
             }
