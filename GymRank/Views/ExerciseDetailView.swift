@@ -51,17 +51,6 @@ struct ExerciseDetailView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     cabecalho
-                    if meu != nil {
-                        Button {
-                            confirmarApagar = true
-                        } label: {
-                            Text("Apagar o meu rank neste exercício")
-                                .font(.system(size: 12, weight: .semibold))
-                                .foregroundStyle(Color(hex: "FF6B6B"))
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("apagarRankExercicio")
-                    }
                     fotos
                     SectionTitle(text: tituloEscada)
                     escada
@@ -84,7 +73,29 @@ struct ExerciseDetailView: View {
     private var cabecalho: some View {
         GymCard {
             VStack(spacing: 8) {
-                SectionTitle(text: "A tua posição neste exercício")
+                HStack(spacing: 6) {
+                    if let musculo = exercise.standard?.musculo {
+                        Image("musculo-\(musculo.rawValue)")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 16, height: 16)
+                        SectionTitle(text: musculo.nome)
+                    }
+                    Spacer()
+                    if meu != nil {
+                        Button {
+                            confirmarApagar = true
+                        } label: {
+                            Image(systemName: "trash")
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundStyle(Color(hex: "FF6B6B"))
+                                .padding(6)
+                                .background(Circle().fill(Color(hex: "FF6B6B").opacity(0.12)))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("apagarRankExercicio")
+                    }
+                }
                 Text(meu?.position.nome ?? "Sem registos")
                     .font(.system(size: 28, weight: .heavy, design: .rounded))
                     .foregroundStyle(corPosicao)
@@ -171,9 +182,16 @@ struct ExerciseDetailView: View {
                 .font(.system(size: 11.5, weight: atual ? .heavy : .regular))
                 .foregroundStyle(atual ? posicao.rank.color : .white)
             Spacer()
-            Text(etiqueta(limite: limite, posicao: posicao))
-                .font(.system(size: 10))
-                .foregroundStyle(atual ? posicao.rank.color : Color.gymMuted)
+            VStack(alignment: .trailing, spacing: 1) {
+                Text(alvo(limite: limite, posicao: posicao))
+                    .font(.system(size: 10, weight: atual ? .bold : .regular))
+                    .foregroundStyle(atual ? posicao.rank.color : Color.gymMuted)
+                if !posicao.isOlympia {
+                    Text("≈ \(String(format: "%.1f", arredondar(limite / 1.3333))) kg")
+                        .font(.system(size: 8))
+                        .foregroundStyle(Color.gymMuted.opacity(0.65))
+                }
+            }
             if atual {
                 Text("←")
                     .font(.system(size: 10, weight: .bold))
@@ -186,11 +204,16 @@ struct ExerciseDetailView: View {
         .overlay(RoundedRectangle(cornerRadius: 9).stroke(borda(atual: atual, posicao: posicao), lineWidth: 1))
     }
 
-    private func etiqueta(limite: Double, posicao: RankPosition) -> String {
+    private func alvo(limite: Double, posicao: RankPosition) -> String {
+        let paraDez = limite / (1 + 10.0 / 30)
         if posicao.isOlympia {
-            return limite > 0 ? "≥ \(String(format: "%.1f", limite)) kg · ∞ pts" : "∞ pts"
+            return limite > 0 ? "≥ \(String(format: "%.1f", paraDez)) kg × 10 · ∞ pts" : "∞ pts"
         }
-        return "\(String(format: "%.1f", limite)) kg"
+        return "\(String(format: "%.1f", paraDez)) kg × 10"
+    }
+
+    private func arredondar(_ valor: Double) -> Double {
+        (valor / 2.5).rounded() * 2.5
     }
 
     private func fundo(atual: Bool, posicao: RankPosition) -> Color {

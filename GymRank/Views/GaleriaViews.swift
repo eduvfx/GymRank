@@ -157,14 +157,12 @@ struct CatalogoView: View {
                             .font(.caption2)
                             .foregroundStyle(Color(hex: "9AA6BE"))
                     }
-                    Text(item == nil ? "· sem registos" : "· classificado")
-                        .font(.caption2)
-                        .foregroundStyle(Color.gymMuted)
+
                 }
             }
             Spacer()
             if let item {
-                VStack(alignment: .trailing, spacing: 3) {
+                HStack(spacing: 6) {
                     RankBadge(position: item.position, compact: true)
                     Text(item.position.isOlympia ? "\(item.olympiaPoints) pts"
                                                  : "\(Progresso.lp(progresso: item.progress)) LP")

@@ -42,10 +42,11 @@ struct DashboardView: View {
             Spacer()
             if let p = part.position {
                 HStack(spacing: 6) {
+                    RankBadge(position: p, compact: true)
                     Text("\(Progresso.lp(progresso: part.progress ?? 0)) LP")
                         .font(.system(size: 10, weight: .bold, design: .rounded))
                         .foregroundStyle(p.rank.color)
-                    RankBadge(position: p, compact: true)
+                        .contentTransition(.numericText())
                 }
             } else {
                 Text("—").foregroundStyle(Color.gymMuted)
@@ -73,10 +74,11 @@ struct DashboardView: View {
                 .foregroundStyle(.white)
             Spacer()
             if let p = item?.position {
+                RankBadge(position: p, compact: true)
                 Text("\(Progresso.lp(progresso: item?.progress ?? 0)) LP")
                     .font(.system(size: 9, weight: .bold, design: .rounded))
                     .foregroundStyle(p.rank.color)
-                RankBadge(position: p, compact: true)
+                    .contentTransition(.numericText())
             } else {
                 Text("sem registos")
                     .font(.system(size: 9))

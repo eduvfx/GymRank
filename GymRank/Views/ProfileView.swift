@@ -49,9 +49,14 @@ struct ProfileView: View {
                                 campo("Altura", String(format: "%.0f cm", profile.alturaCm))
                             }
                             HStack(spacing: 8) {
-                                Text("Descanso")
-                                    .font(.system(size: 11))
-                                    .foregroundStyle(Color.gymMuted)
+                                VStack(alignment: .leading, spacing: 1) {
+                                    Text("Descanso entre exercícios")
+                                        .font(.system(size: 11))
+                                        .foregroundStyle(Color.gymMuted)
+                                    Text("tempo de pausa entre séries")
+                                        .font(.system(size: 8))
+                                        .foregroundStyle(Color.gymMuted.opacity(0.7))
+                                }
                                 Spacer()
                                 Text(SessionEngine.formato(profile.descansoSegundos))
                                     .font(.system(size: 12, weight: .bold))

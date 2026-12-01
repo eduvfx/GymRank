@@ -20,6 +20,10 @@ struct CalculadoraRankView: View {
     @State private var mensagem: String?
     @State private var aEscolher = false
 
+    private var resumo: RankSummary {
+        RankSummary.compute(profile: profile, sets: registos, exercises: exercises)
+    }
+
     private var comStandard: [Exercise] {
         exercises.filter { $0.standard != nil }.sorted { $0.nome < $1.nome }
     }
@@ -74,7 +78,7 @@ struct CalculadoraRankView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onAppear(perform: preparar)
         .sheet(isPresented: $aEscolher) {
-            SeletorExercicio(exercicios: comStandard, selecionado: $selecionado) {
+            SeletorExercicio(exercicios: comStandard, selecionado: $selecionado, resumo: resumo) {
                 aEscolher = false
             }
         }
@@ -253,7 +257,7 @@ struct CalculadoraRankView: View {
 
     private func linhaHistorico(_ registo: WorkoutSet) -> some View {
         let chave = registo.standardID ?? ""
-        return HStack(spacing: 10) {
+        let corpo = HStack(spacing: 10) {
             Image("exercicio-\(chave)-fim")
                 .resizable()
                 .scaledToFit()
@@ -278,6 +282,19 @@ struct CalculadoraRankView: View {
         .padding(10)
         .background(RoundedRectangle(cornerRadius: 12).fill(Color.gymCard))
         .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.gymLine, lineWidth: 1))
+
+        return Group {
+            if let destino = comStandard.first(where: { $0.standardID == chave }) {
+                NavigationLink {
+                    ExerciseDetailView(profile: profile, exercise: destino)
+                } label: {
+                    corpo
+                }
+                .buttonStyle(.plain)
+            } else {
+                corpo
+            }
+        }
     }
 
     private func nomeDoExercicio(_ id: String) -> String {
@@ -390,6 +407,7 @@ struct CalculadoraRankView: View {
 struct SeletorExercicio: View {
     let exercicios: [Exercise]
     @Binding var selecionado: String
+    let resumo: RankSummary
     var escolher: () -> Void
 
     @State private var procura = ""
@@ -440,11 +458,27 @@ struct SeletorExercicio: View {
                                 Text(ex.nome)
                                     .font(.system(size: 15, weight: .semibold))
                                     .foregroundStyle(.white)
-                                Text(ex.parte.nome)
-                                    .font(.caption2)
-                                    .foregroundStyle(Color.gymMuted)
+                                HStack(spacing: 4) {
+                                    if let musculo = ex.standard?.musculo {
+                                        Image("musculo-\(musculo.rawValue)")
+                                            .resizable()
+                                            .scaledToFit()
+                                            .frame(width: 12, height: 12)
+                                        Text(musculo.nome)
+                                            .font(.caption2)
+                                            .foregroundStyle(Color(hex: "9AA6BE"))
+                                    }
+                                }
                             }
                             Spacer()
+                            if let item = resumo.rank(for: ex.standardID) {
+                                HStack(spacing: 5) {
+                                    RankBadge(position: item.position, compact: true)
+                                    Text("\(Progresso.lp(progresso: item.progress)) LP")
+                                        .font(.system(size: 9, weight: .bold, design: .rounded))
+                                        .foregroundStyle(item.position.rank.color)
+                                }
+                            }
                             if ex.standardID == selecionado {
                                 Image(systemName: "checkmark").foregroundStyle(Color.gymAccent)
                             }
