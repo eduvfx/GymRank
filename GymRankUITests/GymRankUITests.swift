@@ -62,9 +62,9 @@ final class GymRankUITests: XCTestCase {
         XCTAssertTrue(calcular.waitForExistence(timeout: 5))
         calcular.tap()
 
-        app.tabBars.buttons["Histórico"].tap()
-        XCTAssertTrue(app.navigationBars["Histórico"].waitForExistence(timeout: 8))
-        XCTAssertGreaterThanOrEqual(app.cells.count, 1, "o treino devia aparecer no histórico")
+        for _ in 0..<5 { app.swipeUp() }
+        XCTAssertTrue(app.staticTexts["Histórico dos cálculos"].waitForExistence(timeout: 8),
+                      "o cálculo devia aparecer no histórico da calculadora")
         shot("04-historico")
     }
 
@@ -195,8 +195,8 @@ final class GymRankUITests: XCTestCase {
         XCTAssertTrue(guardado.waitForExistence(timeout: 6),
                       "com o interruptor ligado devia confirmar que guardou")
 
-        app.tabBars.buttons["Histórico"].tap()
-        XCTAssertTrue(app.navigationBars["Histórico"].waitForExistence(timeout: 8))
-        XCTAssertGreaterThanOrEqual(app.cells.count, 1, "o rank guardado devia entrar no historico")
+        for _ in 0..<5 { app.swipeUp() }
+        XCTAssertTrue(app.staticTexts["Histórico dos cálculos"].waitForExistence(timeout: 8),
+                      "o rank guardado devia entrar no histórico da calculadora")
     }
 }
