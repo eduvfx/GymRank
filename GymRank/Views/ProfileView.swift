@@ -54,6 +54,18 @@ struct ProfileView: View {
                     .accessibilityIdentifier("editarPerfil")
 
                     NavigationLink {
+                        GaleriaRanksView(profile: profile)
+                    } label: {
+                        Text("Galeria de ranks")
+                            .font(.system(size: 15, weight: .semibold))
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 12)
+                            .background(RoundedRectangle(cornerRadius: 13).fill(Color.gymCard))
+                            .foregroundStyle(.white)
+                    }
+                    .accessibilityIdentifier("galeriaRanks")
+
+                    NavigationLink {
                         RanksView()
                     } label: {
                         Text("Ranks e conquistas")

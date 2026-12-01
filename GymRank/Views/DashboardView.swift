@@ -41,7 +41,10 @@ struct DashboardView: View {
                                 .font(.caption).foregroundStyle(Color.gymMuted)
                         }
                         Spacer()
-                        if let p = summary.overallPosition { RankBadge(position: p, compact: true) }
+                        VStack(spacing: 6) {
+                            StreakChip(dias: Progresso.streak(sets))
+                            if let p = summary.overallPosition { RankBadge(position: p, compact: true) }
+                        }
                     }
 
                     GymCard {
@@ -49,6 +52,11 @@ struct DashboardView: View {
                             RankRing(position: summary.overallPosition,
                                      progress: summary.overallProgress,
                                      points: summary.overallPoints)
+                            if let p = summary.overallPosition {
+                                Text("Top \(100 - RankEngine.percentil(for: p, progress: summary.overallProgress))% dos utilizadores")
+                                    .font(.caption2)
+                                    .foregroundStyle(Color.gymMuted)
+                            }
                             if let objetivo = proximoObjetivo {
                                 Text(objetivo)
                                     .font(.caption)
@@ -69,6 +77,27 @@ struct DashboardView: View {
                         .frame(maxWidth: .infinity)
                     }
 
+                    GymCard {
+                        VStack(alignment: .leading, spacing: 8) {
+                            SectionTitle(text: "Corpo por rank")
+                            BodyGraph(partes: summary.parts)
+                        }
+                    }
+
+                    GymCard {
+                        VStack(alignment: .leading, spacing: 8) {
+                            SectionTitle(text: "Dias de treino")
+                            CalendarioTreinos(dias: Progresso.diasComTreino(sets))
+                        }
+                    }
+
+                    GymCard {
+                        VStack(alignment: .leading, spacing: 8) {
+                            SectionTitle(text: "Evolução do rank geral")
+                            GraficoEvolucao(pontos: Progresso.evolucao(profile: profile, sets: sets, exercises: exercises))
+                        }
+                    }
+
                     SectionTitle(text: "Rank por parte do corpo")
 
                     ForEach(summary.parts) { part in
@@ -83,7 +112,7 @@ struct DashboardView: View {
                                         .font(.system(size: 14, weight: .semibold))
                                         .foregroundStyle(.white)
                                     Text(part.hasData
-                                         ? "\(summary.exerciseRanks(for: part.part).count) exercício(s) com registos"
+                                         ? "\(summary.exerciseRanks(for: part.part).count) exercício(s) · \(part.position?.isOlympia == true ? "\(part.olympiaPoints ?? 0) pts" : "\(Progresso.lp(progresso: part.progress ?? 0)) LP")"
                                          : "sem dados")
                                         .font(.caption2).foregroundStyle(Color.gymMuted)
                                 }

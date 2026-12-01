@@ -8,6 +8,8 @@ struct CalculadoraRankView: View {
 
     @Environment(\.modelContext) private var context
 
+    @Query(sort: \WorkoutSet.data, order: .reverse) private var registos: [WorkoutSet]
+
     @State private var selecionado = ""
     @State private var peso: Double = 60
     @State private var reps: Int = 5
@@ -63,6 +65,7 @@ struct CalculadoraRankView: View {
                     if calculado {
                         cartaoResultado
                     }
+                    historicoCalculos
                 }
                 .padding(16)
             }
@@ -212,6 +215,47 @@ struct CalculadoraRankView: View {
                 .foregroundStyle(Color.gymMuted)
                 .accessibilityIdentifier("mensagemCalculadora")
         }
+    }
+
+    @ViewBuilder
+    private var historicoCalculos: some View {
+        if !registos.isEmpty {
+            SectionTitle(text: "Histórico dos cálculos")
+            ForEach(registos.prefix(20)) { registo in
+                HStack(spacing: 10) {
+                    Image("exercicio-\(registo.standardID)-fim")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 48, height: 48)
+                        .background(RoundedRectangle(cornerRadius: 9).fill(Color.gymCard2))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(exerciciosDoCatalogo.first { $0.standardID == registo.standardID }?.nome ?? registo.standardID)
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(.white)
+                        Text("\(String(format: "%.1f", registo.pesoKg)) kg × \(registo.reps) reps")
+                            .font(.caption2)
+                            .foregroundStyle(Color.gymMuted)
+                    }
+                    Spacer()
+                    if let standard = ejerciciosStandard(registo.standardID) {
+                        let limiares = RankEngine.thresholds(entry: standard, sexo: profile.sexo,
+                                                             pesoKg: profile.pesoKg, idade: profile.idade)
+                        if !limiares.isEmpty {
+                            RankBadge(position: limiares.position(forUMRM: registo.umRM), compact: true)
+                        }
+                    }
+                }
+                .padding(10)
+                .background(RoundedRectangle(cornerRadius: 12).fill(Color.gymCard))
+                .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.gymLine, lineWidth: 1))
+            }
+        }
+    }
+
+    private var ejerciciosDoCatalogo: [Exercise] { comStandard }
+
+    private func ejerciciosStandard(_ id: String) -> StandardEntry? {
+        comStandard.first { $0.standardID == id }?.standard
     }
 
     private var cartaoResultado: some View {

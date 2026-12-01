@@ -53,14 +53,14 @@ struct MainTabView: View {
             .tabItem { Label("Rotinas", systemImage: "list.bullet.rectangle") }
 
             NavigationStack {
-                HistoryView(profile: profile)
+                CalculadoraRankView(profile: profile, exercises: exercises, preselect: nil)
             }
-            .tabItem { Label("Histórico", systemImage: "clock.arrow.circlepath") }
+            .tabItem { Label("Calcular", systemImage: "function") }
 
             NavigationStack {
-                ProgressTabView(profile: profile)
+                CatalogoView(profile: profile)
             }
-            .tabItem { Label("Progresso", systemImage: "chart.bar.fill") }
+            .tabItem { Label("Exercícios", systemImage: "list.bullet") }
 
             NavigationStack {
                 ProfileView(profile: profile)
