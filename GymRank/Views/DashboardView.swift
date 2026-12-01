@@ -63,11 +63,9 @@ struct DashboardView: View {
         let item = summary.rankDoMusculo(musculo)
         return HStack(spacing: 10) {
             Image("musculo-\(musculo.rawValue)")
-                .renderingMode(.template)
                 .resizable()
                 .scaledToFit()
-                .frame(width: 22, height: 22)
-                .foregroundStyle(Color.gymAccent)
+                .frame(width: 26, height: 26)
             Text(musculo.nome)
                 .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(.white)
@@ -146,7 +144,7 @@ struct DashboardView: View {
                     GymCard {
                         VStack(alignment: .leading, spacing: 8) {
                             SectionTitle(text: "Corpo por rank")
-                            BodyGraph(partes: summary.parts)
+                            BodyGraph(musculos: summary.muscles)
                         }
                     }
 
