@@ -76,6 +76,7 @@ struct RankRing: View {
     let position: RankPosition?
     let progress: Double
     var points: Int? = nil
+    var lp: Int? = nil
     var caption: String = "rank geral do corpo"
 
     var body: some View {
@@ -102,6 +103,11 @@ struct RankRing: View {
                     Text("divisão \(position.division)")
                         .font(.system(size: 11, weight: .bold, design: .rounded))
                         .foregroundStyle(position.rank.color.opacity(0.85))
+                }
+                if let lp, position?.isOlympia != true {
+                    Text("\(lp) LP")
+                        .font(.system(size: 11, weight: .bold, design: .rounded))
+                        .foregroundStyle(position?.rank.color ?? Color.gymMuted)
                 }
                 if let points, position?.isOlympia == true {
                     Text("\(points) pts")

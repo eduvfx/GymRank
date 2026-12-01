@@ -104,7 +104,13 @@ struct BodyPartView: View {
             }
             Spacer()
             if let posicao {
-                RankBadge(position: posicao.position, compact: true)
+                VStack(alignment: .trailing, spacing: 3) {
+                    RankBadge(position: posicao.position, compact: true)
+                    Text(posicao.position.isOlympia ? "\(posicao.olympiaPoints) pts"
+                                                    : "\(Progresso.lp(progresso: posicao.progress)) LP")
+                        .font(.system(size: 9, weight: .bold, design: .rounded))
+                        .foregroundStyle(posicao.position.rank.color)
+                }
             } else {
                 Text("—").foregroundStyle(Color.gymMuted)
             }
@@ -124,13 +130,6 @@ struct BodyPartView: View {
         }
         let peso = String(format: "%.1f", serie.pesoKg)
         var base = "\(peso) kg × \(serie.reps) reps"
-        if let posicao {
-            if posicao.position.isOlympia {
-                base += " · \(posicao.olympiaPoints) pts"
-            } else {
-                base += " · \(Progresso.lp(progresso: posicao.progress)) LP"
-            }
-        }
         guard let posicao else { return base }
         let umRM = String(format: "%.1f", posicao.bestUMRM)
         return "\(base) · 1RM \(umRM) kg"

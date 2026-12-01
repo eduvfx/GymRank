@@ -51,18 +51,15 @@ struct DashboardView: View {
                         VStack(spacing: 10) {
                             RankRing(position: summary.overallPosition,
                                      progress: summary.overallProgress,
-                                     points: summary.overallPoints)
+                                     points: summary.overallPoints,
+                                     lp: summary.overallPosition?.isOlympia == true
+                                         ? nil
+                                         : Progresso.lp(progresso: summary.overallProgress))
                             if let p = summary.overallPosition {
-                                HStack(spacing: 10) {
-                                    Text("Top \(100 - RankEngine.percentil(for: p, progress: summary.overallProgress))% dos utilizadores")
-                                        .accessibilityIdentifier("topPercentual")
-                                    Text("•")
-                                    Text(p.isOlympia ? "\(summary.overallPoints ?? 0) pontos"
-                                                     : "\(Progresso.lp(progresso: summary.overallProgress)) LP")
-                                        .accessibilityIdentifier("lpGeral")
-                                }
-                                .font(.system(size: 11, weight: .semibold))
-                                .foregroundStyle(Color.gymMuted)
+                                Text("Top \(min(99, max(1, 100 - RankEngine.percentil(for: p, progress: summary.overallProgress))))% dos utilizadores")
+                                    .font(.system(size: 11, weight: .semibold))
+                                    .foregroundStyle(Color.gymMuted)
+                                    .accessibilityIdentifier("topPercentual")
                             }
                             if let objetivo = proximoObjetivo {
                                 Text(objetivo)

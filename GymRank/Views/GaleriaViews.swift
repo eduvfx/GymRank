@@ -137,12 +137,20 @@ struct CatalogoView: View {
                 Text(exercise.nome)
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(.white)
-                Text(item == nil ? "sem registos" : "\(Progresso.lp(progresso: item!.progress)) LP")
+                Text(item == nil ? "sem registos" : "exercício classificado")
                     .font(.caption2)
                     .foregroundStyle(Color.gymMuted)
             }
             Spacer()
-            if let item { RankBadge(position: item.position, compact: true) }
+            if let item {
+                VStack(alignment: .trailing, spacing: 3) {
+                    RankBadge(position: item.position, compact: true)
+                    Text(item.position.isOlympia ? "\(item.olympiaPoints) pts"
+                                                 : "\(Progresso.lp(progresso: item.progress)) LP")
+                        .font(.system(size: 9, weight: .bold, design: .rounded))
+                        .foregroundStyle(item.position.rank.color)
+                }
+            }
         }
         .padding(10)
         .background(RoundedRectangle(cornerRadius: 12).fill(Color.gymCard))

@@ -16,14 +16,6 @@ struct BodyGraph: View {
             }
             .frame(maxWidth: .infinity)
 
-            HStack(spacing: 10) {
-                ForEach(BodyPart.allCases, id: \.self) { parte in
-                    HStack(spacing: 4) {
-                        Circle().fill(cor(parte)).frame(width: 7, height: 7)
-                        Text(parte.nome).font(.system(size: 8.5)).foregroundStyle(Color.gymMuted)
-                    }
-                }
-            }
         }
     }
 
