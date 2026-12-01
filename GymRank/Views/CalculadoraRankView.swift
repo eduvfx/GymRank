@@ -228,15 +228,16 @@ struct CalculadoraRankView: View {
     }
 
     private func linhaHistorico(_ registo: WorkoutSet) -> some View {
-        HStack(spacing: 10) {
-            Image("exercicio-\(registo.standardID)-fim")
+        let chave = registo.standardID ?? ""
+        return HStack(spacing: 10) {
+            Image("exercicio-\(chave)-fim")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 48, height: 48)
                 .background(RoundedRectangle(cornerRadius: 9).fill(Color.gymCard2))
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(nomeDoExercicio(registo.standardID))
+                Text(nomeDoExercicio(chave))
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(.white)
                 Text(textoDaSerie(registo))
