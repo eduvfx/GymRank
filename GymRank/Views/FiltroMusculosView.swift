@@ -1,0 +1,167 @@
+import SwiftUI
+
+enum Popularidade {
+    static let ordem: [String] = [
+        "bench-press", "squat", "deadlift", "lat-pulldown", "barbell-curl",
+        "dumbbell-curl", "shoulder-press", "bent-over-row", "tricep-pushdown",
+        "romanian-deadlift", "incline-bench-press", "dumbbell-bench-press",
+        "leg-extension", "seated-cable-row", "dumbbell-shoulder-press",
+        "dumbbell-lateral-raise", "hammer-curl", "lying-leg-curl", "sled-leg-press",
+        "machine-calf-raise", "hip-thrust", "front-squat", "cable-crunch",
+        "russian-twist", "reverse-fly", "barbell-shrug", "lying-tricep-extension",
+        "abductor-machine", "adductor-machine"
+    ]
+
+    static func posicao(_ id: String) -> Int {
+        ordem.firstIndex(of: id) ?? ordem.count
+    }
+
+    static func ordenar(_ exercicios: [Exercise]) -> [Exercise] {
+        exercicios.sorted {
+            let a = posicao($0.standardID)
+            let b = posicao($1.standardID)
+            return a == b ? $0.nome < $1.nome : a < b
+        }
+    }
+}
+
+struct EscolherMusculoView: View {
+    @Binding var musculos: Set<Muscle>
+    var total: (Set<Muscle>) -> Int
+    var aplicar: () -> Void
+    @Environment(\.dismiss) private var dismiss
+
+    private let colunas = [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)]
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                Color.gymBackground.ignoresSafeArea()
+                VStack(spacing: 0) {
+                    ScrollView {
+                        LazyVGrid(columns: colunas, spacing: 10) {
+                            ForEach(Muscle.allCases, id: \.self) { item in
+                                cartao(item)
+                            }
+                        }
+                        .padding(16)
+                    }
+
+                    VStack(spacing: 10) {
+                        Button {
+                            aplicar()
+                            dismiss()
+                        } label: {
+                            Text("MOSTRAR \(total(musculos)) RESULTADOS")
+                                .font(.system(size: 14, weight: .heavy))
+                                .foregroundStyle(.black)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 15)
+                                .background(RoundedRectangle(cornerRadius: 14).fill(Color.gymAccent))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("aplicarMusculos")
+
+                        Button {
+                            musculos.removeAll()
+                        } label: {
+                            Text("LIMPAR FILTROS")
+                                .font(.system(size: 13, weight: .bold))
+                                .foregroundStyle(musculos.isEmpty ? Color.gymMuted : .white)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 13)
+                                .background(RoundedRectangle(cornerRadius: 14).fill(Color.gymCard))
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(musculos.isEmpty)
+                    }
+                    .padding(16)
+                }
+            }
+            .navigationTitle("Grupo muscular")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        dismiss()
+                    } label: {
+                        Image(systemName: "xmark")
+                            .font(.system(size: 12, weight: .bold))
+                            .foregroundStyle(Color.gymMuted)
+                    }
+                }
+            }
+        }
+    }
+
+    private func cartao(_ item: Muscle) -> some View {
+        let ativo = musculos.contains(item)
+        return Button {
+            if ativo { musculos.remove(item) } else { musculos.insert(item) }
+        } label: {
+            HStack(spacing: 10) {
+                Image("musculo-\(item.rawValue)")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 44, height: 44)
+                Text(item.nome)
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(ativo ? Color.white : Color(hex: "C9D0DE"))
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.85)
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity, minHeight: 62)
+            .background(RoundedRectangle(cornerRadius: 14).fill(Color.gymCard))
+            .overlay(
+                RoundedRectangle(cornerRadius: 14)
+                    .stroke(ativo ? Color.gymAccent : Color.gymLine, lineWidth: ativo ? 2 : 1)
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("musculo-filtro-\(item.rawValue)")
+    }
+}
+
+struct BotaoFiltroMusculo: View {
+    @Binding var musculos: Set<Muscle>
+    var total: (Set<Muscle>) -> Int
+    var aplicar: () -> Void
+
+    @State private var abrir = false
+    @State private var rascunho: Set<Muscle> = []
+
+    var body: some View {
+        Button {
+            rascunho = musculos
+            abrir = true
+        } label: {
+            HStack(spacing: 8) {
+                Image(systemName: "line.3.horizontal.decrease.circle")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(musculos.isEmpty ? Color.gymMuted : Color.gymAccent)
+                Text(musculos.isEmpty ? "Filtrar por músculo" : "\(musculos.count) músculo\(musculos.count > 1 ? "s" : "")")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(musculos.isEmpty ? Color.gymMuted : .white)
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 10, weight: .bold))
+                    .foregroundStyle(Color.gymMuted)
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+            .background(RoundedRectangle(cornerRadius: 11).fill(Color.gymCard))
+            .overlay(RoundedRectangle(cornerRadius: 11).stroke(Color.gymLine, lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+        .sheet(isPresented: $abrir) {
+            EscolherMusculoView(musculos: $rascunho, total: total) {
+                musculos = rascunho
+                aplicar()
+            }
+        }
+        .accessibilityIdentifier("abrirFiltroMusculo")
+    }
+}

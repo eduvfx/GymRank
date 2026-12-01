@@ -83,7 +83,7 @@ struct CatalogoView: View {
     @Query private var sets: [WorkoutSet]
     @State private var procura = ""
     @State private var parteFiltrada: BodyPart?
-    @State private var musculoFiltrado: Muscle?
+    @State private var musculosFiltrados: Set<Muscle> = []
 
     private var resumo: RankSummary {
         RankSummary.compute(profile: profile, sets: sets, exercises: exercises)
@@ -91,10 +91,15 @@ struct CatalogoView: View {
 
     private var filtrados: [Exercise] {
         var base = exercises.sorted { $0.nome < $1.nome }
-        if let parteFiltrada { base = base.filter { $0.parte == parteFiltrada } }
-        if let musculoFiltrado { base = base.filter { $0.standard?.musculo == musculoFiltrado } }
-        guard !procura.isEmpty else { return base }
-        return base.filter { $0.nome.localizedCaseInsensitiveContains(procura) }
+        if !musculosFiltrados.isEmpty {
+            base = base.filter { exercicio in
+                guard let musculo = exercicio.standard?.musculo else { return false }
+                return musculosFiltrados.contains(musculo)
+            }
+        }
+        let ordenados = Popularidade.ordenar(base)
+        guard !procura.isEmpty else { return ordenados }
+        return ordenados.filter { $0.nome.localizedCaseInsensitiveContains(procura) }
     }
 
     var body: some View {
@@ -102,9 +107,16 @@ struct CatalogoView: View {
             Color.gymBackground.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 10) {
-                    FiltroMusculos(parte: $parteFiltrada)
-                        .onChange(of: parteFiltrada) { _, _ in musculoFiltrado = nil }
-                    BotaoFiltroMusculo(musculo: $musculoFiltrado)
+                    BotaoFiltroMusculo(
+                        musculos: $musculosFiltrados,
+                        total: { escolha in
+                            exercises.filter { ex in
+                                guard let m = ex.standard?.musculo else { return false }
+                                return escolha.isEmpty || escolha.contains(m)
+                            }.count
+                        },
+                        aplicar: {}
+                    )
                     ForEach(BodyPart.allCases, id: \.self) { parte in
                         let daParte = filtrados.filter { $0.parte == parte }
                         if !daParte.isEmpty {

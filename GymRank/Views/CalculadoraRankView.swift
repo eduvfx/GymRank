@@ -393,15 +393,19 @@ struct SeletorExercicio: View {
     var escolher: () -> Void
 
     @State private var procura = ""
-    @State private var parteFiltrada: BodyPart?
-    @State private var musculoFiltrado: Muscle?
+    private var todos: [Exercise] { exercicios }
+    @State private var musculosFiltrados: Set<Muscle> = []
 
     private var filtrados: [Exercise] {
         var base = exercicios
-        if let parteFiltrada { base = base.filter { $0.parte == parteFiltrada } }
-        if let musculoFiltrado { base = base.filter { $0.standard?.musculo == musculoFiltrado } }
-        guard !procura.isEmpty else { return base }
-        return base.filter { $0.nome.localizedCaseInsensitiveContains(procura) }
+        if !musculosFiltrados.isEmpty {
+            base = base.filter { exercicio in
+                guard let musculo = exercicio.standard?.musculo else { return false }
+                return musculosFiltrados.contains(musculo)
+            }
+        }
+        guard !procura.isEmpty else { return Popularidade.ordenar(base) }
+        return Popularidade.ordenar(base.filter { $0.nome.localizedCaseInsensitiveContains(procura) })
     }
 
     var body: some View {
@@ -409,11 +413,18 @@ struct SeletorExercicio: View {
             ZStack {
                 Color.gymBackground.ignoresSafeArea()
                 VStack(spacing: 8) {
-                    FiltroMusculos(parte: $parteFiltrada)
-                        .onChange(of: parteFiltrada) { _, _ in musculoFiltrado = nil }
-                        .padding(.top, 4)
-                    BotaoFiltroMusculo(musculo: $musculoFiltrado)
-                        .padding(.horizontal, 2)
+                    BotaoFiltroMusculo(
+                        musculos: $musculosFiltrados,
+                        total: { escolha in
+                            todos.filter { ex in
+                                guard let m = ex.standard?.musculo else { return false }
+                                return escolha.isEmpty || escolha.contains(m)
+                            }.count
+                        },
+                        aplicar: {}
+                    )
+                    .padding(.top, 4)
+                    .padding(.horizontal, 2)
                     List(filtrados) { ex in
                     Button {
                         selecionado = ex.standardID
