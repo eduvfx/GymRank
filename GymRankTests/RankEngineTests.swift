@@ -89,6 +89,8 @@ final class RankEngineTests: XCTestCase {
         let umRM = RankEngine.oneRepMax(pesoKg: 75, reps: 9)
         let posicao = t.position(forUMRM: umRM)
         XCTAssertEqual(posicao.rank, .diamante, "75 kg x 9 no lat pulldown devia ser Diamante")
+        let oitoReps = RankEngine.oneRepMax(pesoKg: 75, reps: 8)
+        XCTAssertEqual(t.position(forUMRM: oitoReps).nome, "Diamante 1")
     }
 
     func testKilosToNextLevel() {
