@@ -117,19 +117,13 @@ struct CatalogoView: View {
                         },
                         aplicar: {}
                     )
-                    ForEach(BodyPart.allCases, id: \.self) { parte in
-                        let daParte = filtrados.filter { $0.parte == parte }
-                        if !daParte.isEmpty {
-                            SectionTitle(text: "\(parte.nome) (\(daParte.count))")
-                            ForEach(daParte) { exercise in
-                                NavigationLink {
-                                    ExerciseDetailView(profile: profile, exercise: exercise)
-                                } label: {
-                                    linha(exercise)
-                                }
-                                .buttonStyle(.plain)
-                            }
+                    ForEach(filtrados) { exercise in
+                        NavigationLink {
+                            ExerciseDetailView(profile: profile, exercise: exercise)
+                        } label: {
+                            linha(exercise)
                         }
+                        .buttonStyle(.plain)
                     }
                 }
                 .padding(16)
@@ -153,9 +147,20 @@ struct CatalogoView: View {
                 Text(exercise.nome)
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(.white)
-                Text(item == nil ? "sem registos" : "exercício classificado")
-                    .font(.caption2)
-                    .foregroundStyle(Color.gymMuted)
+                HStack(spacing: 5) {
+                    if let musculo = exercise.standard?.musculo {
+                        Image("musculo-\(musculo.rawValue)")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 14, height: 14)
+                        Text(musculo.nome)
+                            .font(.caption2)
+                            .foregroundStyle(Color(hex: "9AA6BE"))
+                    }
+                    Text(item == nil ? "· sem registos" : "· classificado")
+                        .font(.caption2)
+                        .foregroundStyle(Color.gymMuted)
+                }
             }
             Spacer()
             if let item {

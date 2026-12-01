@@ -39,9 +39,17 @@ struct EscolherMusculoView: View {
                 Color.gymBackground.ignoresSafeArea()
                 VStack(spacing: 0) {
                     ScrollView {
-                        LazyVGrid(columns: colunas, spacing: 10) {
-                            ForEach(Muscle.allCases, id: \.self) { item in
-                                cartao(item)
+                        VStack(alignment: .leading, spacing: 12) {
+                            ForEach(BodyPart.allCases, id: \.self) { grupo in
+                                let musculosDoGrupo = Muscle.allCases.filter { $0.grupo == grupo }
+                                if !musculosDoGrupo.isEmpty {
+                                    SectionTitle(text: grupo.nome)
+                                    LazyVGrid(columns: colunas, spacing: 10) {
+                                        ForEach(musculosDoGrupo, id: \.self) { item in
+                                            cartao(item)
+                                        }
+                                    }
+                                }
                             }
                         }
                         .padding(16)
