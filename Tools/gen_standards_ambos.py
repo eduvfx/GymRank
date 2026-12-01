@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Gera os ficheiros de standards para iOS e Android, já com o músculo de cada exercício.
+
+Correr: python Tools/gen_standards_ambos.py
+"""
+import json
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+DATA = os.path.join(HERE, "standards.json")
+SWIFT = os.path.join(ROOT, "GymRank", "Engine", "StandardsData.swift")
+KOTLIN = os.path.expanduser(
+    "~/AndroidStudioProjects/GymRankAndroid/app/src/main/java/pt/ipleiria/gymrank/engine/StandardsData.kt"
+)
+
+ORDEM = ["Chest", "Back", "Shoulders", "Arms", "Legs", "Core"]
+PARTE_SWIFT = {"Chest": "chest", "Back": "back", "Shoulders": "shoulders",
+               "Arms": "arms", "Legs": "legs", "Core": "core"}
+PARTE_KOTLIN = {"Chest": "CHEST", "Back": "BACK", "Shoulders": "SHOULDERS",
+                "Arms": "ARMS", "Legs": "LEGS", "Core": "CORE"}
+
+
+def camel(chave):
+    partes = chave.split("_")
+    return partes[0] + "".join(p.capitalize() for p in partes[1:])
+
+
+def caixa(chave):
+    return chave.upper()
+
+
+d = json.load(open(DATA, encoding="utf-8"))
+itens = [(k, v) for k, v in d.items() if not k.startswith("_") and v.get("limiares_homem")]
+itens.sort(key=lambda kv: (ORDEM.index(kv[1].get("parte_corpo", "Legs")), kv[1]["nome"]))
+
+swift = []
+swift.append("//")
+swift.append("//  StandardsData.swift  —  GERADO POR Tools/gen_standards_ambos.py")
+swift.append("//  Não editar à mão: os valores vêm de Tools/standards.json.")
+swift.append("//")
+swift.append("//  Limiares em kg para o peso de referência (72 kg homens / 68 kg mulheres).")
+swift.append("//  `exp` é o expoente de escala por peso corporal: limiar(BW) = limiar * (BW/BWref)^exp")
+swift.append("")
+swift.append("import Foundation")
+swift.append("")
+swift.append("struct StandardEntry: Identifiable, Hashable {")
+swift.append("    let id: String")
+swift.append("    let nome: String")
+swift.append("    let parte: BodyPart")
+swift.append("    let musculo: Muscle")
+swift.append("    let exp: Double")
+swift.append("    let male: [Double]")
+swift.append("    let female: [Double]")
+swift.append("}")
+swift.append("")
+swift.append("enum StandardsData {")
+swift.append("    static let maleReferenceWeight: Double = 72")
+swift.append("    static let femaleReferenceWeight: Double = 68")
+swift.append("")
+swift.append("    static let all: [StandardEntry] = [")
+for slug, v in itens:
+    m = v["limiares_homem"]
+    f = v["limiares_mulher"]
+    swift.append(
+        f'        StandardEntry(id: "{slug}", nome: "{v["nome"]}", parte: .{PARTE_SWIFT[v["parte_corpo"]]}, '
+        f'musculo: .{camel(v["musculo"])}, exp: {v.get("expoente_bw", 0.6)},'
+    )
+    swift.append(
+        f'                      male: [{m["beginner"]}, {m["novice"]}, {m["intermediate"]}, {m["advanced"]}, {m["elite"]}],'
+    )
+    swift.append(
+        f'                      female: [{f["beginner"]}, {f["novice"]}, {f["intermediate"]}, {f["advanced"]}, {f["elite"]}]),'
+    )
+swift.append("    ]")
+swift.append("}")
+open(SWIFT, "w", encoding="utf-8").write("\n".join(swift) + "\n")
+
+kotlin = []
+kotlin.append("package pt.ipleiria.gymrank.engine")
+kotlin.append("")
+kotlin.append("data class StandardEntry(")
+kotlin.append("    val id: String,")
+kotlin.append("    val nome: String,")
+kotlin.append("    val parte: BodyPart,")
+kotlin.append("    val musculo: Muscle,")
+kotlin.append("    val exp: Double,")
+kotlin.append("    val male: DoubleArray,")
+kotlin.append("    val female: DoubleArray,")
+kotlin.append(")")
+kotlin.append("")
+kotlin.append("object StandardsData {")
+kotlin.append("    const val PESO_REFERENCIA_MASCULINO = 72.0")
+kotlin.append("    const val PESO_REFERENCIA_FEMININO = 68.0")
+kotlin.append("")
+kotlin.append("    val todos: List<StandardEntry> = listOf(")
+for slug, v in itens:
+    m = v["limiares_homem"]
+    f = v["limiares_mulher"]
+    kotlin.append(
+        f'        StandardEntry("{slug}", "{v["nome"]}", BodyPart.{PARTE_KOTLIN[v["parte_corpo"]]}, '
+        f'Muscle.{caixa(v["musculo"])}, {v.get("expoente_bw", 0.6)}, '
+        f'doubleArrayOf({m["beginner"]}.0, {m["novice"]}.0, {m["intermediate"]}.0, {m["advanced"]}.0, {m["elite"]}.0), '
+        f'doubleArrayOf({f["beginner"]}.0, {f["novice"]}.0, {f["intermediate"]}.0, {f["advanced"]}.0, {f["elite"]}.0)),'
+    )
+kotlin.append("    )")
+kotlin.append("}")
+open(KOTLIN, "w", encoding="utf-8").write("\n".join(kotlin) + "\n")
+
+print("swift:", len(itens), "entradas")
+print("kotlin:", len(itens), "entradas")

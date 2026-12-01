@@ -18,6 +18,11 @@ struct BodyGraph: View {
                 .resizable()
                 .scaledToFit()
 
+            Image("corpo-calves")
+                .resizable()
+                .scaledToFit()
+                .colorMultiply(temDados(.legs) ? cor(.legs) : Color(hex: "56617A"))
+
             ForEach(BodyPart.allCases, id: \.self) { parte in
                 Image("corpo-\(parte.rawValue)")
                     .resizable()

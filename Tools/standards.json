@@ -305,7 +305,8 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "carga",
   "tem_limiares_kg": true,
-  "limiares_mulher_estimado": false
+  "limiares_mulher_estimado": false,
+  "musculo": "lower_chest"
  },
  "incline-bench-press": {
   "nome": "Incline Bench Press",
@@ -613,7 +614,8 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "carga",
   "tem_limiares_kg": true,
-  "limiares_mulher_estimado": false
+  "limiares_mulher_estimado": false,
+  "musculo": "upper_chest"
  },
  "dumbbell-bench-press": {
   "nome": "Dumbbell Bench Press",
@@ -921,7 +923,8 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "carga",
   "tem_limiares_kg": true,
-  "limiares_mulher_estimado": false
+  "limiares_mulher_estimado": false,
+  "musculo": "lower_chest"
  },
  "push-ups": {
   "nome": "Push Ups",
@@ -1145,11 +1148,12 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "peso_corporal",
   "tem_limiares_kg": false,
-  "limiares_mulher_estimado": null
+  "limiares_mulher_estimado": null,
+  "musculo": "lower_chest"
  },
  "dips": {
   "nome": "Dips",
-  "parte_corpo": "Chest",
+  "parte_corpo": "Arms",
   "unidade": "kg",
   "media_homem": null,
   "media_mulher": null,
@@ -1345,7 +1349,8 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "peso_corporal",
   "tem_limiares_kg": false,
-  "limiares_mulher_estimado": null
+  "limiares_mulher_estimado": null,
+  "musculo": "triceps"
  },
  "deadlift": {
   "nome": "Deadlift",
@@ -1525,7 +1530,8 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "carga",
   "tem_limiares_kg": true,
-  "limiares_mulher_estimado": false
+  "limiares_mulher_estimado": false,
+  "musculo": "lower_back"
  },
  "bent-over-row": {
   "nome": "Bent Over Row",
@@ -1705,7 +1711,8 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "carga",
   "tem_limiares_kg": true,
-  "limiares_mulher_estimado": true
+  "limiares_mulher_estimado": true,
+  "musculo": "lats"
  },
  "lat-pulldown": {
   "nome": "Lat Pulldown",
@@ -1885,7 +1892,8 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "carga",
   "tem_limiares_kg": true,
-  "limiares_mulher_estimado": false
+  "limiares_mulher_estimado": false,
+  "musculo": "lats"
  },
  "seated-cable-row": {
   "nome": "Seated Cable Row",
@@ -2193,7 +2201,8 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "carga",
   "tem_limiares_kg": true,
-  "limiares_mulher_estimado": false
+  "limiares_mulher_estimado": false,
+  "musculo": "upper_back"
  },
  "shoulder-press": {
   "nome": "Shoulder Press",
@@ -2501,7 +2510,8 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "carga",
   "tem_limiares_kg": true,
-  "limiares_mulher_estimado": true
+  "limiares_mulher_estimado": true,
+  "musculo": "front_delt"
  },
  "dumbbell-shoulder-press": {
   "nome": "Dumbbell Shoulder Press",
@@ -2809,7 +2819,8 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "carga",
   "tem_limiares_kg": true,
-  "limiares_mulher_estimado": true
+  "limiares_mulher_estimado": true,
+  "musculo": "front_delt"
  },
  "dumbbell-lateral-raise": {
   "nome": "Dumbbell Lateral Raise",
@@ -3117,7 +3128,8 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "carga",
   "tem_limiares_kg": true,
-  "limiares_mulher_estimado": true
+  "limiares_mulher_estimado": true,
+  "musculo": "side_delt"
  },
  "squat": {
   "nome": "Squat",
@@ -3425,7 +3437,8 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "carga",
   "tem_limiares_kg": true,
-  "limiares_mulher_estimado": false
+  "limiares_mulher_estimado": false,
+  "musculo": "quads"
  },
  "lying-leg-curl": {
   "nome": "Lying Leg Curl",
@@ -3452,7 +3465,8 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "carga",
   "tem_limiares_kg": true,
-  "limiares_mulher_estimado": true
+  "limiares_mulher_estimado": true,
+  "musculo": "hamstrings"
  },
  "leg-extension": {
   "nome": "Leg Extension",
@@ -3479,7 +3493,8 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "carga",
   "tem_limiares_kg": true,
-  "limiares_mulher_estimado": true
+  "limiares_mulher_estimado": true,
+  "musculo": "quads"
  },
  "front-squat": {
   "nome": "Front Squat",
@@ -3506,7 +3521,8 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "carga",
   "tem_limiares_kg": true,
-  "limiares_mulher_estimado": true
+  "limiares_mulher_estimado": true,
+  "musculo": "quads"
  },
  "romanian-deadlift": {
   "nome": "Romanian Deadlift",
@@ -3533,7 +3549,8 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "carga",
   "tem_limiares_kg": true,
-  "limiares_mulher_estimado": false
+  "limiares_mulher_estimado": false,
+  "musculo": "hamstrings"
  },
  "sled-leg-press": {
   "nome": "Sled Leg Press",
@@ -3560,7 +3577,8 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "carga",
   "tem_limiares_kg": true,
-  "limiares_mulher_estimado": true
+  "limiares_mulher_estimado": true,
+  "musculo": "quads"
  },
  "hip-thrust": {
   "nome": "Hip Thrust",
@@ -3868,11 +3886,12 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "carga",
   "tem_limiares_kg": true,
-  "limiares_mulher_estimado": true
+  "limiares_mulher_estimado": true,
+  "musculo": "glutes"
  },
  "machine-calf-raise": {
   "nome": "Machine Calf Raise",
-  "parte_corpo": "Calves",
+  "parte_corpo": "Legs",
   "unidade": "kg",
   "media_homem": 137,
   "media_mulher": 89,
@@ -4176,11 +4195,12 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "carga",
   "tem_limiares_kg": true,
-  "limiares_mulher_estimado": true
+  "limiares_mulher_estimado": true,
+  "musculo": "calves"
  },
  "barbell-curl": {
   "nome": "Barbell Curl",
-  "parte_corpo": "Biceps",
+  "parte_corpo": "Arms",
   "unidade": "kg",
   "media_homem": 45,
   "media_mulher": 24,
@@ -4484,11 +4504,12 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "carga",
   "tem_limiares_kg": true,
-  "limiares_mulher_estimado": true
+  "limiares_mulher_estimado": true,
+  "musculo": "biceps"
  },
  "dumbbell-curl": {
   "nome": "Dumbbell Curl",
-  "parte_corpo": "Biceps",
+  "parte_corpo": "Arms",
   "unidade": "kg",
   "media_homem": 21,
   "media_mulher": 12,
@@ -4792,11 +4813,12 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "carga",
   "tem_limiares_kg": true,
-  "limiares_mulher_estimado": false
+  "limiares_mulher_estimado": false,
+  "musculo": "biceps"
  },
  "hammer-curl": {
   "nome": "Hammer Curl",
-  "parte_corpo": "Biceps",
+  "parte_corpo": "Arms",
   "unidade": "kg",
   "media_homem": 23,
   "media_mulher": 12,
@@ -5100,11 +5122,12 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "carga",
   "tem_limiares_kg": true,
-  "limiares_mulher_estimado": false
+  "limiares_mulher_estimado": false,
+  "musculo": "forearm"
  },
  "tricep-pushdown": {
   "nome": "Tricep Pushdown",
-  "parte_corpo": "Triceps",
+  "parte_corpo": "Arms",
   "unidade": "kg",
   "media_homem": 54,
   "media_mulher": 30,
@@ -5280,11 +5303,12 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "carga",
   "tem_limiares_kg": true,
-  "limiares_mulher_estimado": false
+  "limiares_mulher_estimado": false,
+  "musculo": "triceps"
  },
  "lying-tricep-extension": {
   "nome": "Lying Tricep Extension",
-  "parte_corpo": "Triceps",
+  "parte_corpo": "Arms",
   "unidade": "kg",
   "media_homem": null,
   "media_mulher": null,
@@ -5460,7 +5484,8 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "carga",
   "tem_limiares_kg": true,
-  "limiares_mulher_estimado": false
+  "limiares_mulher_estimado": false,
+  "musculo": "triceps"
  },
  "pull-ups": {
   "nome": "Pull-Ups",
@@ -5475,11 +5500,12 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "peso_corporal",
   "tem_limiares_kg": false,
-  "limiares_mulher_estimado": null
+  "limiares_mulher_estimado": null,
+  "musculo": "lats"
  },
  "chin-ups": {
   "nome": "Chin-Ups",
-  "parte_corpo": "Back",
+  "parte_corpo": "Arms",
   "unidade": "kg",
   "media_homem": null,
   "media_mulher": null,
@@ -5490,7 +5516,8 @@
   "fonte": "strengthlevel.com/strength-standards/<ex>/kg (2026)",
   "tipo": "peso_corporal",
   "tem_limiares_kg": false,
-  "limiares_mulher_estimado": null
+  "limiares_mulher_estimado": null,
+  "musculo": "biceps"
  },
  "_meta": {
   "razao_feminino_masculino": 0.556,
@@ -5508,5 +5535,143 @@
    "barbell-curl"
   ],
   "nota": "limiares femininos estimados = masculinos x razao mediana das tabelas femininas reais extraidas"
+ },
+ "barbell-shrug": {
+  "nome": "Barbell Shrug",
+  "parte_corpo": "Back",
+  "musculo": "traps",
+  "unidade": "kg",
+  "expoente_bw": 0.917,
+  "estimado": true,
+  "baseado_em": "deadlift",
+  "limiares_homem": {
+   "beginner": 76,
+   "novice": 107,
+   "intermediate": 146,
+   "advanced": 192,
+   "elite": 240
+  },
+  "limiares_mulher": {
+   "beginner": 39,
+   "novice": 60,
+   "intermediate": 86,
+   "advanced": 118,
+   "elite": 152
+  }
+ },
+ "reverse-fly": {
+  "nome": "Reverse Fly",
+  "parte_corpo": "Shoulders",
+  "musculo": "rear_delt",
+  "unidade": "kg",
+  "expoente_bw": 0.219,
+  "estimado": true,
+  "baseado_em": "dumbbell-lateral-raise",
+  "limiares_homem": {
+   "beginner": 2,
+   "novice": 5,
+   "intermediate": 9,
+   "advanced": 13,
+   "elite": 19
+  },
+  "limiares_mulher": {
+   "beginner": 1,
+   "novice": 3,
+   "intermediate": 5,
+   "advanced": 7,
+   "elite": 10
+  }
+ },
+ "cable-crunch": {
+  "nome": "Cable Crunch",
+  "parte_corpo": "Core",
+  "musculo": "abs",
+  "unidade": "kg",
+  "expoente_bw": 0.904,
+  "estimado": true,
+  "baseado_em": "tricep-pushdown",
+  "limiares_homem": {
+   "beginner": 28,
+   "novice": 51,
+   "intermediate": 81,
+   "advanced": 118,
+   "elite": 160
+  },
+  "limiares_mulher": {
+   "beginner": 14,
+   "novice": 27,
+   "intermediate": 45,
+   "advanced": 68,
+   "elite": 93
+  }
+ },
+ "russian-twist": {
+  "nome": "Russian Twist",
+  "parte_corpo": "Core",
+  "musculo": "obliques",
+  "unidade": "kg",
+  "expoente_bw": 0.198,
+  "estimado": true,
+  "baseado_em": "dumbbell-curl",
+  "limiares_homem": {
+   "beginner": 4,
+   "novice": 8,
+   "intermediate": 13,
+   "advanced": 19,
+   "elite": 25
+  },
+  "limiares_mulher": {
+   "beginner": 2,
+   "novice": 4,
+   "intermediate": 7,
+   "advanced": 11,
+   "elite": 15
+  }
+ },
+ "adductor-machine": {
+  "nome": "Adductor Machine",
+  "parte_corpo": "Legs",
+  "musculo": "adductors",
+  "unidade": "kg",
+  "expoente_bw": null,
+  "estimado": true,
+  "baseado_em": "leg-extension",
+  "limiares_homem": {
+   "beginner": 49,
+   "novice": 78,
+   "intermediate": 114,
+   "advanced": 158,
+   "elite": 206
+  },
+  "limiares_mulher": {
+   "beginner": 28,
+   "novice": 44,
+   "intermediate": 63,
+   "advanced": 87,
+   "elite": 115
+  }
+ },
+ "abductor-machine": {
+  "nome": "Abductor Machine",
+  "parte_corpo": "Legs",
+  "musculo": "abductors",
+  "unidade": "kg",
+  "expoente_bw": null,
+  "estimado": true,
+  "baseado_em": "leg-extension",
+  "limiares_homem": {
+   "beginner": 43,
+   "novice": 68,
+   "intermediate": 99,
+   "advanced": 137,
+   "elite": 179
+  },
+  "limiares_mulher": {
+   "beginner": 24,
+   "novice": 38,
+   "intermediate": 55,
+   "advanced": 76,
+   "elite": 100
+  }
  }
 }

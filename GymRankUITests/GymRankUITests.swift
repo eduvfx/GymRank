@@ -81,6 +81,10 @@ final class GymRankUITests: XCTestCase {
         XCTAssertTrue(peito.waitForExistence(timeout: 8))
         peito.tap()
 
+        let baixo = app.buttons.containing(NSPredicate(format: "label CONTAINS[c] %@", "Peito inferior")).firstMatch
+        XCTAssertTrue(baixo.waitForExistence(timeout: 8), "o grupo devia abrir os músculos")
+        baixo.tap()
+
         let bench = app.staticTexts["Bench Press"]
         XCTAssertTrue(bench.waitForExistence(timeout: 8), "faltou o exercício Bench Press")
         bench.tap()

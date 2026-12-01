@@ -14,6 +14,8 @@ struct DashboardView: View {
     @Query private var exercises: [Exercise]
     @Query private var sets: [WorkoutSet]
 
+    @State private var abertos: Set<BodyPart> = []
+
     private var summary: RankSummary {
         RankSummary.compute(profile: profile, sets: sets, exercises: exercises)
     }
@@ -25,6 +27,66 @@ struct DashboardView: View {
         }
         guard let melhor = comDados.min(by: { $0.2 < $1.2 }) else { return nil }
         return "Faltam \(String(format: "%.1f", melhor.2)) kg no \(melhor.0) para \(melhor.1.nome)"
+    }
+
+    private func linhaGrupo(_ part: BodyPartRank) -> some View {
+        HStack(spacing: 12) {
+            BodyPartIcon(parte: part.part, size: 34)
+                .frame(width: 44)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(part.part.nome)
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(.white)
+                Text(part.hasData
+                     ? "\(Muscle.doGrupo(part.part).count) músculos · \(summary.exerciseRanks(for: part.part).count) exercícios"
+                     : "sem dados")
+                    .font(.caption2).foregroundStyle(Color.gymMuted)
+            }
+            Spacer()
+            if let p = part.position {
+                VStack(alignment: .trailing, spacing: 3) {
+                    RankBadge(position: p, compact: true)
+                    Text("\(Progresso.lp(progresso: part.progress ?? 0)) LP")
+                        .font(.system(size: 9, weight: .bold, design: .rounded))
+                        .foregroundStyle(p.rank.color)
+                }
+            } else {
+                Text("—").foregroundStyle(Color.gymMuted)
+            }
+            Image(systemName: abertos.contains(part.part) ? "chevron.up" : "chevron.down")
+                .font(.system(size: 10, weight: .bold))
+                .foregroundStyle(Color.gymMuted)
+        }
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: 14).fill(Color.gymCard))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.gymLine, lineWidth: 1))
+    }
+
+    private func linhaMusculo(_ musculo: Muscle, grupo: BodyPart) -> some View {
+        let item = summary.rankDoMusculo(musculo)
+        return HStack(spacing: 10) {
+            Circle()
+                .fill((item?.position?.rank.color ?? Color.gymLine).opacity(0.85))
+                .frame(width: 6, height: 6)
+            Text(musculo.nome)
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(.white)
+            Spacer()
+            if let p = item?.position {
+                Text("\(Progresso.lp(progresso: item?.progress ?? 0)) LP")
+                    .font(.system(size: 9, weight: .bold, design: .rounded))
+                    .foregroundStyle(p.rank.color)
+                RankBadge(position: p, compact: true)
+            } else {
+                Text("sem registos")
+                    .font(.system(size: 9))
+                    .foregroundStyle(Color.gymMuted)
+            }
+        }
+        .padding(.leading, 18)
+        .padding(.trailing, 12)
+        .padding(.vertical, 8)
+        .background(RoundedRectangle(cornerRadius: 11).fill(Color.gymCard2))
     }
 
     var body: some View {
@@ -95,37 +157,29 @@ struct DashboardView: View {
                         }
                     }
 
-                    SectionTitle(text: "Rank por parte do corpo")
+                    SectionTitle(text: "Grupos musculares")
 
                     ForEach(summary.parts) { part in
-                        NavigationLink {
-                            BodyPartView(profile: profile, part: part.part)
-                        } label: {
-                            HStack(spacing: 12) {
-                                BodyPartIcon(parte: part.part, size: 34)
-                                    .frame(width: 44)
-                                VStack(alignment: .leading, spacing: 3) {
-                                    Text(part.part.nome)
-                                        .font(.system(size: 14, weight: .semibold))
-                                        .foregroundStyle(.white)
-                                    Text(part.hasData
-                                         ? "\(summary.exerciseRanks(for: part.part).count) exercício(s) com registos"
-                                         : "sem dados")
-                                        .font(.caption2).foregroundStyle(Color.gymMuted)
-                                }
-                                Spacer()
-                                if let p = part.position {
-                                    RankBadge(position: p, compact: true)
-                                } else {
-                                    Text("—").foregroundStyle(Color.gymMuted)
+                        VStack(spacing: 6) {
+                            Button {
+                                if abertos.contains(part.part) { abertos.remove(part.part) } else { abertos.insert(part.part) }
+                            } label: {
+                                linhaGrupo(part)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("parte-\(part.part.rawValue)")
+
+                            if abertos.contains(part.part) {
+                                ForEach(Muscle.doGrupo(part.part)) { musculo in
+                                    NavigationLink {
+                                        BodyPartView(profile: profile, part: part.part, muscle: musculo)
+                                    } label: {
+                                        linhaMusculo(musculo, grupo: part.part)
+                                    }
+                                    .buttonStyle(.plain)
                                 }
                             }
-                            .padding(12)
-                            .background(RoundedRectangle(cornerRadius: 14).fill(Color.gymCard))
-                            .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.gymLine, lineWidth: 1))
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("parte-\(part.part.rawValue)")
                     }
 
                     NavigationLink {

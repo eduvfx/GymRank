@@ -30,6 +30,20 @@ struct ExerciseRank: Identifiable {
     var next: (next: RankPosition, falta: Double)? { thresholds.kilosToNext(value: bestUMRM) }
 }
 
+struct MuscleRank: Identifiable {
+    let muscle: Muscle
+    let score: Double?
+
+    var id: String { muscle.rawValue }
+    var position: RankPosition? { score.map { RankEngine.position(forScore: $0) } }
+    var progress: Double? { score.map { RankEngine.progress(forScore: $0) } }
+    var olympiaPoints: Int? {
+        guard let score, score >= 21 else { return nil }
+        return RankEngine.aggregatePoints(forScore: score)
+    }
+    var hasData: Bool { score != nil }
+}
+
 struct BodyPartRank: Identifiable {
     let part: BodyPart
     let score: Double?
@@ -47,6 +61,7 @@ struct BodyPartRank: Identifiable {
 struct RankSummary {
     let profile: UserProfile
     let exercises: [ExerciseRank]
+    let muscles: [MuscleRank]
     let parts: [BodyPartRank]
     let overall: Double?
 
@@ -59,6 +74,14 @@ struct RankSummary {
 
     func exerciseRanks(for part: BodyPart) -> [ExerciseRank] {
         exercises.filter { $0.exercise.parte == part }.sorted { $0.bestUMRM > $1.bestUMRM }
+    }
+
+    func rankDoMusculo(_ musculo: Muscle) -> MuscleRank? {
+        muscles.first { $0.muscle == musculo }
+    }
+
+    func exercisesDoMusculo(_ musculo: Muscle) -> [ExerciseRank] {
+        exercises.filter { $0.exercise.standard?.musculo == musculo }
     }
 
     func rank(for standardID: String) -> ExerciseRank? {
@@ -87,12 +110,17 @@ struct RankSummary {
                                       lastDate: mine.map({ $0.data }).max()))
         }
 
+        let muscles = Muscle.allCases.map { musculo -> MuscleRank in
+            let scores = ranks.filter { $0.exercise.standard?.musculo == musculo }.map { $0.score }
+            return MuscleRank(muscle: musculo, score: RankEngine.averageScore(scores))
+        }
+
         let parts = BodyPart.allCases.map { part -> BodyPartRank in
-            let scores = ranks.filter { $0.exercise.parte == part }.map { $0.score }
+            let scores = muscles.filter { $0.muscle.grupo == part }.compactMap { $0.score }
             return BodyPartRank(part: part, score: RankEngine.averageScore(scores))
         }
 
         let overall = RankEngine.averageScore(parts.compactMap { $0.score })
-        return RankSummary(profile: profile, exercises: ranks, parts: parts, overall: overall)
+        return RankSummary(profile: profile, exercises: ranks, muscles: muscles, parts: parts, overall: overall)
     }
 }

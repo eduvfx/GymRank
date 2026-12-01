@@ -11,6 +11,7 @@ import SwiftData
 struct BodyPartView: View {
     let profile: UserProfile
     let part: BodyPart
+    var muscle: Muscle? = nil
 
     @Query private var exercises: [Exercise]
     @Query private var sets: [WorkoutSet]
@@ -20,11 +21,25 @@ struct BodyPartView: View {
     }
 
     private var daParte: [Exercise] {
-        exercises.filter { $0.parte == part }.sorted { $0.nome < $1.nome }
+        let base = exercises.filter { $0.parte == part }
+        let filtrados = muscle == nil ? base : base.filter { $0.standard?.musculo == muscle }
+        return filtrados.sorted { $0.nome < $1.nome }
+    }
+
+    private var rankDeMusculo: MuscleRank? {
+        muscle.flatMap { summary.rankDoMusculo($0) }
     }
 
     private var rankDaParte: BodyPartRank? {
         summary.parts.first { $0.part == part }
+    }
+
+    private var posicaoMostrada: RankPosition? {
+        muscle == nil ? rankDaParte?.position : rankDeMusculo?.position
+    }
+
+    private var progressoMostrado: Double {
+        muscle == nil ? (rankDaParte?.progress ?? 0) : (rankDeMusculo?.progress ?? 0)
     }
 
     var body: some View {
@@ -46,7 +61,7 @@ struct BodyPartView: View {
                 .padding(16)
             }
         }
-        .navigationTitle(part.nome)
+        .navigationTitle(muscle?.nome ?? part.nome)
         .navigationBarTitleDisplayMode(.inline)
     }
 
@@ -55,31 +70,34 @@ struct BodyPartView: View {
     private var cabecalho: some View {
         GymCard {
             VStack(alignment: .leading, spacing: 8) {
-                SectionTitle(text: "Rank da parte do corpo")
+                SectionTitle(text: muscle == nil ? "Rank do grupo" : "Rank do músculo")
                 HStack(spacing: 8) {
-                    Text(rankDaParte?.position?.nome ?? "Sem dados")
+                    Text(posicaoMostrada?.nome ?? "Sem dados")
                         .font(.system(size: 24, weight: .heavy, design: .rounded))
                         .foregroundStyle(cor)
+                    Text(Progresso.lp(progresso: progressoMostrado).description + " LP")
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundStyle(cor.opacity(0.9))
                     Spacer()
                     subtitulo
                 }
-                RankProgressBar(position: rankDaParte?.position,
-                                progress: rankDaParte?.progress ?? 0)
+                RankProgressBar(position: posicaoMostrada,
+                                progress: progressoMostrado)
             }
         }
     }
 
     private var cor: Color {
-        rankDaParte?.position?.rank.color ?? Color.gymMuted
+        posicaoMostrada?.rank.color ?? Color.gymMuted
     }
 
     @ViewBuilder
     private var subtitulo: some View {
-        if let pontos = rankDaParte?.olympiaPoints {
+        if let pontos = (muscle == nil ? rankDaParte?.olympiaPoints : rankDeMusculo?.olympiaPoints) {
             Text("\(pontos) pts")
                 .font(.system(size: 12, weight: .bold))
                 .foregroundStyle(cor)
-        } else if let progresso = rankDaParte?.progress {
+        } else if let progresso = (muscle == nil ? rankDaParte?.progress : rankDeMusculo?.progress) {
             Text("\(Int(progresso * 100))% para o próximo")
                 .font(.caption2)
                 .foregroundStyle(Color.gymMuted)
