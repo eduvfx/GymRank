@@ -88,7 +88,12 @@ struct BodyPartView: View {
 
     private func linha(_ exercise: Exercise) -> some View {
         let posicao = summary.rank(for: exercise.standardID)
-        return HStack(spacing: 8) {
+        return HStack(spacing: 10) {
+            Image("exercicio-\(exercise.standardID)-fim")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 58, height: 58)
+                .background(RoundedRectangle(cornerRadius: 10).fill(Color.gymCard2))
             VStack(alignment: .leading, spacing: 3) {
                 Text(exercise.nome)
                     .font(.system(size: 14, weight: .semibold))
@@ -109,15 +114,19 @@ struct BodyPartView: View {
         .overlay(RoundedRectangle(cornerRadius: 13).stroke(Color.gymLine, lineWidth: 1))
     }
 
+    private func ultimaSerie(_ exercise: Exercise) -> WorkoutSet? {
+        sets.filter { $0.standardID == exercise.standardID }.max { $0.data < $1.data }
+    }
+
     private func textoDetalhe(_ exercise: Exercise, _ posicao: ExerciseRank?) -> String {
-        guard let posicao else {
-            return exercise.standard == nil ? "peso corporal" : "sem registos"
+        guard let serie = ultimaSerie(exercise) else {
+            return "sem registos · 0 kg × 0 reps"
         }
-        let kg = String(format: "%.1f", posicao.bestUMRM)
-        if let data = posicao.lastDate {
-            return "melhor 1RM \(kg) kg · \(Self.formatter.string(from: data))"
-        }
-        return "melhor 1RM \(kg) kg"
+        let peso = String(format: "%.1f", serie.pesoKg)
+        let base = "\(peso) kg × \(serie.reps) reps"
+        guard let posicao else { return base }
+        let umRM = String(format: "%.1f", posicao.bestUMRM)
+        return "\(base) · 1RM \(umRM) kg"
     }
 
     static let formatter: DateFormatter = {

@@ -45,7 +45,6 @@ struct ExerciseDetailView: View {
                     fotos
                     SectionTitle(text: tituloEscada)
                     escada
-                    botaoRegistar
                 }
                 .padding(16)
             }
@@ -171,17 +170,4 @@ struct ExerciseDetailView: View {
         atual ? posicao.rank.color.opacity(0.5) : Color.gymLine
     }
 
-    private var botaoRegistar: some View {
-        NavigationLink {
-            CalculadoraRankView(profile: profile, exercises: exercises, preselect: exercise)
-        } label: {
-            Text("Calcular rank com este exercício")
-                .font(.system(size: 16, weight: .bold))
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 13)
-                .background(RoundedRectangle(cornerRadius: 14).fill(Color.gymAccent))
-                .foregroundStyle(.white)
-        }
-        .padding(.top, 4)
-    }
 }

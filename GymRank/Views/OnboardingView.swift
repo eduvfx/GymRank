@@ -11,6 +11,9 @@ import SwiftData
 struct OnboardingView: View {
     let existing: UserProfile?
 
+    @Environment(\.dismiss) private var dismiss
+    @State private var guardado = false
+
     @Environment(\.modelContext) private var context
     @State private var nome: String = ""
     @State private var idade: Int = 24
@@ -116,10 +119,19 @@ struct OnboardingView: View {
                     .disabled(!idadeValida || !pesoValido)
                     .accessibilityIdentifier("guardarPerfil")
                     .padding(.top, 4)
+
+                    if guardado {
+                        Text("Perfil actualizado com sucesso.")
+                            .font(.caption)
+                            .foregroundStyle(Color.gymAccent)
+                            .accessibilityIdentifier("avisoPerfilGuardado")
+                    }
                 }
                 .padding(18)
             }
         }
+        .navigationTitle(existing == nil ? "Boas-vindas" : "Editar perfil")
+        .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             if let existing {
                 nome = existing.nome
@@ -142,5 +154,9 @@ struct OnboardingView: View {
             context.insert(UserProfile(nome: nome, idade: idade, pesoKg: peso, alturaCm: altura, sexo: sexo))
         }
         try? context.save()
+        guardado = true
+        if existing != nil {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { dismiss() }
+        }
     }
 }
