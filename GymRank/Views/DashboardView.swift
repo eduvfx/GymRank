@@ -142,7 +142,7 @@ struct DashboardView: View {
                     GymCard {
                         VStack(alignment: .leading, spacing: 8) {
                             SectionTitle(text: "Corpo por rank")
-                            BodyGraph(partes: summary.parts)
+                            BodyGraph(musculos: summary.muscles)
                         }
                     }
 
