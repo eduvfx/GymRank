@@ -34,6 +34,9 @@ SOURCES = [
     'Views/ActiveWorkoutView.swift',
     'Views/PhotoExerciseView.swift',
     'Views/BodyPartIcon.swift',
+    'Views/ProgressoViews.swift',
+    'Views/GaleriaViews.swift',
+    'Engine/Progresso.swift',
 ]
 RESOURCES = ['Assets.xcassets']
 UNIT_TESTS = ['RankEngineTests.swift', 'SessionTests.swift']
