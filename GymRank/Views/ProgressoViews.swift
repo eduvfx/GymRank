@@ -5,67 +5,31 @@ struct BodyGraph: View {
     let partes: [BodyPartRank]
 
     private func cor(_ parte: BodyPart) -> Color {
-        partes.first { $0.part == parte }?.position?.rank.color ?? Color.gymLine
+        partes.first { $0.part == parte }?.position?.rank.color ?? Color.gymMuted
+    }
+
+    private func temDados(_ parte: BodyPart) -> Bool {
+        partes.first { $0.part == parte }?.position != nil
     }
 
     var body: some View {
-        VStack(spacing: 8) {
-            HStack(alignment: .top, spacing: 18) {
-                figura(frente: true)
-                figura(frente: false)
-            }
-            .frame(maxWidth: .infinity)
+        ZStack {
+            Image("corpo-base")
+                .resizable()
+                .scaledToFit()
 
-        }
-    }
-
-    private func figura(frente: Bool) -> some View {
-        Canvas { contexto, tamanho in
-            let l = tamanho.width
-            let a = tamanho.height
-            let base = Color(hex: "232B3A")
-
-            func caixa(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat, _ r: CGFloat, _ cor: Color) {
-                let rect = CGRect(x: x * l, y: y * a, width: w * l, height: h * a)
-                contexto.fill(Path(roundedRect: rect, cornerRadius: r * l), with: .color(cor))
-            }
-
-            caixa(0.40, 0.02, 0.20, 0.13, 0.09, base)
-            caixa(0.44, 0.14, 0.12, 0.05, 0.02, base)
-            caixa(0.30, 0.19, 0.40, 0.34, 0.10, base)
-            caixa(0.16, 0.21, 0.12, 0.30, 0.06, base)
-            caixa(0.72, 0.21, 0.12, 0.30, 0.06, base)
-            caixa(0.33, 0.53, 0.14, 0.28, 0.07, base)
-            caixa(0.53, 0.53, 0.14, 0.28, 0.07, base)
-            caixa(0.35, 0.80, 0.11, 0.17, 0.05, base)
-            caixa(0.54, 0.80, 0.11, 0.17, 0.05, base)
-
-            if frente {
-                caixa(0.17, 0.20, 0.11, 0.09, 0.05, cor(.shoulders))
-                caixa(0.72, 0.20, 0.11, 0.09, 0.05, cor(.shoulders))
-                caixa(0.31, 0.22, 0.38, 0.14, 0.06, cor(.chest))
-                caixa(0.34, 0.37, 0.32, 0.15, 0.04, cor(.core))
-                caixa(0.17, 0.30, 0.10, 0.20, 0.05, cor(.arms))
-                caixa(0.73, 0.30, 0.10, 0.20, 0.05, cor(.arms))
-                caixa(0.33, 0.54, 0.13, 0.24, 0.06, cor(.legs))
-                caixa(0.54, 0.54, 0.13, 0.24, 0.06, cor(.legs))
-                caixa(0.35, 0.81, 0.10, 0.15, 0.05, cor(.calves))
-                caixa(0.55, 0.81, 0.10, 0.15, 0.05, cor(.calves))
-            } else {
-                caixa(0.28, 0.20, 0.44, 0.20, 0.08, cor(.back))
-                caixa(0.34, 0.40, 0.32, 0.12, 0.04, cor(.back))
-                caixa(0.17, 0.20, 0.11, 0.09, 0.05, cor(.shoulders))
-                caixa(0.72, 0.20, 0.11, 0.09, 0.05, cor(.shoulders))
-                caixa(0.17, 0.30, 0.10, 0.20, 0.05, cor(.arms))
-                caixa(0.73, 0.30, 0.10, 0.20, 0.05, cor(.arms))
-                caixa(0.33, 0.54, 0.13, 0.24, 0.06, cor(.legs))
-                caixa(0.54, 0.54, 0.13, 0.24, 0.06, cor(.legs))
-                caixa(0.35, 0.81, 0.10, 0.15, 0.05, cor(.calves))
-                caixa(0.55, 0.81, 0.10, 0.15, 0.05, cor(.calves))
+            ForEach(BodyPart.allCases, id: \.self) { parte in
+                Image("corpo-\(parte.rawValue)")
+                    .resizable()
+                    .scaledToFit()
+                    .renderingMode(.template)
+                    .foregroundStyle(cor(parte))
+                    .opacity(temDados(parte) ? 1 : 0.22)
             }
         }
-        .frame(width: 96, height: 190)
-        .accessibilityHidden(true)
+        .frame(maxWidth: .infinity)
+        .frame(height: 210)
+        .accessibilityIdentifier("bodygraph")
     }
 }
 
