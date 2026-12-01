@@ -248,7 +248,7 @@ enum RankEngine {
         let base = published.contains(where: { $0 > 0 }) ? published : entry.male
         guard base.count == 5, base.allSatisfy({ $0 > 0 }) else { return nil }
         let nov = base[0], beg = base[1], inter = base[2], adv = base[3], eli = base[4]
-        let raw = [0.0, nov, beg, (beg + inter) / 2, inter, adv, (adv + eli) / 2, eli]
+        let raw = [0.0, nov, beg, (beg + inter) / 2, inter + (adv - inter) / 3, adv, (adv + eli) / 2, eli]
         let factor = weightFactor(pesoKg: pesoKg, sexo: sexo, exp: entry.exp) * ageFactor(idade)
         return raw.map { (($0 * factor) * 10).rounded() / 10 }
     }
