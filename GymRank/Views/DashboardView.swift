@@ -53,9 +53,16 @@ struct DashboardView: View {
                                      progress: summary.overallProgress,
                                      points: summary.overallPoints)
                             if let p = summary.overallPosition {
-                                Text("Top \(100 - RankEngine.percentil(for: p, progress: summary.overallProgress))% dos utilizadores")
-                                    .font(.caption2)
-                                    .foregroundStyle(Color.gymMuted)
+                                HStack(spacing: 10) {
+                                    Text("Top \(100 - RankEngine.percentil(for: p, progress: summary.overallProgress))% dos utilizadores")
+                                        .accessibilityIdentifier("topPercentual")
+                                    Text("•")
+                                    Text(p.isOlympia ? "\(summary.overallPoints ?? 0) pontos"
+                                                     : "\(Progresso.lp(progresso: summary.overallProgress)) LP")
+                                        .accessibilityIdentifier("lpGeral")
+                                }
+                                .font(.system(size: 11, weight: .semibold))
+                                .foregroundStyle(Color.gymMuted)
                             }
                             if let objetivo = proximoObjetivo {
                                 Text(objetivo)
@@ -105,7 +112,7 @@ struct DashboardView: View {
                                         .font(.system(size: 14, weight: .semibold))
                                         .foregroundStyle(.white)
                                     Text(part.hasData
-                                         ? "\(summary.exerciseRanks(for: part.part).count) exercício(s) · \(part.position?.isOlympia == true ? "\(part.olympiaPoints ?? 0) pts" : "\(Progresso.lp(progresso: part.progress ?? 0)) LP")"
+                                         ? "\(summary.exerciseRanks(for: part.part).count) exercício(s) com registos"
                                          : "sem dados")
                                         .font(.caption2).foregroundStyle(Color.gymMuted)
                                 }

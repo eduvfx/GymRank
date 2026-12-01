@@ -123,7 +123,11 @@ struct BodyPartView: View {
             return "sem registos · 0 kg × 0 reps"
         }
         let peso = String(format: "%.1f", serie.pesoKg)
-        let base = "\(peso) kg × \(serie.reps) reps"
+        var base = "\(peso) kg × \(serie.reps) reps"
+        if let posicao {
+            base += posicao.isOlympia ? " · \(posicao.isOlympia ? 0 : 0) pts"
+                                      : " · \(Progresso.lp(progresso: posicao.progress)) LP"
+        }
         guard let posicao else { return base }
         let umRM = String(format: "%.1f", posicao.bestUMRM)
         return "\(base) · 1RM \(umRM) kg"

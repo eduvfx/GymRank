@@ -88,7 +88,12 @@ struct ExerciseDetailView: View {
             Text(linha1RM(meu))
                 .font(.caption)
                 .foregroundStyle(Color.gymMuted)
-            Text("Estás no top \(100 - RankEngine.percentil(for: meu.position, progress: meu.progress))% deste exercício")
+            VStack(spacing: 2) {
+                Text("Estás no top \(100 - RankEngine.percentil(for: meu.position, progress: meu.progress))% deste exercício")
+                Text(meu.position.isOlympia ? "\(meu.olympiaPoints) pontos" : "\(Progresso.lp(progresso: meu.progress)) LP")
+                    .fontWeight(.bold)
+                    .foregroundStyle(meu.position.rank.color)
+            }
                 .font(.caption2)
                 .foregroundStyle(Color.gymMuted)
             if meu.position.isOlympia {
