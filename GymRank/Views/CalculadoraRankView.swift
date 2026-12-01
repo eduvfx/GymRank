@@ -394,10 +394,12 @@ struct SeletorExercicio: View {
 
     @State private var procura = ""
     @State private var parteFiltrada: BodyPart?
+    @State private var musculoFiltrado: Muscle?
 
     private var filtrados: [Exercise] {
         var base = exercicios
         if let parteFiltrada { base = base.filter { $0.parte == parteFiltrada } }
+        if let musculoFiltrado { base = base.filter { $0.standard?.musculo == musculoFiltrado } }
         guard !procura.isEmpty else { return base }
         return base.filter { $0.nome.localizedCaseInsensitiveContains(procura) }
     }
@@ -408,7 +410,10 @@ struct SeletorExercicio: View {
                 Color.gymBackground.ignoresSafeArea()
                 VStack(spacing: 8) {
                     FiltroMusculos(parte: $parteFiltrada)
+                        .onChange(of: parteFiltrada) { _, _ in musculoFiltrado = nil }
                         .padding(.top, 4)
+                    BotaoFiltroMusculo(musculo: $musculoFiltrado)
+                        .padding(.horizontal, 2)
                     List(filtrados) { ex in
                     Button {
                         selecionado = ex.standardID

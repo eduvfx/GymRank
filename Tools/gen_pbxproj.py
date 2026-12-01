@@ -25,6 +25,7 @@ SOURCES = [
     'Views/BodyPartView.swift',
     'Views/ExerciseDetailView.swift',
     'Views/CalculadoraRankView.swift',
+    'Views/FiltroMusculoView.swift',
     'Views/HistoryView.swift',
     'Views/ProgressView.swift',
     'Views/RanksView.swift',

@@ -83,6 +83,7 @@ struct CatalogoView: View {
     @Query private var sets: [WorkoutSet]
     @State private var procura = ""
     @State private var parteFiltrada: BodyPart?
+    @State private var musculoFiltrado: Muscle?
 
     private var resumo: RankSummary {
         RankSummary.compute(profile: profile, sets: sets, exercises: exercises)
@@ -91,6 +92,7 @@ struct CatalogoView: View {
     private var filtrados: [Exercise] {
         var base = exercises.sorted { $0.nome < $1.nome }
         if let parteFiltrada { base = base.filter { $0.parte == parteFiltrada } }
+        if let musculoFiltrado { base = base.filter { $0.standard?.musculo == musculoFiltrado } }
         guard !procura.isEmpty else { return base }
         return base.filter { $0.nome.localizedCaseInsensitiveContains(procura) }
     }
@@ -101,6 +103,8 @@ struct CatalogoView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 10) {
                     FiltroMusculos(parte: $parteFiltrada)
+                        .onChange(of: parteFiltrada) { _, _ in musculoFiltrado = nil }
+                    BotaoFiltroMusculo(musculo: $musculoFiltrado)
                     ForEach(BodyPart.allCases, id: \.self) { parte in
                         let daParte = filtrados.filter { $0.parte == parte }
                         if !daParte.isEmpty {
