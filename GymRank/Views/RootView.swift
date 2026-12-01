@@ -40,6 +40,8 @@ struct RootView: View {
 struct MainTabView: View {
     let profile: UserProfile
 
+    @Query(sort: \Exercise.nome) private var exercises: [Exercise]
+
     var body: some View {
         TabView {
             NavigationStack {
