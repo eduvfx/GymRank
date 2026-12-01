@@ -22,8 +22,7 @@ struct BodyGraph: View {
                 Image("corpo-\(parte.rawValue)")
                     .resizable()
                     .scaledToFit()
-                    .colorMultiply(cor(parte))
-                    .opacity(temDados(parte) ? 1 : 0.22)
+                    .colorMultiply(temDados(parte) ? cor(parte) : Color(hex: "56617A"))
             }
         }
         .frame(maxWidth: .infinity)
