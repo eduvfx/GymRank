@@ -88,7 +88,7 @@ struct ExerciseDetailView: View {
             Text(linha1RM(meu))
                 .font(.caption)
                 .foregroundStyle(Color.gymMuted)
-            Text("Mais forte do que \(RankEngine.percentil(for: meu.position, progress: meu.progress))% dos praticantes")
+            Text("Estás no top \(100 - RankEngine.percentil(for: meu.position, progress: meu.progress))% deste exercício")
                 .font(.caption2)
                 .foregroundStyle(Color.gymMuted)
             if meu.position.isOlympia {

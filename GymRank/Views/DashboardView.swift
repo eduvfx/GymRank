@@ -86,13 +86,6 @@ struct DashboardView: View {
 
                     GymCard {
                         VStack(alignment: .leading, spacing: 8) {
-                            SectionTitle(text: "Dias de treino")
-                            CalendarioTreinos(dias: Progresso.diasComTreino(sets))
-                        }
-                    }
-
-                    GymCard {
-                        VStack(alignment: .leading, spacing: 8) {
                             SectionTitle(text: "Evolução do rank geral")
                             GraficoEvolucao(pontos: Progresso.evolucao(profile: profile, sets: sets, exercises: exercises))
                         }

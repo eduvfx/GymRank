@@ -82,13 +82,15 @@ struct CatalogoView: View {
     @Query private var exercises: [Exercise]
     @Query private var sets: [WorkoutSet]
     @State private var procura = ""
+    @State private var parteFiltrada: BodyPart?
 
     private var resumo: RankSummary {
         RankSummary.compute(profile: profile, sets: sets, exercises: exercises)
     }
 
     private var filtrados: [Exercise] {
-        let base = exercises.sorted { $0.nome < $1.nome }
+        var base = exercises.sorted { $0.nome < $1.nome }
+        if let parteFiltrada { base = base.filter { $0.parte == parteFiltrada } }
         guard !procura.isEmpty else { return base }
         return base.filter { $0.nome.localizedCaseInsensitiveContains(procura) }
     }
@@ -98,6 +100,7 @@ struct CatalogoView: View {
             Color.gymBackground.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 10) {
+                    FiltroMusculos(parte: $parteFiltrada)
                     ForEach(BodyPart.allCases, id: \.self) { parte in
                         let daParte = filtrados.filter { $0.parte == parte }
                         if !daParte.isEmpty {
@@ -144,5 +147,34 @@ struct CatalogoView: View {
         .padding(10)
         .background(RoundedRectangle(cornerRadius: 12).fill(Color.gymCard))
         .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.gymLine, lineWidth: 1))
+    }
+}
+
+struct FiltroMusculos: View {
+    @Binding var parte: BodyPart?
+
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 7) {
+                chip("Todos", ativo: parte == nil) { parte = nil }
+                ForEach(BodyPart.allCases, id: \.self) { item in
+                    chip(item.nome, ativo: parte == item) { parte = item }
+                }
+            }
+            .padding(.horizontal, 2)
+        }
+    }
+
+    private func chip(_ texto: String, ativo: Bool, acao: @escaping () -> Void) -> some View {
+        Button(action: acao) {
+            Text(texto)
+                .font(.system(size: 11, weight: ativo ? .bold : .medium))
+                .foregroundStyle(ativo ? Color.white : Color.gymMuted)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(Capsule().fill(ativo ? Color.gymAccent : Color.gymCard))
+                .overlay(Capsule().stroke(Color.gymLine, lineWidth: ativo ? 0 : 1))
+        }
+        .buttonStyle(.plain)
     }
 }

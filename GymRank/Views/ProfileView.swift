@@ -12,6 +12,7 @@ struct ProfileView: View {
     @Bindable var profile: UserProfile
 
     @Query private var exercises: [Exercise]
+    @Query private var sets: [WorkoutSet]
 
     var body: some View {
         ZStack {
@@ -76,6 +77,13 @@ struct ProfileView: View {
                             .foregroundStyle(.white)
                     }
                     .accessibilityIdentifier("abrirRanks")
+
+                    GymCard {
+                        VStack(alignment: .leading, spacing: 8) {
+                            SectionTitle(text: "Dias de treino")
+                            CalendarioTreinos(dias: Progresso.diasComTreino(sets))
+                        }
+                    }
 
                     GymCard {
                         VStack(alignment: .leading, spacing: 6) {

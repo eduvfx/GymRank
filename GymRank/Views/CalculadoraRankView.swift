@@ -369,17 +369,23 @@ struct SeletorExercicio: View {
     var escolher: () -> Void
 
     @State private var procura = ""
+    @State private var parteFiltrada: BodyPart?
 
     private var filtrados: [Exercise] {
-        guard !procura.isEmpty else { return exercicios }
-        return exercicios.filter { $0.nome.localizedCaseInsensitiveContains(procura) }
+        var base = exercicios
+        if let parteFiltrada { base = base.filter { $0.parte == parteFiltrada } }
+        guard !procura.isEmpty else { return base }
+        return base.filter { $0.nome.localizedCaseInsensitiveContains(procura) }
     }
 
     var body: some View {
         NavigationStack {
             ZStack {
                 Color.gymBackground.ignoresSafeArea()
-                List(filtrados) { ex in
+                VStack(spacing: 8) {
+                    FiltroMusculos(parte: $parteFiltrada)
+                        .padding(.top, 4)
+                    List(filtrados) { ex in
                     Button {
                         selecionado = ex.standardID
                         escolher()
@@ -404,12 +410,14 @@ struct SeletorExercicio: View {
                             }
                         }
                     }
-                    .listRowBackground(Color.gymCard)
+                        .listRowBackground(Color.gymCard)
+                    }
+                    .listStyle(.plain)
+                    .scrollContentBackground(.hidden)
                 }
-                .scrollContentBackground(.hidden)
                 .searchable(text: $procura, prompt: "Procurar exercício")
             }
-            .navigationTitle("Exercício")
+            .navigationTitle("Escolher exercício")
             .navigationBarTitleDisplayMode(.inline)
         }
     }
