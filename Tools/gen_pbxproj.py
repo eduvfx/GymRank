@@ -37,6 +37,7 @@ SOURCES = [
     'Views/ProgressoViews.swift',
     'Views/GaleriaViews.swift',
     'Engine/Progresso.swift',
+    'Engine/Musculos.swift',
 ]
 RESOURCES = ['Assets.xcassets']
 UNIT_TESTS = ['RankEngineTests.swift', 'SessionTests.swift', 'ProgressoTests.swift']
