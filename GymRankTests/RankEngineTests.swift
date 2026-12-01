@@ -61,7 +61,7 @@ final class RankEngineTests: XCTestCase {
         XCTAssertEqual(cuts[3], 47.7, accuracy: 0.6)     // Prata 1  (= Beginner)
         XCTAssertEqual(cuts[6], 68.1, accuracy: 0.6)     // Ouro 1   (= Novice)
         XCTAssertEqual(cuts[12], 93.4, accuracy: 0.6)    // Diamante 1 (= Intermediate)
-        XCTAssertEqual(cuts[18], 123.5, accuracy: 0.7)   // Titã 1   (= Advanced)
+        XCTAssertEqual(cuts[18], 136.4, accuracy: 0.7)   // Titã 1   (= meio entre Advanced e Elite)
         XCTAssertEqual(cuts[21], 155.6, accuracy: 0.8)   // Olympia  (= Elite)
     }
 
@@ -74,11 +74,21 @@ final class RankEngineTests: XCTestCase {
         XCTAssertEqual(t.position(forUMRM: 70).nome, "Ouro 1")
         XCTAssertEqual(t.position(forUMRM: 75).nome, "Ouro 2")
         XCTAssertEqual(t.position(forUMRM: 100).nome, "Diamante 2")
-        XCTAssertEqual(t.position(forUMRM: 110).nome, "Campeão 1")
-        XCTAssertEqual(t.position(forUMRM: 130).nome, "Titã 1")
-        XCTAssertEqual(t.position(forUMRM: 140).nome, "Titã 2")
+        XCTAssertEqual(t.position(forUMRM: 110).nome, "Diamante 3")
+        XCTAssertEqual(t.position(forUMRM: 130).nome, "Campeão 3")
+        XCTAssertEqual(t.position(forUMRM: 140).nome, "Titã 1")
         XCTAssertEqual(t.position(forUMRM: 156).nome, "Olympia")
         XCTAssertEqual(t.position(forUMRM: 250).nome, "Olympia")
+    }
+
+    func testLatPulldownNaoInflaciona() {
+        guard let lat = StandardsData.todos.first(where: { $0.id == "lat-pulldown" }) else {
+            return XCTFail("lat-pulldown em falta")
+        }
+        let t = RankEngine.thresholds(entry: lat, sexo: .masculino, pesoKg: 80, idade: 24)
+        let umRM = RankEngine.oneRepMax(pesoKg: 75, reps: 9)
+        let posicao = t.position(forUMRM: umRM)
+        XCTAssertEqual(posicao.rank, .diamante, "75 kg x 9 no lat pulldown devia ser Diamante")
     }
 
     func testKilosToNextLevel() {
