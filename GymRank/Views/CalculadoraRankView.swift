@@ -222,40 +222,58 @@ struct CalculadoraRankView: View {
         if !registos.isEmpty {
             SectionTitle(text: "Histórico dos cálculos")
             ForEach(registos.prefix(20)) { registo in
-                HStack(spacing: 10) {
-                    Image("exercicio-\(registo.standardID)-fim")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 48, height: 48)
-                        .background(RoundedRectangle(cornerRadius: 9).fill(Color.gymCard2))
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(exerciciosDoCatalogo.first { $0.standardID == registo.standardID }?.nome ?? registo.standardID)
-                            .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(.white)
-                        Text("\(String(format: "%.1f", registo.pesoKg)) kg × \(registo.reps) reps")
-                            .font(.caption2)
-                            .foregroundStyle(Color.gymMuted)
-                    }
-                    Spacer()
-                    if let standard = ejerciciosStandard(registo.standardID) {
-                        let limiares = RankEngine.thresholds(entry: standard, sexo: profile.sexo,
-                                                             pesoKg: profile.pesoKg, idade: profile.idade)
-                        if !limiares.isEmpty {
-                            RankBadge(position: limiares.position(forUMRM: registo.umRM), compact: true)
-                        }
-                    }
-                }
-                .padding(10)
-                .background(RoundedRectangle(cornerRadius: 12).fill(Color.gymCard))
-                .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.gymLine, lineWidth: 1))
+                linhaHistorico(registo)
             }
         }
     }
 
-    private var ejerciciosDoCatalogo: [Exercise] { comStandard }
+    private func linhaHistorico(_ registo: WorkoutSet) -> some View {
+        HStack(spacing: 10) {
+            Image("exercicio-\(registo.standardID)-fim")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 48, height: 48)
+                .background(RoundedRectangle(cornerRadius: 9).fill(Color.gymCard2))
 
-    private func ejerciciosStandard(_ id: String) -> StandardEntry? {
-        comStandard.first { $0.standardID == id }?.standard
+            VStack(alignment: .leading, spacing: 2) {
+                Text(nomeDoExercicio(registo.standardID))
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(.white)
+                Text(textoDaSerie(registo))
+                    .font(.caption2)
+                    .foregroundStyle(Color.gymMuted)
+            }
+
+            Spacer()
+
+            if let posicao = posicaoDoRegisto(registo) {
+                RankBadge(position: posicao, compact: true)
+            }
+        }
+        .padding(10)
+        .background(RoundedRectangle(cornerRadius: 12).fill(Color.gymCard))
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.gymLine, lineWidth: 1))
+    }
+
+    private func nomeDoExercicio(_ id: String) -> String {
+        comStandard.first { $0.standardID == id }?.nome ?? "Exercício"
+    }
+
+    private func textoDaSerie(_ registo: WorkoutSet) -> String {
+        let peso = String(format: "%.1f", registo.pesoKg)
+        return peso + " kg × " + String(registo.reps) + " reps"
+    }
+
+    private func posicaoDoRegisto(_ registo: WorkoutSet) -> RankPosition? {
+        guard let standard = comStandard.first(where: { $0.standardID == registo.standardID })?.standard else {
+            return nil
+        }
+        let limiares = RankEngine.thresholds(entry: standard,
+                                             sexo: profile.sexo,
+                                             pesoKg: profile.pesoKg,
+                                             idade: profile.idade)
+        guard !limiares.isEmpty else { return nil }
+        return limiares.position(forUMRM: registo.umRM)
     }
 
     private var cartaoResultado: some View {

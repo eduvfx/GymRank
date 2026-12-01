@@ -40,7 +40,7 @@ struct HistoryView: View {
                 List {
                     ForEach(sets) { item in
                         HStack(spacing: 10) {
-                            Image("exercicio-\(item.standardID)-fim")
+                            Image("exercicio-\(item.standardID ?? "")-fim")
                                 .resizable()
                                 .scaledToFit()
                                 .frame(width: 54, height: 54)
