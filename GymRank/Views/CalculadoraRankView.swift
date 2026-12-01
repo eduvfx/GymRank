@@ -221,6 +221,7 @@ struct CalculadoraRankView: View {
     private var historicoCalculos: some View {
         if !registos.isEmpty {
             SectionTitle(text: "Histórico dos cálculos")
+                .accessibilityIdentifier("historicoCalculos")
             ForEach(registos.prefix(20)) { registo in
                 linhaHistorico(registo)
             }
