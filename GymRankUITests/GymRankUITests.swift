@@ -41,9 +41,11 @@ final class GymRankUITests: XCTestCase {
     func test01_OnboardingCreatesProfileAndShowsDashboard() {
         garantirPerfil()
         XCTAssertTrue(app.staticTexts["Painel"].exists || app.navigationBars["Painel"].exists)
-        XCTAssertTrue(app.staticTexts["Rank por parte do corpo"].exists
-                      || app.staticTexts["RANK POR PARTE DO CORPO"].exists,
-                      "o painel devia listar as partes do corpo")
+        XCTAssertTrue(app.staticTexts["Grupos musculares"].exists
+                      || app.staticTexts["GRUPOS MUSCULARES"].exists,
+                      "o painel devia listar os grupos musculares")
+        XCTAssertTrue(app.buttons["parte-chest"].waitForExistence(timeout: 6),
+                      "o painel devia ter o grupo do peito")
         shot("02-painel")
     }
 
