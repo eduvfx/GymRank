@@ -14,6 +14,8 @@ struct ExerciseDetailView: View {
 
     @Query private var exercises: [Exercise]
     @Query private var sets: [WorkoutSet]
+    @Environment(\.modelContext) private var contexto
+    @State private var confirmarApagar = false
 
     private var summary: RankSummary {
         RankSummary.compute(profile: profile, sets: sets, exercises: exercises)
@@ -32,6 +34,13 @@ struct ExerciseDetailView: View {
         return t.isEmpty ? nil : t
     }
 
+    private func apagarRegistos() {
+        for registo in sets where registo.standardID == chave {
+            contexto.delete(registo)
+        }
+        try? contexto.save()
+    }
+
     private var tituloEscada: String {
         String(format: "Escada de 22 níveis (para %.0f kg)", profile.pesoKg)
     }
@@ -42,12 +51,29 @@ struct ExerciseDetailView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     cabecalho
+                    if meu != nil {
+                        Button {
+                            confirmarApagar = true
+                        } label: {
+                            Text("Apagar o meu rank neste exercício")
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundStyle(Color(hex: "FF6B6B"))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("apagarRankExercicio")
+                    }
                     fotos
                     SectionTitle(text: tituloEscada)
                     escada
                 }
                 .padding(16)
             }
+        }
+        .confirmationDialog("Apagar registo?", isPresented: $confirmarApagar, titleVisibility: .visible) {
+            Button("Apagar", role: .destructive) { apagarRegistos() }
+            Button("Cancelar", role: .cancel) {}
+        } message: {
+            Text("Todos os registos deste exercício são apagados e o rank volta a vazio.")
         }
         .navigationTitle(exercise.nome)
         .navigationBarTitleDisplayMode(.inline)
