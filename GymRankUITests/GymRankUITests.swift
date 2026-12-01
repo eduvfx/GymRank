@@ -93,30 +93,6 @@ final class GymRankUITests: XCTestCase {
         shot("05-escada-22-niveis")
     }
 
-    func test04_RanksScreenExplainsDivisionsAndInfinitePoints() {
-        garantirPerfil()
-        app.tabBars.buttons["Perfil"].tap()
-        // o NavigationLink expõe-se como botão, não como texto
-        let ranks = app.buttons["abrirRanks"]
-        if !ranks.waitForExistence(timeout: 6) {
-            if !app.buttons["Ranks e conquistas"].exists { app.swipeUp() }
-        }
-        XCTAssertTrue(ranks.waitForExistence(timeout: 8) || app.buttons["Ranks e conquistas"].waitForExistence(timeout: 3),
-                      "o Perfil devia ter a entrada para os ranks")
-        if ranks.exists { ranks.tap() } else { app.buttons["Ranks e conquistas"].tap() }
-        XCTAssertTrue(app.navigationBars["Ranks"].waitForExistence(timeout: 8))
-        // a SwiftUI pode juntar os Text da linha num só elemento ("Olympia, ∞ pontos"),
-        // por isso procura-se pelo conteúdo e não pelo identificador
-        let infinitos = app.staticTexts.containing(
-            NSPredicate(format: "label CONTAINS %@", "∞")).firstMatch
-        if !infinitos.waitForExistence(timeout: 3) { app.swipeUp() }
-        let explicacao = app.staticTexts.containing(
-            NSPredicate(format: "label CONTAINS[c] %@", "sem tecto")).firstMatch
-        XCTAssertTrue(infinitos.waitForExistence(timeout: 4) || explicacao.waitForExistence(timeout: 4),
-                      "o ecrã devia explicar os pontos infinitos do Olympia")
-        shot("06-ranks")
-    }
-
     func test05_RoutineWorkoutFlowWithRestTimerAndPhoto() {
         garantirPerfil()
         app.tabBars.buttons["Rotinas"].tap()

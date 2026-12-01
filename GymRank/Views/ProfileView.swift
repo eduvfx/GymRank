@@ -14,29 +14,51 @@ struct ProfileView: View {
     @Query private var exercises: [Exercise]
     @Query private var sets: [WorkoutSet]
 
+    private func campo(_ titulo: String, _ valor: String) -> some View {
+        VStack(alignment: .leading, spacing: 1) {
+            Text(titulo)
+                .font(.system(size: 9, weight: .semibold))
+                .foregroundStyle(Color.gymMuted)
+            Text(valor)
+                .font(.system(size: 13, weight: .bold))
+                .foregroundStyle(.white)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 8)
+        .padding(.vertical, 6)
+        .background(RoundedRectangle(cornerRadius: 9).fill(Color.gymCard2))
+    }
+
     var body: some View {
         ZStack {
             Color.gymBackground.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     GymCard {
-                        VStack(alignment: .leading, spacing: 6) {
+                        VStack(alignment: .leading, spacing: 8) {
                             SectionTitle(text: "Perfil")
-                            linha("Nome", profile.nome.isEmpty ? "—" : profile.nome)
-                            linha("Idade", "\(profile.idade) anos")
-                            linha("Peso", String(format: "%.1f kg", profile.pesoKg))
-                            linha("Altura", String(format: "%.0f cm", profile.alturaCm))
-                            linha("Sexo", profile.sexo.nome)
-                            Divider().overlay(Color.gymLine)
-                            Stepper(value: $profile.descansoSegundos, in: 30...180, step: 15) {
-                                HStack {
-                                    Text("Descanso entre séries")
-                                        .font(.caption).foregroundStyle(Color.gymMuted)
-                                    Spacer()
-                                    Text(SessionEngine.formato(profile.descansoSegundos))
-                                        .font(.system(size: 13, weight: .semibold))
-                                        .foregroundStyle(.white)
-                                }
+                            HStack(spacing: 8) {
+                                campo("Nome", profile.nome.isEmpty ? "—" : profile.nome)
+                                campo("Sexo", profile.sexo.nome)
+                            }
+                            HStack(spacing: 8) {
+                                campo("Idade", "\(profile.idade) anos")
+                                campo("Peso", String(format: "%.1f kg", profile.pesoKg))
+                                campo("Altura", String(format: "%.0f cm", profile.alturaCm))
+                            }
+                            HStack(spacing: 8) {
+                                Text("Descanso")
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(Color.gymMuted)
+                                Spacer()
+                                Text(SessionEngine.formato(profile.descansoSegundos))
+                                    .font(.system(size: 12, weight: .bold))
+                                    .foregroundStyle(.white)
+                                Stepper("", value: $profile.descansoSegundos, in: 30...180, step: 15)
+                                    .labelsHidden()
+                                    .scaleEffect(0.85)
                             }
                             .accessibilityIdentifier("descansoPerfil")
                         }
