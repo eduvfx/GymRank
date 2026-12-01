@@ -118,7 +118,7 @@ struct CalendarioTreinos: View {
             }
 
             HStack(spacing: 0) {
-                ForEach(["S", "T", "Q", "Q", "S", "S", "D"], id: \.self) { letra in
+                ForEach(Array(["S", "T", "Q", "Q", "S", "S", "D"].enumerated()), id: \.offset) { _, letra in
                     Text(letra).font(.system(size: 9, weight: .bold))
                         .foregroundStyle(Color.gymMuted)
                         .frame(maxWidth: .infinity)
