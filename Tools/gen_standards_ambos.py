@@ -64,7 +64,7 @@ for slug, v in itens:
     f = v["limiares_mulher"]
     swift.append(
         f'        StandardEntry(id: "{slug}", nome: "{v["nome"]}", parte: .{PARTE_SWIFT[v["parte_corpo"]]}, '
-        f'musculo: .{camel(v["musculo"])}, exp: {v.get("expoente_bw", 0.6)},'
+        f'musculo: .{camel(v["musculo"])}, exp: {v.get("expoente_bw") or 0.6},'
     )
     swift.append(
         f'                      male: [{m["beginner"]}, {m["novice"]}, {m["intermediate"]}, {m["advanced"]}, {m["elite"]}],'
@@ -73,6 +73,8 @@ for slug, v in itens:
         f'                      female: [{f["beginner"]}, {f["novice"]}, {f["intermediate"]}, {f["advanced"]}, {f["elite"]}]),'
     )
 swift.append("    ]")
+swift.append("")
+swift.append("    static func porId(_ id: String) -> StandardEntry? { all.first { $0.id == id } }")
 swift.append("}")
 open(SWIFT, "w", encoding="utf-8").write("\n".join(swift) + "\n")
 
@@ -99,11 +101,13 @@ for slug, v in itens:
     f = v["limiares_mulher"]
     kotlin.append(
         f'        StandardEntry("{slug}", "{v["nome"]}", BodyPart.{PARTE_KOTLIN[v["parte_corpo"]]}, '
-        f'Muscle.{caixa(v["musculo"])}, {v.get("expoente_bw", 0.6)}, '
+        f'Muscle.{caixa(v["musculo"])}, {v.get("expoente_bw") or 0.6}, '
         f'doubleArrayOf({m["beginner"]}.0, {m["novice"]}.0, {m["intermediate"]}.0, {m["advanced"]}.0, {m["elite"]}.0), '
         f'doubleArrayOf({f["beginner"]}.0, {f["novice"]}.0, {f["intermediate"]}.0, {f["advanced"]}.0, {f["elite"]}.0)),'
     )
 kotlin.append("    )")
+kotlin.append("")
+kotlin.append("    fun porId(id: String): StandardEntry? = todos.firstOrNull { it.id == id }")
 kotlin.append("}")
 open(KOTLIN, "w", encoding="utf-8").write("\n".join(kotlin) + "\n")
 

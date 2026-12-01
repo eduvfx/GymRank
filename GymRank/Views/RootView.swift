@@ -29,11 +29,21 @@ struct RootView: View {
 
     /// Semeia o catálogo com os exercícios que têm rank publicado (pacote incluído, offline).
     private func seedExercisesIfNeeded() {
-        guard exercises.isEmpty else { return }
-        for entry in StandardsData.all {
-            context.insert(Exercise(nome: entry.nome, parte: entry.parte, standardID: entry.id))
+        let catalogo = Set(StandardsData.all.map { $0.id })
+        var mudou = false
+
+        for exercise in exercises where exercise.standardID.map({ !catalogo.contains($0) }) ?? true {
+            context.delete(exercise)
+            mudou = true
         }
-        try? context.save()
+
+        let existentes = Set(exercises.compactMap { $0.standardID })
+        for entry in StandardsData.all where !existentes.contains(entry.id) {
+            context.insert(Exercise(nome: entry.nome, parte: entry.parte, standardID: entry.id))
+            mudou = true
+        }
+
+        if mudou { try? context.save() }
     }
 }
 
