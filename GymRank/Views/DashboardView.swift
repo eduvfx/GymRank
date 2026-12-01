@@ -128,6 +128,7 @@ struct DashboardView: View {
                             .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.gymLine, lineWidth: 1))
                         }
                         .buttonStyle(.plain)
+                        .accessibilityIdentifier("parte-\(part.part.rawValue)")
                     }
 
                     NavigationLink {

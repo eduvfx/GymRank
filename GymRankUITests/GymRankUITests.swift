@@ -76,7 +76,7 @@ final class GymRankUITests: XCTestCase {
         app.buttons["botaoCalcular"].tap()
 
         app.tabBars.buttons["Painel"].tap()
-        let peito = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", "Peito")).firstMatch
+        let peito = app.buttons["parte-chest"].firstMatch
         XCTAssertTrue(peito.waitForExistence(timeout: 8))
         peito.tap()
 
