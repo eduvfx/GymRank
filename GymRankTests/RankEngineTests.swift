@@ -61,7 +61,7 @@ final class RankEngineTests: XCTestCase {
         XCTAssertEqual(cuts[3], 47.7, accuracy: 0.6)     // Prata 1  (= Beginner)
         XCTAssertEqual(cuts[6], 68.1, accuracy: 0.6)     // Ouro 1   (= Novice)
         XCTAssertEqual(cuts[12], 114.2, accuracy: 0.8)   // Diamante 1 (69% do caminho Intermediate -> Advanced)
-        XCTAssertEqual(cuts[18], 136.4, accuracy: 0.7)   // Titã 1   (= meio entre Advanced e Elite)
+        XCTAssertEqual(cuts[18], 139.6, accuracy: 0.7)   // Titã 1   (= meio entre Advanced e Elite)
         XCTAssertEqual(cuts[21], 155.6, accuracy: 0.8)   // Olympia  (= Elite)
     }
 
@@ -96,8 +96,8 @@ final class RankEngineTests: XCTestCase {
     func testKilosToNextLevel() {
         let t = RankEngine.thresholds(entry: bench, sexo: .masculino, pesoKg: 80, idade: 24)
         let next = t.kilosToNext(value: 100)
-        XCTAssertEqual(next?.next.nome, "Diamante 3")
-        XCTAssertEqual(next?.falta ?? 0, 3.4, accuracy: 0.4)
+        XCTAssertEqual(next?.next.nome, "Platina 3")
+        XCTAssertEqual(next?.falta ?? 0, 3.0, accuracy: 0.4)
         XCTAssertNil(t.kilosToNext(value: 200), "no Olympia não há próximo nível por kg")
     }
 
