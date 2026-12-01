@@ -64,7 +64,7 @@ struct CalendarioTreinos: View {
                     Image(systemName: "chevron.left").foregroundStyle(Color.gymAccent)
                 }
                 Spacer()
-                Text(tituloMes).font(.system(size: 13, weight: .bold)).foregroundStyle(.white)
+                Text(tituloMes).font(.system(size: 15, weight: .bold)).foregroundStyle(.white)
                 Spacer()
                 Button { mes = calendario.date(byAdding: .month, value: 1, to: mes) ?? mes } label: {
                     Image(systemName: "chevron.right").foregroundStyle(Color.gymAccent)
@@ -73,23 +73,23 @@ struct CalendarioTreinos: View {
 
             HStack(spacing: 0) {
                 ForEach(Array(["S", "T", "Q", "Q", "S", "S", "D"].enumerated()), id: \.offset) { _, letra in
-                    Text(letra).font(.system(size: 9, weight: .bold))
+                    Text(letra).font(.system(size: 11, weight: .bold))
                         .foregroundStyle(Color.gymMuted)
                         .frame(maxWidth: .infinity)
                 }
             }
 
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 7), spacing: 4) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 5), count: 7), spacing: 6) {
                 ForEach(Array(diasDoMes.enumerated()), id: \.offset) { _, data in
                     if let data {
                         let treinou = dias.contains(calendario.startOfDay(for: data))
                         Text("\(calendario.component(.day, from: data))")
-                            .font(.system(size: 10, weight: treinou ? .heavy : .regular))
+                            .font(.system(size: 13, weight: treinou ? .heavy : .regular))
                             .foregroundStyle(treinou ? Color.white : Color.gymMuted)
-                            .frame(width: 22, height: 22)
+                            .frame(width: 32, height: 32)
                             .background(Circle().fill(treinou ? Color.gymAccent : Color.clear))
                     } else {
-                        Color.clear.frame(width: 22, height: 22)
+                        Color.clear.frame(width: 32, height: 32)
                     }
                 }
             }
