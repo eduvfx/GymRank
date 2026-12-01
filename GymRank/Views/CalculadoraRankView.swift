@@ -181,13 +181,36 @@ struct CalculadoraRankView: View {
     private var cartaoAcao: some View {
         GymCard {
             VStack(alignment: .leading, spacing: 12) {
-                Toggle(isOn: $guardarRank) {
-                    Text("Guardar rank")
-                        .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(.white)
+                Button {
+                    guardarRank.toggle()
+                } label: {
+                    HStack(spacing: 10) {
+                        Text("Guardar rank")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(.white)
+                        Spacer()
+                        Text(guardarRank ? "Ligado" : "Desligado")
+                            .font(.system(size: 11, weight: .bold))
+                            .foregroundStyle(guardarRank ? Color.gymAccent : Color.gymMuted)
+                        ZStack {
+                            Capsule()
+                                .fill(guardarRank ? Color.gymAccent : Color.gymLine)
+                                .frame(width: 46, height: 27)
+                            Circle()
+                                .fill(Color.white)
+                                .frame(width: 21, height: 21)
+                                .offset(x: guardarRank ? 9 : -9)
+                        }
+                    }
+                    .padding(12)
+                    .background(RoundedRectangle(cornerRadius: 12)
+                        .fill(guardarRank ? Color.gymAccent.opacity(0.16) : Color.gymCard2))
+                    .overlay(RoundedRectangle(cornerRadius: 12)
+                        .stroke(guardarRank ? Color.gymAccent : Color.gymLine, lineWidth: 1))
                 }
-                .tint(Color.gymAccent)
+                .buttonStyle(.plain)
                 .accessibilityIdentifier("switchGuardarRank")
+                .accessibilityValue(guardarRank ? "1" : "0")
                 botaoCalcular
                 textoMensagem
             }

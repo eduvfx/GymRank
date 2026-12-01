@@ -55,7 +55,7 @@ final class GymRankUITests: XCTestCase {
                       "não abriu a calculadora de rank")
         shot("03-calculadora-rank")
 
-        let interruptor = app.switches["switchGuardarRank"]
+        let interruptor = app.buttons["switchGuardarRank"]
         XCTAssertTrue(interruptor.waitForExistence(timeout: 5))
         if (interruptor.value as? String) == "0" { interruptor.tap() }
         let calcular = app.buttons["botaoCalcular"]
@@ -171,7 +171,7 @@ final class GymRankUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Calculadora de rank"].waitForExistence(timeout: 8),
                       "nao abriu a calculadora de rank")
 
-        let interruptor = app.switches["switchGuardarRank"]
+        let interruptor = app.buttons["switchGuardarRank"]
         XCTAssertTrue(interruptor.waitForExistence(timeout: 6), "faltou o interruptor de guardar")
         if (interruptor.value as? String) == "1" { interruptor.tap() }
 
