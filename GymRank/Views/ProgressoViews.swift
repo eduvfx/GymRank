@@ -2,31 +2,36 @@ import SwiftUI
 import Charts
 
 struct BodyGraph: View {
-    let musculos: [MuscleRank]
+    let partes: [BodyPartRank]
 
-    private func dados(_ musculo: Muscle) -> MuscleRank? {
-        musculos.first { $0.muscle == musculo }
+    private func cor(_ parte: BodyPart) -> Color {
+        partes.first { $0.part == parte }?.position?.rank.color ?? Color.gymMuted
     }
 
-    private func cor(_ musculo: Muscle) -> Color {
-        dados(musculo)?.position?.rank.color ?? Color(hex: "56617A")
+    private func temDados(_ parte: BodyPart) -> Bool {
+        partes.first { $0.part == parte }?.position != nil
     }
 
     var body: some View {
         ZStack {
-            Image("corpo2-base")
+            Image("corpo-base")
                 .resizable()
                 .scaledToFit()
 
-            ForEach(Muscle.allCases) { musculo in
-                Image("corpo2-\(musculo.rawValue)")
+            Image("corpo-calves")
+                .resizable()
+                .scaledToFit()
+                .colorMultiply(temDados(.legs) ? cor(.legs) : Color(hex: "56617A"))
+
+            ForEach(BodyPart.allCases, id: \.self) { parte in
+                Image("corpo-\(parte.rawValue)")
                     .resizable()
                     .scaledToFit()
-                    .colorMultiply(cor(musculo))
+                    .colorMultiply(temDados(parte) ? cor(parte) : Color(hex: "56617A"))
             }
         }
         .frame(maxWidth: .infinity)
-        .frame(height: 230)
+        .frame(height: 210)
         .accessibilityIdentifier("bodygraph")
     }
 }

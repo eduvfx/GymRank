@@ -62,8 +62,12 @@ struct DashboardView: View {
     private func linhaMusculo(_ musculo: Muscle, grupo: BodyPart) -> some View {
         let item = summary.rankDoMusculo(musculo)
         return HStack(spacing: 10) {
-            BodyPartIcon(parte: grupo, size: 19)
-                .frame(width: 24)
+            Image("musculo-\(musculo.rawValue)")
+                .renderingMode(.template)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 22, height: 22)
+                .foregroundStyle(Color.gymAccent)
             Text(musculo.nome)
                 .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(.white)
@@ -142,7 +146,7 @@ struct DashboardView: View {
                     GymCard {
                         VStack(alignment: .leading, spacing: 8) {
                             SectionTitle(text: "Corpo por rank")
-                            BodyGraph(musculos: summary.muscles)
+                            BodyGraph(partes: summary.parts)
                         }
                     }
 
