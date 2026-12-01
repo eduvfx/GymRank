@@ -203,14 +203,35 @@ struct ExercicioPickerList: View {
 
     @Query(sort: \Exercise.nome) private var exercicios: [Exercise]
     @State private var busca = ""
+    @State private var musculosFiltrados: Set<Muscle> = []
 
     private var filtrados: [Exercise] {
-        guard !busca.isEmpty else { return exercicios }
-        return exercicios.filter { $0.nome.localizedCaseInsensitiveContains(busca) }
+        var base = exercicios
+        if !musculosFiltrados.isEmpty {
+            base = base.filter { exercicio in
+                guard let musculo = exercicio.standard?.musculo else { return false }
+                return musculosFiltrados.contains(musculo)
+            }
+        }
+        let ordenados = Popularidade.ordenar(base)
+        guard !busca.isEmpty else { return ordenados }
+        return ordenados.filter { $0.nome.localizedCaseInsensitiveContains(busca) }
     }
 
     var body: some View {
-        List {
+        VStack(spacing: 8) {
+            BotaoFiltroMusculo(
+                musculos: $musculosFiltrados,
+                total: { escolha in
+                    exercicios.filter { ex in
+                        guard let m = ex.standard?.musculo else { return false }
+                        return escolha.isEmpty || escolha.contains(m)
+                    }.count
+                },
+                aplicar: {}
+            )
+            .padding(.horizontal, 16)
+            List {
             ForEach(filtrados) { exercicio in
                 Button {
                     onEscolher(exercicio)
@@ -225,6 +246,7 @@ struct ExercicioPickerList: View {
                         Image(systemName: "plus.circle").foregroundStyle(.tint)
                     }
                 }
+            }
             }
         }
         .searchable(text: $busca, prompt: "Procurar exercício")
