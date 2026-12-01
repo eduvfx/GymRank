@@ -8,13 +8,17 @@ struct BodyGraph: View {
         musculos.first { $0.muscle == musculo }?.position?.rank.color ?? Color(hex: "56617A")
     }
 
+    private var comDados: [Muscle] {
+        musculos.filter { $0.position != nil }.map { $0.muscle }
+    }
+
     var body: some View {
         ZStack {
             Image("corpo2-base")
                 .resizable()
                 .scaledToFit()
 
-            ForEach(Muscle.allCases) { musculo in
+            ForEach(comDados, id: \.self) { musculo in
                 Image("corpo2-\(musculo.rawValue)")
                     .renderingMode(.template)
                     .resizable()

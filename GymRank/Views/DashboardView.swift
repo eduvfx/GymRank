@@ -31,8 +31,8 @@ struct DashboardView: View {
 
     private func linhaGrupo(_ part: BodyPartRank) -> some View {
         HStack(spacing: 12) {
-            BodyPartIcon(parte: part.part, size: 34)
-                .frame(width: 44)
+            BodyPartIcon(parte: part.part, size: 42)
+                .frame(width: 50)
             VStack(alignment: .leading, spacing: 3) {
                 Text(part.part.nome)
                     .font(.system(size: 14, weight: .semibold))
@@ -41,11 +41,11 @@ struct DashboardView: View {
             }
             Spacer()
             if let p = part.position {
-                VStack(alignment: .trailing, spacing: 3) {
-                    RankBadge(position: p, compact: true)
+                HStack(spacing: 6) {
                     Text("\(Progresso.lp(progresso: part.progress ?? 0)) LP")
-                        .font(.system(size: 9, weight: .bold, design: .rounded))
+                        .font(.system(size: 10, weight: .bold, design: .rounded))
                         .foregroundStyle(p.rank.color)
+                    RankBadge(position: p, compact: true)
                 }
             } else {
                 Text("—").foregroundStyle(Color.gymMuted)
@@ -65,7 +65,7 @@ struct DashboardView: View {
             Image("musculo-\(musculo.rawValue)")
                 .resizable()
                 .scaledToFit()
-                .frame(width: 26, height: 26)
+                .frame(width: 34, height: 34)
             Text(musculo.nome)
                 .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(.white)
