@@ -82,13 +82,13 @@ final class RankEngineTests: XCTestCase {
     }
 
     func testLatPulldownNaoInflaciona() {
-        guard let lat = StandardsData.todos.first(where: { $0.id == "lat-pulldown" }) else {
+        guard let lat = StandardsData.all.first(where: { $0.id == "lat-pulldown" }) else {
             return XCTFail("lat-pulldown em falta")
         }
         let t = RankEngine.thresholds(entry: lat, sexo: .masculino, pesoKg: 80, idade: 24)
         let umRM = RankEngine.oneRepMax(pesoKg: 75, reps: 9)
         let posicao = t.position(forUMRM: umRM)
-        XCTAssertEqual(posicao.rank, .diamante, "75 kg x 9 no lat pulldown devia ser Diamante")
+        XCTAssertEqual(posicao.rank, Rank.diamante, "75 kg x 9 no lat pulldown devia ser Diamante")
         let oitoReps = RankEngine.oneRepMax(pesoKg: 75, reps: 8)
         XCTAssertEqual(t.position(forUMRM: oitoReps).nome, "Diamante 1")
     }
