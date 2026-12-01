@@ -20,10 +20,9 @@ struct BodyGraph: View {
 
             ForEach(BodyPart.allCases, id: \.self) { parte in
                 Image("corpo-\(parte.rawValue)")
-                    .renderingMode(.template)
                     .resizable()
                     .scaledToFit()
-                    .foregroundStyle(cor(parte))
+                    .colorMultiply(cor(parte))
                     .opacity(temDados(parte) ? 1 : 0.22)
             }
         }
