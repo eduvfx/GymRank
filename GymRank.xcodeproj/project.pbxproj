@@ -35,7 +35,8 @@
 		BB0000000000000000000059 /* Progresso.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000058 /* Progresso.swift */; };
 		BB000000000000000000005D /* RankEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000005C /* RankEngineTests.swift */; };
 		BB000000000000000000005F /* SessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000005E /* SessionTests.swift */; };
-		BB0000000000000000000061 /* GymRankUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000060 /* GymRankUITests.swift */; };
+		BB0000000000000000000061 /* ProgressoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000060 /* ProgressoTests.swift */; };
+		BB0000000000000000000063 /* GymRankUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000062 /* GymRankUITests.swift */; };
 		BB000000000000000000005B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000005A /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
@@ -69,10 +70,11 @@
 		BB000000000000000000005A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		BB000000000000000000005C /* RankEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RankEngineTests.swift; sourceTree = "<group>"; };
 		BB000000000000000000005E /* SessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionTests.swift; sourceTree = "<group>"; };
-		BB0000000000000000000060 /* GymRankUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GymRankUITests.swift; sourceTree = "<group>"; };
+		BB0000000000000000000060 /* ProgressoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressoTests.swift; sourceTree = "<group>"; };
+		BB0000000000000000000062 /* GymRankUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GymRankUITests.swift; sourceTree = "<group>"; };
 		BB0000000000000000000006 /* GymRank.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GymRank.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		BB0000000000000000000062 /* GymRankTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GymRankTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		BB0000000000000000000063 /* GymRankUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GymRankUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB0000000000000000000064 /* GymRankTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GymRankTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB0000000000000000000065 /* GymRankUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GymRankUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -114,8 +116,8 @@
 			isa = PBXGroup;
 			children = (
 				BB0000000000000000000006 /* GymRank.app */,
-				BB0000000000000000000062 /* GymRankTests.xctest */,
-				BB0000000000000000000063 /* GymRankUITests.xctest */,
+				BB0000000000000000000064 /* GymRankTests.xctest */,
+				BB0000000000000000000065 /* GymRankUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -124,16 +126,16 @@
 			isa = PBXGroup;
 			children = (
 				BB0000000000000000000026 /* GymRankApp.swift */,
-				BB0000000000000000000065 /* Engine */,
-				BB0000000000000000000066 /* Models */,
-				BB0000000000000000000067 /* Networking */,
-				BB0000000000000000000068 /* Views */,
+				BB0000000000000000000067 /* Engine */,
+				BB0000000000000000000068 /* Models */,
+				BB0000000000000000000069 /* Networking */,
+				BB000000000000000000006A /* Views */,
 				BB000000000000000000005A /* Assets.xcassets */,
 			);
 			path = GymRank;
 			sourceTree = "<group>";
 		};
-		BB0000000000000000000065 /* Engine */ = {
+		BB0000000000000000000067 /* Engine */ = {
 			isa = PBXGroup;
 			children = (
 				BB0000000000000000000028 /* RankEngine.swift */,
@@ -146,7 +148,7 @@
 			path = Engine;
 			sourceTree = "<group>";
 		};
-		BB0000000000000000000066 /* Models */ = {
+		BB0000000000000000000068 /* Models */ = {
 			isa = PBXGroup;
 			children = (
 				BB0000000000000000000032 /* Models.swift */,
@@ -154,7 +156,7 @@
 			path = Models;
 			sourceTree = "<group>";
 		};
-		BB0000000000000000000067 /* Networking */ = {
+		BB0000000000000000000069 /* Networking */ = {
 			isa = PBXGroup;
 			children = (
 
@@ -162,7 +164,7 @@
 			path = Networking;
 			sourceTree = "<group>";
 		};
-		BB0000000000000000000068 /* Views */ = {
+		BB000000000000000000006A /* Views */ = {
 			isa = PBXGroup;
 			children = (
 				BB0000000000000000000034 /* Theme.swift */,
@@ -192,6 +194,7 @@
 			children = (
 				BB000000000000000000005C /* RankEngineTests.swift */,
 				BB000000000000000000005E /* SessionTests.swift */,
+				BB0000000000000000000060 /* ProgressoTests.swift */,
 			);
 			path = GymRankTests;
 			sourceTree = "<group>";
@@ -199,7 +202,7 @@
 		BB000000000000000000001B /* GymRankUITests */ = {
 			isa = PBXGroup;
 			children = (
-				BB0000000000000000000060 /* GymRankUITests.swift */,
+				BB0000000000000000000062 /* GymRankUITests.swift */,
 			);
 			path = GymRankUITests;
 			sourceTree = "<group>";
@@ -239,7 +242,7 @@
 			);
 			name = GymRankTests;
 			productName = GymRankTests;
-			productReference = BB0000000000000000000062 /* GymRankTests.xctest */;
+			productReference = BB0000000000000000000064 /* GymRankTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 		BB000000000000000000001C /* GymRankUITests */ = {
@@ -257,7 +260,7 @@
 			);
 			name = GymRankUITests;
 			productName = GymRankUITests;
-			productReference = BB0000000000000000000063 /* GymRankUITests.xctest */;
+			productReference = BB0000000000000000000065 /* GymRankUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
@@ -366,6 +369,7 @@
 			files = (
 				BB000000000000000000005D /* RankEngineTests.swift in Sources */,
 				BB000000000000000000005F /* SessionTests.swift in Sources */,
+				BB0000000000000000000061 /* ProgressoTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -373,7 +377,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				BB0000000000000000000061 /* GymRankUITests.swift in Sources */,
+				BB0000000000000000000063 /* GymRankUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

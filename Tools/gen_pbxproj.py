@@ -39,7 +39,7 @@ SOURCES = [
     'Engine/Progresso.swift',
 ]
 RESOURCES = ['Assets.xcassets']
-UNIT_TESTS = ['RankEngineTests.swift', 'SessionTests.swift']
+UNIT_TESTS = ['RankEngineTests.swift', 'SessionTests.swift', 'ProgressoTests.swift']
 UI_TESTS = ['GymRankUITests.swift']
 
 for rel in SOURCES + RESOURCES:
