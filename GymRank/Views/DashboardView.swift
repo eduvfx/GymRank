@@ -118,7 +118,7 @@ struct DashboardView: View {
                                          ? nil
                                          : Progresso.lp(progresso: summary.overallProgress))
                             if let p = summary.overallPosition {
-                                Text("Top \(min(99, max(1, 100 - RankEngine.percentil(for: p, progress: summary.overallProgress))))% dos utilizadores")
+                                Text("Top \(RankEngine.percentilTexto(RankEngine.percentil(for: p, progress: summary.overallProgress)))% dos utilizadores")
                                     .font(.system(size: 11, weight: .semibold))
                                     .foregroundStyle(Color.gymMuted)
                                     .accessibilityIdentifier("topPercentual")

@@ -160,10 +160,10 @@ final class RankEngineTests: XCTestCase {
         let diamante = RankEngine.percentil(for: RankPosition.from(index: 12), progress: 0)
         let tita = RankEngine.percentil(for: RankPosition.from(index: 18), progress: 0)
         let olympia = RankEngine.percentil(for: RankPosition(rank: .olympia, division: 1), progress: 1)
-        XCTAssertEqual(inicio, 0)
-        XCTAssertEqual(diamante, 50)
-        XCTAssertEqual(tita, 80)
-        XCTAssertGreaterThanOrEqual(olympia, 95)
-        XCTAssertLessThanOrEqual(olympia, 99)
+        XCTAssertEqual(inicio, 100, accuracy: 0.001)
+        XCTAssertEqual(diamante, 25.051, accuracy: 0.001)
+        XCTAssertEqual(tita, 1.203, accuracy: 0.001)
+        XCTAssertGreaterThan(olympia, 0)
+        XCTAssertLessThanOrEqual(olympia, 0.04)
     }
 }

@@ -274,19 +274,32 @@ enum RankEngine {
     }
 
     /// 1RM estimado por Epley: peso × (1 + reps/30).
-    static let ancorasPercentil: [(indice: Int, percentil: Double)] = [
-        (0, 0), (3, 5), (6, 20), (9, 35), (12, 50), (15, 65), (18, 80), (21, 95)
+    /// Repartição dos jogadores por nível, ao estilo do Rocket League (doubles):
+    /// percentagem de utilizadores que estão NESTE nível ou acima.
+    static let distribuicao: [Double] = [
+        100.000, 97.722, 95.881,
+        93.035, 88.748, 82.850,
+        75.325, 66.217, 56.694,
+        47.464, 38.535, 31.165,
+        25.051, 17.980, 12.760,
+        8.877, 4.613, 2.417,
+        1.203, 0.410, 0.120,
+        0.038
     ]
 
-    static func percentil(for position: RankPosition, progress: Double) -> Int {
-        let valor = Double(position.index) + min(1, max(0, progress))
-        if position.isOlympia { return min(99, 95 + Int(4 * min(1, max(0, progress)))) }
-        guard let seguinte = ancorasPercentil.first(where: { Double($0.indice) > valor }) else { return 95 }
-        let anterior = ancorasPercentil.last(where: { Double($0.indice) <= valor }) ?? (0, 0)
-        let passo = Double(seguinte.indice - anterior.indice)
-        let fracao = passo > 0 ? (valor - Double(anterior.indice)) / passo : 0
-        let total = anterior.percentil + fracao * (seguinte.percentil - anterior.percentil)
-        return min(99, max(0, Int(total.rounded())))
+    static func percentil(for position: RankPosition, progress: Double) -> Double {
+        let indice = min(max(0, position.index), distribuicao.count - 1)
+        let atual = distribuicao[indice]
+        guard indice + 1 < distribuicao.count else { return atual }
+        let seguinte = distribuicao[indice + 1]
+        let fracao = min(1, max(0, progress))
+        return atual + (seguinte - atual) * fracao
+    }
+
+    static func percentilTexto(_ valor: Double) -> String {
+        if valor >= 10 { return String(format: "%.0f", valor) }
+        if valor >= 1 { return String(format: "%.1f", valor) }
+        return String(format: "%.2f", valor)
     }
 
     static func oneRepMax(pesoKg: Double, reps: Int) -> Double {
