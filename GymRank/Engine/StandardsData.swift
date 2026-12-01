@@ -112,4 +112,5 @@ enum StandardsData {
     ]
 
     static func porId(_ id: String) -> StandardEntry? { all.first { $0.id == id } }
+    static func entry(id: String) -> StandardEntry? { porId(id) }
 }

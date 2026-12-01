@@ -32,12 +32,12 @@ struct RootView: View {
         let catalogo = Set(StandardsData.all.map { $0.id })
         var mudou = false
 
-        for exercise in exercises where exercise.standardID.map({ !catalogo.contains($0) }) ?? true {
+        for exercise in exercises where !catalogo.contains(exercise.standardID) {
             context.delete(exercise)
             mudou = true
         }
 
-        let existentes = Set(exercises.compactMap { $0.standardID })
+        let existentes = Set(exercises.map { $0.standardID })
         for entry in StandardsData.all where !existentes.contains(entry.id) {
             context.insert(Exercise(nome: entry.nome, parte: entry.parte, standardID: entry.id))
             mudou = true

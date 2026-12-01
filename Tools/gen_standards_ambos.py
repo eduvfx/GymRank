@@ -75,6 +75,7 @@ for slug, v in itens:
 swift.append("    ]")
 swift.append("")
 swift.append("    static func porId(_ id: String) -> StandardEntry? { all.first { $0.id == id } }")
+swift.append("    static func entry(id: String) -> StandardEntry? { porId(id) }")
 swift.append("}")
 open(SWIFT, "w", encoding="utf-8").write("\n".join(swift) + "\n")
 
