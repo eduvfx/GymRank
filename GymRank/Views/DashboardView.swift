@@ -37,10 +37,7 @@ struct DashboardView: View {
                 Text(part.part.nome)
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(.white)
-                Text(part.hasData
-                     ? "\(Muscle.doGrupo(part.part).count) músculos · \(summary.exerciseRanks(for: part.part).count) exercícios"
-                     : "sem dados")
-                    .font(.caption2).foregroundStyle(Color.gymMuted)
+
             }
             Spacer()
             if let p = part.position {
@@ -65,9 +62,8 @@ struct DashboardView: View {
     private func linhaMusculo(_ musculo: Muscle, grupo: BodyPart) -> some View {
         let item = summary.rankDoMusculo(musculo)
         return HStack(spacing: 10) {
-            Circle()
-                .fill((item?.position?.rank.color ?? Color.gymLine).opacity(0.85))
-                .frame(width: 6, height: 6)
+            BodyPartIcon(parte: grupo, size: 19)
+                .frame(width: 24)
             Text(musculo.nome)
                 .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(.white)
