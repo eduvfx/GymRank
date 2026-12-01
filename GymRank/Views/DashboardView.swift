@@ -50,9 +50,11 @@ struct DashboardView: View {
             } else {
                 Text("—").foregroundStyle(Color.gymMuted)
             }
-            Image(systemName: abertos.contains(part.part) ? "chevron.up" : "chevron.down")
-                .font(.system(size: 10, weight: .bold))
-                .foregroundStyle(Color.gymMuted)
+            Image(systemName: "arrowtriangle.down.fill")
+                .font(.system(size: 9, weight: .bold))
+                .foregroundStyle(.white)
+                .rotationEffect(.degrees(abertos.contains(part.part) ? 180 : 0))
+                .animation(.easeInOut(duration: 0.2), value: abertos)
         }
         .padding(12)
         .background(RoundedRectangle(cornerRadius: 14).fill(Color.gymCard))
