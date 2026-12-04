@@ -144,6 +144,13 @@ _placeholder = 'exercicio-sem-foto.imageset' in fotos
 _sem_foto = [e for e in _re.findall(r'StandardEntry\(id: "([^"]+)"', open(os.path.join(ROOT, 'GymRank', 'Engine', 'StandardsData.swift'), encoding='utf-8').read()) if f'exercicio-{e}-fim.imageset' not in fotos]
 _esperadas = len(_catalogo) * 2 - len(_sem_foto) * 2 + 1
 check(len(fotos) == _esperadas and _placeholder, f'fotos de exercicio no catalogo ({len(fotos)}/{_esperadas}, {len(_sem_foto)} com marcador)')
+import json as _json
+_dados = _json.load(open(os.path.join(ROOT, 'Tools', 'standards.json'), encoding='utf-8'))
+_zeros = [k for k, v in _dados.items()
+          if not k.startswith('_') and v.get('limiares_homem')
+          and (any((v['limiares_homem'].get(t) or 0) <= 0 for t in ('beginner', 'novice', 'intermediate', 'advanced', 'elite'))
+               or any((v['limiares_mulher'].get(t) or 0) <= 0 for t in ('beginner', 'novice', 'intermediate', 'advanced', 'elite')))]
+check(not _zeros, f'todos os exercicios tem os cinco limiares nos dois sexos ({len(_zeros)} com zeros)')
 check('fotoExercicio' in views['Views/ExerciseDetailView.swift'], 'detalhe do exercicio mostra a imagem do exercicio')
 check('var simbolo' in engine_text, 'cada rank tem simbolo proprio')
 check('struct RankIcone' in views['Views/Theme.swift'], 'existe a vista do icone de rank')

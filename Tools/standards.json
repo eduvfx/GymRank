@@ -8532,18 +8532,18 @@
     "musculo": "quads",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 8,
+      "novice": 17,
       "intermediate": 28,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 44,
+      "elite": 61
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 6,
+      "novice": 11,
       "intermediate": 19,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 28,
+      "elite": 39
     },
     "expoente_bw": 0.221,
     "fonte": "strengthlevel.com",
@@ -8555,18 +8555,18 @@
     "musculo": "lats",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 41,
+      "novice": 67,
       "intermediate": 100,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 141,
+      "elite": 186
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 21,
+      "novice": 35,
       "intermediate": 53,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 75,
+      "elite": 100
     },
     "expoente_bw": 0.994,
     "fonte": "strengthlevel.com",
@@ -8578,18 +8578,18 @@
     "musculo": "triceps",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 15,
+      "novice": 27,
       "intermediate": 44,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 65,
+      "elite": 89
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 8,
+      "novice": 15,
       "intermediate": 25,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 37,
+      "elite": 51
     },
     "expoente_bw": 1.199,
     "fonte": "strengthlevel.com",
@@ -8601,18 +8601,18 @@
     "musculo": "lats",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 12,
+      "novice": 22,
       "intermediate": 35,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 52,
+      "elite": 71
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 7,
+      "novice": 13,
       "intermediate": 21,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 31,
+      "elite": 42
     },
     "expoente_bw": 0.994,
     "fonte": "strengthlevel.com",
@@ -8624,18 +8624,18 @@
     "musculo": "front_delt",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 33,
+      "novice": 51,
       "intermediate": 74,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 101,
+      "elite": 131
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 15,
+      "novice": 26,
       "intermediate": 40,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 57,
+      "elite": 76
     },
     "expoente_bw": 0.224,
     "fonte": "strengthlevel.com",
@@ -8647,18 +8647,18 @@
     "musculo": "biceps",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 17,
+      "novice": 31,
       "intermediate": 49,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 71,
+      "elite": 97
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 8,
+      "novice": 15,
       "intermediate": 25,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 38,
+      "elite": 53
     },
     "expoente_bw": 0.202,
     "fonte": "strengthlevel.com",
@@ -8670,18 +8670,18 @@
     "musculo": "quads",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 81,
+      "novice": 135,
       "intermediate": 208,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 295,
+      "elite": 393
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 47,
+      "novice": 87,
       "intermediate": 141,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 208,
+      "elite": 284
     },
     "expoente_bw": 0.221,
     "fonte": "strengthlevel.com",
@@ -8693,18 +8693,18 @@
     "musculo": "triceps",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 13,
+      "novice": 26,
       "intermediate": 45,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 70,
+      "elite": 98
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 4,
+      "novice": 11,
       "intermediate": 20,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 33,
+      "elite": 48
     },
     "expoente_bw": 1.199,
     "fonte": "strengthlevel.com",
@@ -8716,18 +8716,18 @@
     "musculo": "lower_chest",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 13,
+      "novice": 21,
       "intermediate": 33,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 47,
+      "elite": 64
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 7,
+      "novice": 12,
       "intermediate": 18,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 25,
+      "elite": 33
     },
     "expoente_bw": 0.222,
     "fonte": "strengthlevel.com",
@@ -8739,18 +8739,18 @@
     "musculo": "quads",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 10,
+      "novice": 19,
       "intermediate": 32,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 48,
+      "elite": 66
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 6,
+      "novice": 12,
       "intermediate": 21,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 31,
+      "elite": 43
     },
     "expoente_bw": 0.221,
     "fonte": "strengthlevel.com",
@@ -8762,18 +8762,18 @@
     "musculo": "biceps",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 13,
+      "novice": 24,
       "intermediate": 38,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 56,
+      "elite": 77
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 7,
+      "novice": 13,
       "intermediate": 22,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 32,
+      "elite": 44
     },
     "expoente_bw": 0.202,
     "fonte": "strengthlevel.com",
@@ -8785,18 +8785,18 @@
     "musculo": "triceps",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 6,
+      "novice": 11,
       "intermediate": 20,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 30,
+      "elite": 42
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 3,
+      "novice": 7,
       "intermediate": 12,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 19,
+      "elite": 27
     },
     "expoente_bw": 1.199,
     "fonte": "strengthlevel.com",
@@ -8808,18 +8808,18 @@
     "musculo": "quads",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 33,
+      "novice": 49,
       "intermediate": 69,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 92,
+      "elite": 117
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 22,
+      "novice": 30,
       "intermediate": 40,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 51,
+      "elite": 63
     },
     "expoente_bw": 0.917,
     "fonte": "strengthlevel.com",
@@ -8831,18 +8831,18 @@
     "musculo": "triceps",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 4,
+      "novice": 9,
       "intermediate": 17,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 28,
+      "elite": 40
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 4,
+      "novice": 7,
       "intermediate": 10,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 15,
+      "elite": 20
     },
     "expoente_bw": 1.199,
     "fonte": "strengthlevel.com",
@@ -8854,18 +8854,18 @@
     "musculo": "lower_chest",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 14,
+      "novice": 24,
       "intermediate": 36,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 52,
+      "elite": 69
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 6,
+      "novice": 13,
       "intermediate": 21,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 33,
+      "elite": 46
     },
     "expoente_bw": 0.222,
     "fonte": "strengthlevel.com",
@@ -8877,18 +8877,18 @@
     "musculo": "lower_chest",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 11,
+      "novice": 19,
       "intermediate": 31,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 46,
+      "elite": 62
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 7,
+      "novice": 12,
       "intermediate": 18,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 25,
+      "elite": 33
     },
     "expoente_bw": 0.222,
     "fonte": "strengthlevel.com",
@@ -8900,18 +8900,18 @@
     "musculo": "calves",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 71,
+      "novice": 125,
       "intermediate": 197,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 285,
+      "elite": 385
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 41,
+      "novice": 80,
       "intermediate": 134,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 203,
+      "elite": 281
     },
     "expoente_bw": 0.211,
     "fonte": "strengthlevel.com",
@@ -8923,18 +8923,18 @@
     "musculo": "quads",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 42,
+      "novice": 66,
       "intermediate": 98,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 136,
+      "elite": 178
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 24,
+      "novice": 37,
       "intermediate": 54,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 75,
+      "elite": 97
     },
     "expoente_bw": 0.221,
     "fonte": "strengthlevel.com",
@@ -8946,18 +8946,18 @@
     "musculo": "lower_back",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 67,
+      "novice": 100,
       "intermediate": 141,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 189,
+      "elite": 241
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 37,
+      "novice": 56,
       "intermediate": 79,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 106,
+      "elite": 135
     },
     "expoente_bw": 0.917,
     "fonte": "strengthlevel.com",
@@ -8969,18 +8969,18 @@
     "musculo": "lower_chest",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 39,
+      "novice": 65,
       "intermediate": 98,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 138,
+      "elite": 182
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 10,
+      "novice": 28,
       "intermediate": 56,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 93,
+      "elite": 138
     },
     "expoente_bw": 0.222,
     "fonte": "strengthlevel.com",
@@ -8992,18 +8992,18 @@
     "musculo": "hamstrings",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 10,
+      "novice": 23,
       "intermediate": 45,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 73,
+      "elite": 106
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 4,
+      "novice": 14,
       "intermediate": 31,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 54,
+      "elite": 82
     },
     "expoente_bw": 0.917,
     "fonte": "strengthlevel.com",
@@ -9015,18 +9015,18 @@
     "musculo": "quads",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 27,
+      "novice": 52,
       "intermediate": 87,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 131,
+      "elite": 182
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 17,
+      "novice": 31,
       "intermediate": 49,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 72,
+      "elite": 98
     },
     "expoente_bw": 0.221,
     "fonte": "strengthlevel.com",
@@ -9038,18 +9038,18 @@
     "musculo": "quads",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 70,
+      "novice": 107,
       "intermediate": 153,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 207,
+      "elite": 266
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 37,
+      "novice": 58,
       "intermediate": 85,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 117,
+      "elite": 152
     },
     "expoente_bw": 0.221,
     "fonte": "strengthlevel.com",
@@ -9061,18 +9061,18 @@
     "musculo": "biceps",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 6,
+      "novice": 14,
       "intermediate": 25,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 40,
+      "elite": 57
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 3,
+      "novice": 7,
       "intermediate": 14,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 23,
+      "elite": 33
     },
     "expoente_bw": 0.202,
     "fonte": "strengthlevel.com",
@@ -9084,18 +9084,18 @@
     "musculo": "lower_back",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 96,
+      "novice": 129,
       "intermediate": 169,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 214,
+      "elite": 263
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 56,
+      "novice": 77,
       "intermediate": 103,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 132,
+      "elite": 164
     },
     "expoente_bw": 0.917,
     "fonte": "strengthlevel.com",
@@ -9107,18 +9107,18 @@
     "musculo": "quads",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 48,
+      "novice": 81,
       "intermediate": 124,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 176,
+      "elite": 235
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 21,
+      "novice": 40,
       "intermediate": 65,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 96,
+      "elite": 132
     },
     "expoente_bw": 0.221,
     "fonte": "strengthlevel.com",
@@ -9130,18 +9130,18 @@
     "musculo": "triceps",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 29,
+      "novice": 47,
       "intermediate": 71,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 101,
+      "elite": 134
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 15,
+      "novice": 26,
       "intermediate": 41,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 60,
+      "elite": 81
     },
     "expoente_bw": 1.199,
     "fonte": "strengthlevel.com",
@@ -9153,18 +9153,18 @@
     "musculo": "lower_back",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 68,
+      "novice": 108,
       "intermediate": 160,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 222,
+      "elite": 291
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 31,
+      "novice": 57,
       "intermediate": 93,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 139,
+      "elite": 190
     },
     "expoente_bw": 0.917,
     "fonte": "strengthlevel.com",
@@ -9176,18 +9176,18 @@
     "musculo": "lats",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 50,
+      "novice": 72,
       "intermediate": 100,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 132,
+      "elite": 166
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 26,
+      "novice": 38,
       "intermediate": 53,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 70,
+      "elite": 89
     },
     "expoente_bw": 0.994,
     "fonte": "strengthlevel.com",
@@ -9199,18 +9199,18 @@
     "musculo": "forearm",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 2,
+      "novice": 14,
       "intermediate": 37,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 71,
+      "elite": 114
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 1,
+      "novice": 8,
       "intermediate": 22,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 42,
+      "elite": 67
     },
     "expoente_bw": 0.234,
     "fonte": "strengthlevel.com",
@@ -9222,18 +9222,18 @@
     "musculo": "quads",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 69,
+      "novice": 105,
       "intermediate": 151,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 206,
+      "elite": 266
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 39,
+      "novice": 62,
       "intermediate": 91,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 126,
+      "elite": 165
     },
     "expoente_bw": 0.221,
     "fonte": "strengthlevel.com",
@@ -9245,18 +9245,18 @@
     "musculo": "side_delt",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 22,
+      "novice": 37,
       "intermediate": 58,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 84,
+      "elite": 113
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 9,
+      "novice": 17,
       "intermediate": 28,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 42,
+      "elite": 58
     },
     "expoente_bw": 0.219,
     "fonte": "strengthlevel.com",
@@ -9268,18 +9268,18 @@
     "musculo": "traps",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 57,
+      "novice": 90,
       "intermediate": 132,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 183,
+      "elite": 239
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 36,
+      "novice": 55,
       "intermediate": 81,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 111,
+      "elite": 144
     },
     "expoente_bw": 0.917,
     "fonte": "strengthlevel.com",
@@ -9291,18 +9291,18 @@
     "musculo": "hamstrings",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 9,
+      "novice": 19,
       "intermediate": 34,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 53,
+      "elite": 75
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 8,
+      "novice": 14,
       "intermediate": 22,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 32,
+      "elite": 44
     },
     "expoente_bw": 0.917,
     "fonte": "strengthlevel.com",
@@ -9314,18 +9314,18 @@
     "musculo": "traps",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 54,
+      "novice": 85,
       "intermediate": 125,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 173,
+      "elite": 226
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 21,
+      "novice": 43,
       "intermediate": 74,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 115,
+      "elite": 161
     },
     "expoente_bw": 0.917,
     "fonte": "strengthlevel.com",
@@ -9337,18 +9337,18 @@
     "musculo": "quads",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 72,
+      "novice": 109,
       "intermediate": 154,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 208,
+      "elite": 267
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 49,
+      "novice": 74,
       "intermediate": 105,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 142,
+      "elite": 182
     },
     "expoente_bw": 0.221,
     "fonte": "strengthlevel.com",
@@ -9360,18 +9360,18 @@
     "musculo": "front_delt",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 47,
+      "novice": 69,
       "intermediate": 96,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 128,
+      "elite": 163
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 25,
+      "novice": 38,
       "intermediate": 54,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 72,
+      "elite": 93
     },
     "expoente_bw": 0.224,
     "fonte": "strengthlevel.com",
@@ -9383,18 +9383,18 @@
     "musculo": "lower_chest",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 58,
+      "novice": 83,
       "intermediate": 113,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 147,
+      "elite": 185
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 24,
+      "novice": 40,
       "intermediate": 60,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 84,
+      "elite": 111
     },
     "expoente_bw": 0.222,
     "fonte": "strengthlevel.com",
@@ -9406,18 +9406,18 @@
     "musculo": "triceps",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 28,
+      "novice": 45,
       "intermediate": 68,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 94,
+      "elite": 124
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 9,
+      "novice": 20,
       "intermediate": 37,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 58,
+      "elite": 84
     },
     "expoente_bw": 1.199,
     "fonte": "strengthlevel.com",
@@ -9429,18 +9429,18 @@
     "musculo": "traps",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 65,
+      "novice": 104,
       "intermediate": 155,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 217,
+      "elite": 285
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 27,
+      "novice": 50,
       "intermediate": 83,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 123,
+      "elite": 170
     },
     "expoente_bw": 0.917,
     "fonte": "strengthlevel.com",
@@ -9452,18 +9452,18 @@
     "musculo": "traps",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 2,
+      "novice": 11,
       "intermediate": 28,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 54,
+      "elite": 86
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 1,
+      "novice": 8,
       "intermediate": 21,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 41,
+      "elite": 66
     },
     "expoente_bw": 0.917,
     "fonte": "strengthlevel.com",
@@ -9475,18 +9475,18 @@
     "musculo": "traps",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 34,
+      "novice": 56,
       "intermediate": 86,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 122,
+      "elite": 162
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 16,
+      "novice": 28,
       "intermediate": 46,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 67,
+      "elite": 91
     },
     "expoente_bw": 0.917,
     "fonte": "strengthlevel.com",
@@ -9498,18 +9498,18 @@
     "musculo": "lats",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 10,
+      "novice": 20,
       "intermediate": 34,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 51,
+      "elite": 71
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 7,
+      "novice": 12,
       "intermediate": 20,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 29,
+      "elite": 39
     },
     "expoente_bw": 0.994,
     "fonte": "strengthlevel.com",
@@ -9521,18 +9521,18 @@
     "musculo": "lower_back",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 69,
+      "novice": 108,
       "intermediate": 159,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 220,
+      "elite": 287
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 34,
+      "novice": 59,
       "intermediate": 92,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 134,
+      "elite": 180
     },
     "expoente_bw": 0.917,
     "fonte": "strengthlevel.com",
@@ -9544,18 +9544,18 @@
     "musculo": "quads",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 48,
+      "novice": 76,
       "intermediate": 111,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 154,
+      "elite": 200
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 31,
+      "novice": 47,
       "intermediate": 68,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 92,
+      "elite": 119
     },
     "expoente_bw": 0.917,
     "fonte": "strengthlevel.com",
@@ -9567,18 +9567,18 @@
     "musculo": "quads",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 40,
+      "novice": 75,
       "intermediate": 123,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 183,
+      "elite": 251
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 17,
+      "novice": 38,
       "intermediate": 70,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 111,
+      "elite": 159
     },
     "expoente_bw": 0.221,
     "fonte": "strengthlevel.com",
@@ -9590,18 +9590,18 @@
     "musculo": "hamstrings",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 14,
+      "novice": 33,
       "intermediate": 62,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 100,
+      "elite": 145
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 9,
+      "novice": 19,
       "intermediate": 33,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 51,
+      "elite": 71
     },
     "expoente_bw": 0.917,
     "fonte": "strengthlevel.com",
@@ -9613,18 +9613,18 @@
     "musculo": "front_delt",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 41,
+      "novice": 71,
       "intermediate": 110,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 157,
+      "elite": 211
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 21,
+      "novice": 36,
       "intermediate": 56,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 81,
+      "elite": 108
     },
     "expoente_bw": 0.224,
     "fonte": "strengthlevel.com",
@@ -9636,18 +9636,18 @@
     "musculo": "triceps",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 13,
+      "novice": 27,
       "intermediate": 46,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 72,
+      "elite": 101
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 7,
+      "novice": 16,
       "intermediate": 29,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 46,
+      "elite": 66
     },
     "expoente_bw": 1.199,
     "fonte": "strengthlevel.com",
@@ -9659,18 +9659,18 @@
     "musculo": "front_delt",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 27,
+      "novice": 41,
       "intermediate": 59,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 80,
+      "elite": 103
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 10,
+      "novice": 19,
       "intermediate": 30,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 44,
+      "elite": 59
     },
     "expoente_bw": 0.224,
     "fonte": "strengthlevel.com",
@@ -9682,18 +9682,18 @@
     "musculo": "upper_chest",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 43,
+      "novice": 62,
       "intermediate": 85,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 112,
+      "elite": 142
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 19,
+      "novice": 30,
       "intermediate": 44,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 60,
+      "elite": 78
     },
     "expoente_bw": 0.235,
     "fonte": "strengthlevel.com",
@@ -9705,18 +9705,18 @@
     "musculo": "lower_back",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 58,
+      "novice": 84,
       "intermediate": 117,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 155,
+      "elite": 197
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 35,
+      "novice": 53,
       "intermediate": 76,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 102,
+      "elite": 131
     },
     "expoente_bw": 0.917,
     "fonte": "strengthlevel.com",
@@ -9728,18 +9728,18 @@
     "musculo": "front_delt",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 34,
+      "novice": 53,
       "intermediate": 76,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 104,
+      "elite": 135
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 12,
+      "novice": 24,
       "intermediate": 41,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 63,
+      "elite": 88
     },
     "expoente_bw": 0.224,
     "fonte": "strengthlevel.com",
@@ -9751,18 +9751,18 @@
     "musculo": "quads",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 43,
+      "novice": 65,
       "intermediate": 94,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 128,
+      "elite": 165
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 25,
+      "novice": 39,
       "intermediate": 57,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 78,
+      "elite": 101
     },
     "expoente_bw": 0.917,
     "fonte": "strengthlevel.com",
@@ -9774,18 +9774,18 @@
     "musculo": "traps",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 2,
+      "novice": 12,
       "intermediate": 30,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 56,
+      "elite": 89
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 3,
+      "novice": 8,
       "intermediate": 16,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 27,
+      "elite": 41
     },
     "expoente_bw": 0.917,
     "fonte": "strengthlevel.com",
@@ -9797,18 +9797,18 @@
     "musculo": "obliques",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 7,
+      "novice": 19,
       "intermediate": 36,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 60,
+      "elite": 88
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 6,
+      "novice": 12,
       "intermediate": 21,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 33,
+      "elite": 46
     },
     "expoente_bw": 0.198,
     "fonte": "strengthlevel.com",
@@ -9820,18 +9820,18 @@
     "musculo": "quads",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 26,
+      "novice": 50,
       "intermediate": 84,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 127,
+      "elite": 175
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 8,
+      "novice": 23,
       "intermediate": 47,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 79,
+      "elite": 117
     },
     "expoente_bw": 0.221,
     "fonte": "strengthlevel.com",
@@ -9843,18 +9843,18 @@
     "musculo": "lats",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 18,
+      "novice": 34,
       "intermediate": 57,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 85,
+      "elite": 118
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 13,
+      "novice": 21,
       "intermediate": 31,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 43,
+      "elite": 56
     },
     "expoente_bw": 0.994,
     "fonte": "strengthlevel.com",
@@ -9866,18 +9866,18 @@
     "musculo": "traps",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 37,
+      "novice": 65,
       "intermediate": 101,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 146,
+      "elite": 196
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 14,
+      "novice": 30,
       "intermediate": 54,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 85,
+      "elite": 120
     },
     "expoente_bw": 0.917,
     "fonte": "strengthlevel.com",
@@ -9889,18 +9889,18 @@
     "musculo": "calves",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 12,
+      "novice": 33,
       "intermediate": 65,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 109,
+      "elite": 160
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 7,
+      "novice": 20,
       "intermediate": 42,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 72,
+      "elite": 108
     },
     "expoente_bw": 0.211,
     "fonte": "strengthlevel.com",
@@ -9912,18 +9912,18 @@
     "musculo": "lats",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 16,
+      "novice": 31,
       "intermediate": 53,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 80,
+      "elite": 111
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 10,
+      "novice": 18,
       "intermediate": 30,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 44,
+      "elite": 61
     },
     "expoente_bw": 0.994,
     "fonte": "strengthlevel.com",
@@ -9935,18 +9935,18 @@
     "musculo": "forearm",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 2,
+      "novice": 7,
       "intermediate": 16,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 28,
+      "elite": 42
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 2,
+      "novice": 5,
       "intermediate": 11,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 18,
+      "elite": 27
     },
     "expoente_bw": 0.234,
     "fonte": "strengthlevel.com",
@@ -9958,18 +9958,18 @@
     "musculo": "biceps",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 7,
+      "novice": 18,
       "intermediate": 35,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 57,
+      "elite": 83
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 2,
+      "novice": 8,
       "intermediate": 19,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 35,
+      "elite": 53
     },
     "expoente_bw": 0.202,
     "fonte": "strengthlevel.com",
@@ -9981,18 +9981,18 @@
     "musculo": "biceps",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 8,
+      "novice": 22,
       "intermediate": 44,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 73,
+      "elite": 107
     },
     "limiares_mulher": {
-      "beginner": 5,
+      "beginner": 2,
       "novice": 10,
       "intermediate": 25,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 45,
+      "elite": 70
     },
     "expoente_bw": 0.202,
     "fonte": "strengthlevel.com",
@@ -10004,18 +10004,18 @@
     "musculo": "biceps",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 13,
+      "novice": 30,
       "intermediate": 55,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 88,
+      "elite": 127
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 4,
+      "novice": 14,
       "intermediate": 30,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 52,
+      "elite": 79
     },
     "expoente_bw": 0.202,
     "fonte": "strengthlevel.com",
@@ -10027,18 +10027,18 @@
     "musculo": "triceps",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 4,
+      "novice": 11,
       "intermediate": 24,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 40,
+      "elite": 60
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 4,
+      "novice": 7,
       "intermediate": 12,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 17,
+      "elite": 24
     },
     "expoente_bw": 1.199,
     "fonte": "strengthlevel.com",
@@ -10050,18 +10050,18 @@
     "musculo": "front_delt",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 6,
+      "novice": 14,
       "intermediate": 26,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 41,
+      "elite": 59
     },
     "limiares_mulher": {
-      "beginner": 5,
+      "beginner": 7,
       "novice": 10,
       "intermediate": 14,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 19,
+      "elite": 24
     },
     "expoente_bw": 0.224,
     "fonte": "strengthlevel.com",
@@ -10073,18 +10073,18 @@
     "musculo": "forearm",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 4,
+      "novice": 9,
       "intermediate": 18,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 29,
+      "elite": 43
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 4,
+      "novice": 7,
       "intermediate": 10,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 15,
+      "elite": 20
     },
     "expoente_bw": 0.234,
     "fonte": "strengthlevel.com",
@@ -10097,17 +10097,17 @@
     "unidade": "kg",
     "limiares_homem": {
       "beginner": 5,
-      "novice": 10,
+      "novice": 13,
       "intermediate": 24,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 39,
+      "elite": 56
     },
     "limiares_mulher": {
       "beginner": 5,
-      "novice": 10,
+      "novice": 9,
       "intermediate": 14,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 21,
+      "elite": 28
     },
     "expoente_bw": 0.224,
     "fonte": "strengthlevel.com",
@@ -10119,18 +10119,18 @@
     "musculo": "lower_chest",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 6,
+      "novice": 13,
       "intermediate": 24,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 38,
+      "elite": 54
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 3,
+      "novice": 7,
       "intermediate": 13,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 20,
+      "elite": 28
     },
     "expoente_bw": 0.225,
     "fonte": "strengthlevel.com",
@@ -10143,17 +10143,17 @@
     "unidade": "kg",
     "limiares_homem": {
       "beginner": 5,
-      "novice": 10,
+      "novice": 15,
       "intermediate": 29,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 49,
+      "elite": 72
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 6,
+      "novice": 11,
       "intermediate": 16,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 23,
+      "elite": 31
     },
     "expoente_bw": 0.917,
     "fonte": "strengthlevel.com",
@@ -10165,18 +10165,18 @@
     "musculo": "rear_delt",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 2,
+      "novice": 7,
       "intermediate": 17,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 32,
+      "elite": 51
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 2,
+      "novice": 5,
       "intermediate": 12,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 20,
+      "elite": 31
     },
     "expoente_bw": 0.219,
     "fonte": "strengthlevel.com",
@@ -10188,18 +10188,18 @@
     "musculo": "quads",
     "unidade": "kg",
     "limiares_homem": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 9,
+      "novice": 19,
       "intermediate": 34,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 53,
+      "elite": 75
     },
     "limiares_mulher": {
-      "beginner": 5,
-      "novice": 10,
+      "beginner": 6,
+      "novice": 11,
       "intermediate": 19,
-      "advanced": 0,
-      "elite": 0
+      "advanced": 28,
+      "elite": 38
     },
     "expoente_bw": 0.917,
     "fonte": "strengthlevel.com",
