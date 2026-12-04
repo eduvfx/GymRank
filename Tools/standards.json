@@ -8134,5 +8134,258 @@
     "expoente_bw": 0.224,
     "fonte": "strengthlevel.com",
     "imagem": "repdb:split-jerk"
+  },
+  "barbell-front-raise": {
+    "nome": "Barbell Front Raise",
+    "parte_corpo": "Shoulders",
+    "musculo": "front_delt",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 6,
+      "novice": 17,
+      "intermediate": 36,
+      "advanced": 61,
+      "elite": 91
+    },
+    "limiares_mulher": {
+      "beginner": 4,
+      "novice": 10,
+      "intermediate": 19,
+      "advanced": 31,
+      "elite": 44
+    },
+    "expoente_bw": 0.237,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:barbell-front-raise"
+  },
+  "bent-arm-barbell-pullover": {
+    "nome": "Bent Arm Barbell Pullover",
+    "parte_corpo": "Back",
+    "musculo": "lats",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 14,
+      "novice": 29,
+      "intermediate": 49,
+      "advanced": 75,
+      "elite": 105
+    },
+    "limiares_mulher": {
+      "beginner": 7,
+      "novice": 15,
+      "intermediate": 26,
+      "advanced": 41,
+      "elite": 57
+    },
+    "expoente_bw": 0.994,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:bent-arm-barbell-pullover"
+  },
+  "dumbbell-clean-and-press": {
+    "nome": "Dumbbell Clean And Press",
+    "parte_corpo": "Shoulders",
+    "musculo": "front_delt",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 9,
+      "novice": 18,
+      "intermediate": 31,
+      "advanced": 46,
+      "elite": 65
+    },
+    "limiares_mulher": {
+      "beginner": 7,
+      "novice": 11,
+      "intermediate": 18,
+      "advanced": 25,
+      "elite": 34
+    },
+    "expoente_bw": 0.224,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:dumbbell-clean-and-press"
+  },
+  "dumbbell-face-pull": {
+    "nome": "Dumbbell Face Pull",
+    "parte_corpo": "Shoulders",
+    "musculo": "rear_delt",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 4,
+      "novice": 11,
+      "intermediate": 21,
+      "advanced": 36,
+      "elite": 53
+    },
+    "limiares_mulher": {
+      "beginner": 3,
+      "novice": 7,
+      "intermediate": 13,
+      "advanced": 21,
+      "elite": 31
+    },
+    "expoente_bw": 0.219,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:dumbbell-face-pull"
+  },
+  "dumbbell-front-squat": {
+    "nome": "Dumbbell Front Squat",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 9,
+      "novice": 18,
+      "intermediate": 31,
+      "advanced": 46,
+      "elite": 64
+    },
+    "limiares_mulher": {
+      "beginner": 8,
+      "novice": 13,
+      "intermediate": 21,
+      "advanced": 30,
+      "elite": 41
+    },
+    "expoente_bw": 0.221,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:dumbbell-front-squat"
+  },
+  "dumbbell-push-press": {
+    "nome": "Dumbbell Push Press",
+    "parte_corpo": "Shoulders",
+    "musculo": "front_delt",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 11,
+      "novice": 20,
+      "intermediate": 32,
+      "advanced": 47,
+      "elite": 64
+    },
+    "limiares_mulher": {
+      "beginner": 7,
+      "novice": 12,
+      "intermediate": 17,
+      "advanced": 23,
+      "elite": 30
+    },
+    "expoente_bw": 0.224,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:dumbbell-push-press"
+  },
+  "dumbbell-romanian-deadlift": {
+    "nome": "Dumbbell Romanian Deadlift",
+    "parte_corpo": "Legs",
+    "musculo": "hamstrings",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 16,
+      "novice": 27,
+      "intermediate": 42,
+      "advanced": 59,
+      "elite": 79
+    },
+    "limiares_mulher": {
+      "beginner": 10,
+      "novice": 18,
+      "intermediate": 28,
+      "advanced": 40,
+      "elite": 53
+    },
+    "expoente_bw": 0.917,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:dumbbell-romanian-deadlift"
+  },
+  "dumbbell-snatch": {
+    "nome": "Dumbbell Snatch",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 10,
+      "novice": 20,
+      "intermediate": 33,
+      "advanced": 50,
+      "elite": 69
+    },
+    "limiares_mulher": {
+      "beginner": 7,
+      "novice": 12,
+      "intermediate": 17,
+      "advanced": 24,
+      "elite": 32
+    },
+    "expoente_bw": 0.917,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:dumbbell-snatch"
+  },
+  "dumbbell-split-squat": {
+    "nome": "Dumbbell Split Squat",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 11,
+      "novice": 19,
+      "intermediate": 31,
+      "advanced": 45,
+      "elite": 62
+    },
+    "limiares_mulher": {
+      "beginner": 7,
+      "novice": 12,
+      "intermediate": 20,
+      "advanced": 29,
+      "elite": 39
+    },
+    "expoente_bw": 0.221,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:dumbbell-split-squat"
+  },
+  "dumbbell-upright-row": {
+    "nome": "Dumbbell Upright Row",
+    "parte_corpo": "Shoulders",
+    "musculo": "side_delt",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 7,
+      "novice": 14,
+      "intermediate": 24,
+      "advanced": 37,
+      "elite": 52
+    },
+    "limiares_mulher": {
+      "beginner": 5,
+      "novice": 9,
+      "intermediate": 13,
+      "advanced": 19,
+      "elite": 25
+    },
+    "expoente_bw": 0.219,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:dumbbell-upright-row"
+  },
+  "dumbbell-wrist-curl": {
+    "nome": "Dumbbell Wrist Curl",
+    "parte_corpo": "Arms",
+    "musculo": "forearm",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 6,
+      "novice": 14,
+      "intermediate": 25,
+      "advanced": 40,
+      "elite": 57
+    },
+    "limiares_mulher": {
+      "beginner": 3,
+      "novice": 8,
+      "intermediate": 15,
+      "advanced": 25,
+      "elite": 37
+    },
+    "expoente_bw": 0.234,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:dumbbell-wrist-curl"
   }
 }
