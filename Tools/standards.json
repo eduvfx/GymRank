@@ -5995,5 +5995,327 @@
     "expoente_bw": 0.917,
     "fonte": "strengthlevel.com",
     "imagem": "repdb:sumo-deadlift"
+  },
+  "hex-bar-deadlift": {
+    "nome": "Hex Bar Deadlift",
+    "parte_corpo": "Back",
+    "musculo": "lower_back",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 91,
+      "novice": 125,
+      "intermediate": 166,
+      "advanced": 214,
+      "elite": 264
+    },
+    "limiares_mulher": {
+      "beginner": 50,
+      "novice": 71,
+      "intermediate": 98,
+      "advanced": 129,
+      "elite": 163
+    },
+    "expoente_bw": 0.917,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:hex-bar-deadlift"
+  },
+  "clean-and-jerk": {
+    "nome": "Clean and Jerk",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 43,
+      "novice": 64,
+      "intermediate": 90,
+      "advanced": 121,
+      "elite": 154
+    },
+    "limiares_mulher": {
+      "beginner": 28,
+      "novice": 40,
+      "intermediate": 55,
+      "advanced": 72,
+      "elite": 91
+    },
+    "expoente_bw": 0.917,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:clean-and-jerk"
+  },
+  "snatch": {
+    "nome": "Snatch",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 34,
+      "novice": 52,
+      "intermediate": 74,
+      "advanced": 100,
+      "elite": 129
+    },
+    "limiares_mulher": {
+      "beginner": 21,
+      "novice": 31,
+      "intermediate": 43,
+      "advanced": 57,
+      "elite": 73
+    },
+    "expoente_bw": 0.917,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:snatch"
+  },
+  "ez-bar-curl": {
+    "nome": "EZ Bar Curl",
+    "parte_corpo": "Arms",
+    "musculo": "biceps",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 22,
+      "novice": 33,
+      "intermediate": 45,
+      "advanced": 60,
+      "elite": 76
+    },
+    "limiares_mulher": {
+      "beginner": 11,
+      "novice": 18,
+      "intermediate": 27,
+      "advanced": 37,
+      "elite": 49
+    },
+    "expoente_bw": 0.202,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:ez-bar-curl"
+  },
+  "push-press": {
+    "nome": "Push Press",
+    "parte_corpo": "Shoulders",
+    "musculo": "front_delt",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 40,
+      "novice": 58,
+      "intermediate": 82,
+      "advanced": 109,
+      "elite": 138
+    },
+    "limiares_mulher": {
+      "beginner": 23,
+      "novice": 33,
+      "intermediate": 46,
+      "advanced": 60,
+      "elite": 76
+    },
+    "expoente_bw": 0.224,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:push-press"
+  },
+  "smith-machine-bench-press": {
+    "nome": "Smith Machine Bench Press",
+    "parte_corpo": "Chest",
+    "musculo": "lower_chest",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 45,
+      "novice": 65,
+      "intermediate": 90,
+      "advanced": 120,
+      "elite": 152
+    },
+    "limiares_mulher": {
+      "beginner": 17,
+      "novice": 29,
+      "intermediate": 46,
+      "advanced": 67,
+      "elite": 90
+    },
+    "expoente_bw": 0.222,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:smith-machine-bench-press"
+  },
+  "decline-bench-press": {
+    "nome": "Decline Bench Press",
+    "parte_corpo": "Chest",
+    "musculo": "lower_chest",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 52,
+      "novice": 76,
+      "intermediate": 105,
+      "advanced": 140,
+      "elite": 178
+    },
+    "limiares_mulher": {
+      "beginner": 20,
+      "novice": 35,
+      "intermediate": 54,
+      "advanced": 79,
+      "elite": 106
+    },
+    "expoente_bw": 0.222,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:decline-bench-press"
+  },
+  "dumbbell-row": {
+    "nome": "Dumbbell Row",
+    "parte_corpo": "Back",
+    "musculo": "lats",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 17,
+      "novice": 27,
+      "intermediate": 42,
+      "advanced": 59,
+      "elite": 78
+    },
+    "limiares_mulher": {
+      "beginner": 9,
+      "novice": 14,
+      "intermediate": 22,
+      "advanced": 30,
+      "elite": 40
+    },
+    "expoente_bw": 0.994,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:bent-over-db-row"
+  },
+  "goblet-squat": {
+    "nome": "Goblet Squat",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 14,
+      "novice": 25,
+      "intermediate": 40,
+      "advanced": 58,
+      "elite": 79
+    },
+    "limiares_mulher": {
+      "beginner": 10,
+      "novice": 17,
+      "intermediate": 26,
+      "advanced": 37,
+      "elite": 50
+    },
+    "expoente_bw": 0.221,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:goblet-squat"
+  },
+  "horizontal-leg-press": {
+    "nome": "Horizontal Leg Press",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 66,
+      "novice": 110,
+      "intermediate": 168,
+      "advanced": 238,
+      "elite": 316
+    },
+    "limiares_mulher": {
+      "beginner": 41,
+      "novice": 71,
+      "intermediate": 112,
+      "advanced": 162,
+      "elite": 219
+    },
+    "expoente_bw": 0.6,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:horizontal-leg-press"
+  },
+  "chest-press": {
+    "nome": "Chest Press",
+    "parte_corpo": "Chest",
+    "musculo": "lower_chest",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 34,
+      "novice": 56,
+      "intermediate": 86,
+      "advanced": 121,
+      "elite": 161
+    },
+    "limiares_mulher": {
+      "beginner": 11,
+      "novice": 22,
+      "intermediate": 37,
+      "advanced": 57,
+      "elite": 79
+    },
+    "expoente_bw": 0.222,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:chest-press-machine"
+  },
+  "machine-chest-fly": {
+    "nome": "Machine Chest Fly",
+    "parte_corpo": "Chest",
+    "musculo": "lower_chest",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 37,
+      "novice": 58,
+      "intermediate": 85,
+      "advanced": 118,
+      "elite": 154
+    },
+    "limiares_mulher": {
+      "beginner": 13,
+      "novice": 24,
+      "intermediate": 40,
+      "advanced": 59,
+      "elite": 80
+    },
+    "expoente_bw": 0.225,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:machine-chest-fly"
+  },
+  "seated-shoulder-press": {
+    "nome": "Seated Shoulder Press",
+    "parte_corpo": "Shoulders",
+    "musculo": "front_delt",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 32,
+      "novice": 50,
+      "intermediate": 72,
+      "advanced": 99,
+      "elite": 128
+    },
+    "limiares_mulher": {
+      "beginner": 10,
+      "novice": 19,
+      "intermediate": 33,
+      "advanced": 50,
+      "elite": 69
+    },
+    "expoente_bw": 0.224,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:seated-smith-machine-shoulder-press"
+  },
+  "dumbbell-fly": {
+    "nome": "Dumbbell Fly",
+    "parte_corpo": "Chest",
+    "musculo": "lower_chest",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 7,
+      "novice": 14,
+      "intermediate": 23,
+      "advanced": 34,
+      "elite": 48
+    },
+    "limiares_mulher": {
+      "beginner": 4,
+      "novice": 7,
+      "intermediate": 12,
+      "advanced": 18,
+      "elite": 24
+    },
+    "expoente_bw": 0.225,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:db-fly"
   }
 }
