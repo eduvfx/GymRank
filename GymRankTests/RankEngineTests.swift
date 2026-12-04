@@ -157,6 +157,26 @@ final class RankEngineTests: XCTestCase {
         XCTAssertGreaterThan(RankEngine.aggregatePoints(forScore: 23), 1000)
     }
 
+
+    func testPesoCorporalEntraNaCargaTotal() {
+        guard let pull = StandardsData.porId("pull-ups") else { return XCTFail("sem pull-ups") }
+        XCTAssertEqual(pull.fracao, 1.0, accuracy: 0.001)
+        let total = RankEngine.cargaTotal(pesoAdicional: 10, pesoCorporal: 80, fracao: pull.fracao)
+        XCTAssertEqual(total, 90, accuracy: 0.1)
+        let t = RankEngine.thresholds(entry: pull, sexo: .masculino, pesoKg: 80, idade: 30)
+        let cinco = t.position(forUMRM: RankEngine.oneRepMax(pesoKg: total, reps: 5))
+        let quinze = t.position(forUMRM: RankEngine.oneRepMax(pesoKg: total, reps: 15))
+        XCTAssertGreaterThan(quinze.index, cinco.index)
+    }
+
+    func testPullUpsSoComPesoCorporalNaoFicaNoBronze() {
+        guard let pull = StandardsData.porId("pull-ups") else { return XCTFail("sem pull-ups") }
+        let total = RankEngine.cargaTotal(pesoAdicional: 0, pesoCorporal: 80, fracao: pull.fracao)
+        let t = RankEngine.thresholds(entry: pull, sexo: .masculino, pesoKg: 80, idade: 30)
+        let posicao = t.position(forUMRM: RankEngine.oneRepMax(pesoKg: total, reps: 12))
+        XCTAssertGreaterThanOrEqual(posicao.index, 6)
+    }
+
     func testPercentilCresceAoLongoDaEscada() {
         let inicio = RankEngine.percentil(for: RankPosition.from(index: 0), progress: 0)
         let diamante = RankEngine.percentil(for: RankPosition.from(index: 12), progress: 0)

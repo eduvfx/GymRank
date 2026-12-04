@@ -49,6 +49,7 @@ swift.append("    let id: String")
 swift.append("    let nome: String")
 swift.append("    let parte: BodyPart")
 swift.append("    let musculo: Muscle")
+swift.append("    let fracao: Double")
 swift.append("    let exp: Double")
 swift.append("    let male: [Double]")
 swift.append("    let female: [Double]")
@@ -64,7 +65,7 @@ for slug, v in itens:
     f = v["limiares_mulher"]
     swift.append(
         f'        StandardEntry(id: "{slug}", nome: "{v["nome"]}", parte: .{PARTE_SWIFT[v["parte_corpo"]]}, '
-        f'musculo: .{camel(v["musculo"])}, exp: {v.get("expoente_bw") or 0.6},'
+        f'musculo: .{camel(v["musculo"])}, fracao: {v.get("fracao_corporal") or 0}, exp: {v.get("expoente_bw") or 0.6},'
     )
     swift.append(
         f'                      male: [{m["beginner"]}, {m["novice"]}, {m["intermediate"]}, {m["advanced"]}, {m["elite"]}],'
@@ -87,6 +88,7 @@ kotlin.append("    val id: String,")
 kotlin.append("    val nome: String,")
 kotlin.append("    val parte: BodyPart,")
 kotlin.append("    val musculo: Muscle,")
+kotlin.append("    val fracao: Double,")
 kotlin.append("    val exp: Double,")
 kotlin.append("    val male: DoubleArray,")
 kotlin.append("    val female: DoubleArray,")
@@ -102,7 +104,7 @@ for slug, v in itens:
     f = v["limiares_mulher"]
     kotlin.append(
         f'        StandardEntry("{slug}", "{v["nome"]}", BodyPart.{PARTE_KOTLIN[v["parte_corpo"]]}, '
-        f'Muscle.{caixa(v["musculo"])}, {v.get("expoente_bw") or 0.6}, '
+        f'Muscle.{caixa(v["musculo"])}, {float(v.get("fracao_corporal") or 0)}, {v.get("expoente_bw") or 0.6}, '
         f'doubleArrayOf({m["beginner"]}.0, {m["novice"]}.0, {m["intermediate"]}.0, {m["advanced"]}.0, {m["elite"]}.0), '
         f'doubleArrayOf({f["beginner"]}.0, {f["novice"]}.0, {f["intermediate"]}.0, {f["advanced"]}.0, {f["elite"]}.0)),'
     )

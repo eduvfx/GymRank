@@ -250,7 +250,14 @@ enum RankEngine {
         let nov = base[0], beg = base[1], inter = base[2], adv = base[3], eli = base[4]
         let raw = [0.0, nov, beg, (beg + inter) / 2, inter + (adv - inter) * 0.69, adv, (adv + eli) / 2, eli]
         let factor = weightFactor(pesoKg: pesoKg, sexo: sexo, exp: entry.exp) * ageFactor(idade)
-        return raw.map { (($0 * factor) * 10).rounded() / 10 }
+        let acrescimo = pesoKg * entry.fracao
+        return raw.map { ((($0 * factor) + acrescimo) * 10).rounded() / 10 }
+    }
+
+    /// Carga total levantada: no peso corporal conta o peso do utilizador
+    /// vezes a fracção do movimento, mais o peso adicional (0 se não houver).
+    static func cargaTotal(pesoAdicional: Double, pesoCorporal: Double, fracao: Double) -> Double {
+        max(0, pesoAdicional) + max(0, pesoCorporal) * max(0, fracao)
     }
 
     /// Escada de 22 níveis: três divisões em cada um dos sete primeiros ranks

@@ -185,7 +185,7 @@ final class SerieSessao {
         set { parteRaw = newValue.rawValue }
     }
 
-    func recalcular1RM() {
-        umRM = RankEngine.oneRepMax(pesoKg: pesoKg, reps: reps)
+    func recalcular1RM(acrescimo: Double = 0) {
+        umRM = RankEngine.oneRepMax(pesoKg: pesoKg + acrescimo, reps: reps)
     }
 }

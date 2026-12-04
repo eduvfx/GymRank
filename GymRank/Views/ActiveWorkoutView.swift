@@ -268,7 +268,9 @@ struct SerieLinha: View {
         Button {
             serie.concluida.toggle()
             if serie.concluida {
-                serie.recalcular1RM()
+                let corpo = perfis.first?.pesoKg ?? 0
+                let fracao = StandardsData.porId(serie.standardID)?.fracao ?? 0
+                serie.recalcular1RM(acrescimo: corpo * fracao)
                 onConcluir()
             }
         } label: {

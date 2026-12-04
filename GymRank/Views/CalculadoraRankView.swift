@@ -32,7 +32,13 @@ struct CalculadoraRankView: View {
         comStandard.first { $0.standardID == selecionado }
     }
 
-    private var umRM: Double { RankEngine.oneRepMax(pesoKg: peso, reps: reps) }
+    private var fracaoCorporal: Double { exercicio?.standard?.fracao ?? 0 }
+
+    private var cargaTotal: Double {
+        RankEngine.cargaTotal(pesoAdicional: peso, pesoCorporal: profile.pesoKg, fracao: fracaoCorporal)
+    }
+
+    private var umRM: Double { RankEngine.oneRepMax(pesoKg: cargaTotal, reps: reps) }
 
     private var limiares: RankThresholds? {
         guard let standard = exercicio?.standard else { return nil }
@@ -125,7 +131,7 @@ struct CalculadoraRankView: View {
     private var campoPeso: some View {
         GymCard {
             VStack(alignment: .leading, spacing: 8) {
-                SectionTitle(text: "Peso levantado")
+                SectionTitle(text: fracaoCorporal > 0 ? "Peso adicional" : "Peso levantado")
                 HStack(spacing: 10) {
                     TextField("0.0", text: $pesoTexto)
                         .keyboardType(.decimalPad)
@@ -398,7 +404,8 @@ struct CalculadoraRankView: View {
                                   standardID: standardID,
                                   pesoKg: peso,
                                   reps: reps,
-                                  series: 1))
+                                  series: 1,
+                                  umRM: umRM))
         try? context.save()
         mensagem = "Rank guardado. Já conta para o histórico e para o rank desta parte do corpo."
     }
