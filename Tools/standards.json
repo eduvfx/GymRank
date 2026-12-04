@@ -7306,5 +7306,189 @@
     "expoente_bw": 0.221,
     "fonte": "strengthlevel.com",
     "imagem": "repdb:pause-squat"
+  },
+  "cable-external-rotation": {
+    "nome": "Cable External Rotation",
+    "parte_corpo": "Shoulders",
+    "musculo": "rear_delt",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 1,
+      "novice": 7,
+      "intermediate": 21,
+      "advanced": 43,
+      "elite": 71
+    },
+    "limiares_mulher": {
+      "beginner": 2,
+      "novice": 7,
+      "intermediate": 15,
+      "advanced": 27,
+      "elite": 41
+    },
+    "expoente_bw": 0.219,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:cable-external-rotation"
+  },
+  "cable-reverse-fly": {
+    "nome": "Cable Reverse Fly",
+    "parte_corpo": "Shoulders",
+    "musculo": "rear_delt",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 2,
+      "novice": 9,
+      "intermediate": 21,
+      "advanced": 38,
+      "elite": 59
+    },
+    "limiares_mulher": {
+      "beginner": 3,
+      "novice": 7,
+      "intermediate": 14,
+      "advanced": 22,
+      "elite": 32
+    },
+    "expoente_bw": 0.219,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:cable-reverse-fly"
+  },
+  "machine-back-extension": {
+    "nome": "Machine Back Extension",
+    "parte_corpo": "Back",
+    "musculo": "lower_back",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 41,
+      "novice": 69,
+      "intermediate": 105,
+      "advanced": 150,
+      "elite": 199
+    },
+    "limiares_mulher": {
+      "beginner": 28,
+      "novice": 46,
+      "intermediate": 71,
+      "advanced": 101,
+      "elite": 134
+    },
+    "expoente_bw": 0.917,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:machine-back-extension"
+  },
+  "machine-bicep-curl": {
+    "nome": "Machine Bicep Curl",
+    "parte_corpo": "Arms",
+    "musculo": "biceps",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 22,
+      "novice": 37,
+      "intermediate": 55,
+      "advanced": 78,
+      "elite": 103
+    },
+    "limiares_mulher": {
+      "beginner": 9,
+      "novice": 17,
+      "intermediate": 27,
+      "advanced": 40,
+      "elite": 55
+    },
+    "expoente_bw": 0.202,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:machine-bicep-curl"
+  },
+  "machine-seated-crunch": {
+    "nome": "Machine Seated Crunch",
+    "parte_corpo": "Core",
+    "musculo": "abs",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 26,
+      "novice": 46,
+      "intermediate": 74,
+      "advanced": 107,
+      "elite": 145
+    },
+    "limiares_mulher": {
+      "beginner": 14,
+      "novice": 26,
+      "intermediate": 43,
+      "advanced": 65,
+      "elite": 89
+    },
+    "expoente_bw": 0.904,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:machine-seated-crunch"
+  },
+  "seated-dip-machine": {
+    "nome": "Seated Dip Machine",
+    "parte_corpo": "Arms",
+    "musculo": "triceps",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 50,
+      "novice": 76,
+      "intermediate": 109,
+      "advanced": 148,
+      "elite": 190
+    },
+    "limiares_mulher": {
+      "beginner": 26,
+      "novice": 41,
+      "intermediate": 60,
+      "advanced": 82,
+      "elite": 107
+    },
+    "expoente_bw": 0.904,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:seated-dip-machine"
+  },
+  "seated-dumbbell-tricep-extension": {
+    "nome": "Seated Dumbbell Tricep Extension",
+    "parte_corpo": "Arms",
+    "musculo": "triceps",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 11,
+      "novice": 20,
+      "intermediate": 31,
+      "advanced": 45,
+      "elite": 60
+    },
+    "limiares_mulher": {
+      "beginner": 6,
+      "novice": 10,
+      "intermediate": 16,
+      "advanced": 23,
+      "elite": 30
+    },
+    "expoente_bw": 1.199,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:seated-dumbbell-tricep-extension"
+  },
+  "wide-grip-bench-press": {
+    "nome": "Wide Grip Bench Press",
+    "parte_corpo": "Chest",
+    "musculo": "lower_chest",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 45,
+      "novice": 66,
+      "intermediate": 93,
+      "advanced": 125,
+      "elite": 159
+    },
+    "limiares_mulher": {
+      "beginner": 22,
+      "novice": 35,
+      "intermediate": 53,
+      "advanced": 74,
+      "elite": 97
+    },
+    "expoente_bw": 0.222,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:wide-grip-bench-press"
   }
 }
