@@ -7490,5 +7490,281 @@
     "expoente_bw": 0.222,
     "fonte": "strengthlevel.com",
     "imagem": "repdb:wide-grip-bench-press"
+  },
+  "spoto-press": {
+    "nome": "Spoto Press",
+    "parte_corpo": "Chest",
+    "musculo": "lower_chest",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 50,
+      "novice": 75,
+      "intermediate": 107,
+      "advanced": 144,
+      "elite": 185
+    },
+    "limiares_mulher": {
+      "beginner": 24,
+      "novice": 37,
+      "intermediate": 55,
+      "advanced": 76,
+      "elite": 99
+    },
+    "expoente_bw": 0.222,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:spoto-press"
+  },
+  "thruster": {
+    "nome": "Thruster",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 31,
+      "novice": 49,
+      "intermediate": 73,
+      "advanced": 100,
+      "elite": 131
+    },
+    "limiares_mulher": {
+      "beginner": 21,
+      "novice": 31,
+      "intermediate": 44,
+      "advanced": 60,
+      "elite": 77
+    },
+    "expoente_bw": 0.221,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:thruster"
+  },
+  "split-squat": {
+    "nome": "Split Squat",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 28,
+      "novice": 52,
+      "intermediate": 87,
+      "advanced": 130,
+      "elite": 179
+    },
+    "limiares_mulher": {
+      "beginner": 15,
+      "novice": 29,
+      "intermediate": 49,
+      "advanced": 73,
+      "elite": 101
+    },
+    "expoente_bw": 0.221,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:split-squat"
+  },
+  "single-leg-romanian-deadlift": {
+    "nome": "Single Leg Romanian Deadlift",
+    "parte_corpo": "Legs",
+    "musculo": "hamstrings",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 13,
+      "novice": 29,
+      "intermediate": 54,
+      "advanced": 86,
+      "elite": 123
+    },
+    "limiares_mulher": {
+      "beginner": 11,
+      "novice": 21,
+      "intermediate": 35,
+      "advanced": 52,
+      "elite": 72
+    },
+    "expoente_bw": 0.917,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:single-leg-romanian-deadlift"
+  },
+  "one-arm-seated-cable-row": {
+    "nome": "One Arm Seated Cable Row",
+    "parte_corpo": "Back",
+    "musculo": "lats",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 21,
+      "novice": 37,
+      "intermediate": 58,
+      "advanced": 84,
+      "elite": 114
+    },
+    "limiares_mulher": {
+      "beginner": 11,
+      "novice": 20,
+      "intermediate": 32,
+      "advanced": 47,
+      "elite": 63
+    },
+    "expoente_bw": 0.196,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:one-arm-seated-cable-row"
+  },
+  "one-arm-lat-pulldown": {
+    "nome": "One Arm Lat Pulldown",
+    "parte_corpo": "Back",
+    "musculo": "lats",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 21,
+      "novice": 36,
+      "intermediate": 55,
+      "advanced": 78,
+      "elite": 103
+    },
+    "limiares_mulher": {
+      "beginner": 12,
+      "novice": 21,
+      "intermediate": 32,
+      "advanced": 46,
+      "elite": 61
+    },
+    "expoente_bw": 0.696,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:one-arm-lat-pulldown"
+  },
+  "renegade-row": {
+    "nome": "Renegade Row",
+    "parte_corpo": "Back",
+    "musculo": "lats",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 4,
+      "novice": 11,
+      "intermediate": 24,
+      "advanced": 41,
+      "elite": 63
+    },
+    "limiares_mulher": {
+      "beginner": 3,
+      "novice": 8,
+      "intermediate": 14,
+      "advanced": 23,
+      "elite": 33
+    },
+    "expoente_bw": 0.994,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:renegade-row"
+  },
+  "landmine-press": {
+    "nome": "Landmine Press",
+    "parte_corpo": "Shoulders",
+    "musculo": "front_delt",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 19,
+      "novice": 35,
+      "intermediate": 57,
+      "advanced": 85,
+      "elite": 116
+    },
+    "limiares_mulher": {
+      "beginner": 9,
+      "novice": 17,
+      "intermediate": 29,
+      "advanced": 44,
+      "elite": 61
+    },
+    "expoente_bw": 0.224,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:landmine-press"
+  },
+  "one-arm-landmine-press": {
+    "nome": "One Arm Landmine Press",
+    "parte_corpo": "Shoulders",
+    "musculo": "front_delt",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 13,
+      "novice": 25,
+      "intermediate": 41,
+      "advanced": 61,
+      "elite": 84
+    },
+    "limiares_mulher": {
+      "beginner": 9,
+      "novice": 15,
+      "intermediate": 24,
+      "advanced": 35,
+      "elite": 47
+    },
+    "expoente_bw": 0.224,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:one-arm-landmine-press"
+  },
+  "one-arm-dumbbell-preacher-curl": {
+    "nome": "One Arm Dumbbell Preacher Curl",
+    "parte_corpo": "Arms",
+    "musculo": "biceps",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 8,
+      "novice": 13,
+      "intermediate": 20,
+      "advanced": 29,
+      "elite": 38
+    },
+    "limiares_mulher": {
+      "beginner": 4,
+      "novice": 7,
+      "intermediate": 12,
+      "advanced": 17,
+      "elite": 24
+    },
+    "expoente_bw": 0.202,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:one-arm-dumbbell-preacher-curl"
+  },
+  "incline-hammer-curl": {
+    "nome": "Incline Hammer Curl",
+    "parte_corpo": "Arms",
+    "musculo": "forearm",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 8,
+      "novice": 13,
+      "intermediate": 20,
+      "advanced": 28,
+      "elite": 37
+    },
+    "limiares_mulher": {
+      "beginner": 5,
+      "novice": 8,
+      "intermediate": 12,
+      "advanced": 16,
+      "elite": 20
+    },
+    "expoente_bw": 0.234,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:incline-hammer-curl"
+  },
+  "tricep-kickback": {
+    "nome": "Tricep Kickback",
+    "parte_corpo": "Arms",
+    "musculo": "triceps",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 4,
+      "novice": 9,
+      "intermediate": 17,
+      "advanced": 28,
+      "elite": 40
+    },
+    "limiares_mulher": {
+      "beginner": 4,
+      "novice": 7,
+      "intermediate": 10,
+      "advanced": 15,
+      "elite": 20
+    },
+    "expoente_bw": 0.904,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:tricep-kickback"
   }
 }
