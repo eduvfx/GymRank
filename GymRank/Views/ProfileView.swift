@@ -107,6 +107,8 @@ struct ProfileView: View {
                                 .font(.caption2).foregroundStyle(Color.gymMuted)
                             Text("Ranks: Strength Level (2026). 1RM: Epley.")
                                 .font(.caption2).foregroundStyle(Color.gymMuted)
+                            Text("Ilustrações de exercícios: RepDB (repdb.dev).")
+                                .font(.caption2).foregroundStyle(Color.gymMuted)
                         }
                     }
                 }
