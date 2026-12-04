@@ -8387,5 +8387,51 @@
     "expoente_bw": 0.234,
     "fonte": "strengthlevel.com",
     "imagem": "repdb:dumbbell-wrist-curl"
+  },
+  "standing-calf-raise": {
+    "nome": "Standing Calf Raise",
+    "parte_corpo": "Legs",
+    "musculo": "calves",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 6,
+      "novice": 27,
+      "intermediate": 57,
+      "advanced": 95,
+      "elite": 140
+    },
+    "limiares_mulher": {
+      "beginner": 6,
+      "novice": 27,
+      "intermediate": 57,
+      "advanced": 95,
+      "elite": 140
+    },
+    "expoente_bw": 0.211,
+    "fonte": "strengthlevel.com (só tabela masculina)",
+    "imagem": "repdb:standing-calf-raise"
+  },
+  "donkey-calf-raise": {
+    "nome": "Donkey Calf Raise",
+    "parte_corpo": "Legs",
+    "musculo": "calves",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 2,
+      "novice": 24,
+      "intermediate": 55,
+      "advanced": 96,
+      "elite": 143
+    },
+    "limiares_mulher": {
+      "beginner": 2,
+      "novice": 24,
+      "intermediate": 55,
+      "advanced": 96,
+      "elite": 143
+    },
+    "expoente_bw": 0.211,
+    "fonte": "strengthlevel.com (só tabela masculina)",
+    "imagem": "repdb:donkey-calf-raise"
   }
 }

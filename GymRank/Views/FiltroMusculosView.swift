@@ -36,12 +36,12 @@ enum Popularidade {
         "cable-reverse-fly", "dumbbell-face-pull", "dumbbell-shrug", "machine-reverse-fly",
         "rear-delt-fly", "leg-extension", "chest-press", "hack-squat",
         "machine-shoulder-press", "seated-leg-curl", "lying-leg-curl", "machine-calf-raise",
-        "barbell-calf-raise", "dumbbell-calf-raise", "leg-press-calf-raise", "seated-calf-raise",
-        "abductor-machine", "adductor-machine", "lat-pulldown", "close-grip-lat-pulldown",
-        "dumbbell-pullover", "one-arm-lat-pulldown", "reverse-grip-lat-pulldown", "straight-arm-pulldown",
-        "barbell-pullover", "tricep-pushdown", "bent-arm-barbell-pullover", "cable-kickback",
-        "tricep-kickback", "seated-cable-row", "cable-row", "chest-supported-row",
-        "one-arm-seated-cable-row",
+        "barbell-calf-raise", "donkey-calf-raise", "dumbbell-calf-raise", "leg-press-calf-raise",
+        "seated-calf-raise", "standing-calf-raise", "abductor-machine", "adductor-machine",
+        "lat-pulldown", "close-grip-lat-pulldown", "dumbbell-pullover", "one-arm-lat-pulldown",
+        "reverse-grip-lat-pulldown", "straight-arm-pulldown", "barbell-pullover", "tricep-pushdown",
+        "bent-arm-barbell-pullover", "cable-kickback", "tricep-kickback", "seated-cable-row",
+        "cable-row", "chest-supported-row", "one-arm-seated-cable-row",
     ]
 
     static func posicao(_ id: String) -> Int {
