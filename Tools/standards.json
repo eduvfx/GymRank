@@ -7766,5 +7766,373 @@
     "expoente_bw": 0.904,
     "fonte": "strengthlevel.com",
     "imagem": "repdb:tricep-kickback"
+  },
+  "barbell-calf-raise": {
+    "nome": "Barbell Calf Raise",
+    "parte_corpo": "Legs",
+    "musculo": "calves",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 44,
+      "novice": 78,
+      "intermediate": 123,
+      "advanced": 179,
+      "elite": 242
+    },
+    "limiares_mulher": {
+      "beginner": 25,
+      "novice": 47,
+      "intermediate": 78,
+      "advanced": 117,
+      "elite": 162
+    },
+    "expoente_bw": 0.211,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:barbell-calf-raise"
+  },
+  "dumbbell-calf-raise": {
+    "nome": "Dumbbell Calf Raise",
+    "parte_corpo": "Legs",
+    "musculo": "calves",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 7,
+      "novice": 18,
+      "intermediate": 34,
+      "advanced": 55,
+      "elite": 81
+    },
+    "limiares_mulher": {
+      "beginner": 5,
+      "novice": 12,
+      "intermediate": 22,
+      "advanced": 35,
+      "elite": 50
+    },
+    "expoente_bw": 0.211,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:dumbbell-calf-raise"
+  },
+  "barbell-glute-bridge": {
+    "nome": "Barbell Glute Bridge",
+    "parte_corpo": "Legs",
+    "musculo": "glutes",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 34,
+      "novice": 73,
+      "intermediate": 128,
+      "advanced": 199,
+      "elite": 281
+    },
+    "limiares_mulher": {
+      "beginner": 26,
+      "novice": 53,
+      "intermediate": 93,
+      "advanced": 143,
+      "elite": 202
+    },
+    "expoente_bw": 0.283,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:barbell-glute-bridge"
+  },
+  "barbell-lunge": {
+    "nome": "Barbell Lunge",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 30,
+      "novice": 52,
+      "intermediate": 81,
+      "advanced": 116,
+      "elite": 156
+    },
+    "limiares_mulher": {
+      "beginner": 20,
+      "novice": 33,
+      "intermediate": 50,
+      "advanced": 71,
+      "elite": 94
+    },
+    "expoente_bw": 0.221,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:barbell-lunge"
+  },
+  "behind-the-back-barbell-shrug": {
+    "nome": "Behind The Back Barbell Shrug",
+    "parte_corpo": "Back",
+    "musculo": "traps",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 27,
+      "novice": 60,
+      "intermediate": 108,
+      "advanced": 170,
+      "elite": 243
+    },
+    "limiares_mulher": {
+      "beginner": 9,
+      "novice": 27,
+      "intermediate": 57,
+      "advanced": 99,
+      "elite": 148
+    },
+    "expoente_bw": 0.917,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:behind-the-back-barbell-shrug"
+  },
+  "bench-pull": {
+    "nome": "Bench Pull",
+    "parte_corpo": "Back",
+    "musculo": "lats",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 43,
+      "novice": 62,
+      "intermediate": 87,
+      "advanced": 116,
+      "elite": 147
+    },
+    "limiares_mulher": {
+      "beginner": 25,
+      "novice": 36,
+      "intermediate": 49,
+      "advanced": 65,
+      "elite": 82
+    },
+    "expoente_bw": 0.994,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:bench-pull"
+  },
+  "dumbbell-bench-pull": {
+    "nome": "Dumbbell Bench Pull",
+    "parte_corpo": "Back",
+    "musculo": "lats",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 13,
+      "novice": 24,
+      "intermediate": 39,
+      "advanced": 58,
+      "elite": 79
+    },
+    "limiares_mulher": {
+      "beginner": 8,
+      "novice": 15,
+      "intermediate": 24,
+      "advanced": 35,
+      "elite": 48
+    },
+    "expoente_bw": 0.994,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:dumbbell-bench-pull"
+  },
+  "dumbbell-deadlift": {
+    "nome": "Dumbbell Deadlift",
+    "parte_corpo": "Back",
+    "musculo": "lower_back",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 13,
+      "novice": 24,
+      "intermediate": 41,
+      "advanced": 62,
+      "elite": 85
+    },
+    "limiares_mulher": {
+      "beginner": 7,
+      "novice": 15,
+      "intermediate": 26,
+      "advanced": 39,
+      "elite": 55
+    },
+    "expoente_bw": 0.917,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:dumbbell-deadlift"
+  },
+  "dumbbell-side-bend": {
+    "nome": "Dumbbell Side Bend",
+    "parte_corpo": "Core",
+    "musculo": "obliques",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 8,
+      "novice": 19,
+      "intermediate": 35,
+      "advanced": 55,
+      "elite": 80
+    },
+    "limiares_mulher": {
+      "beginner": 7,
+      "novice": 13,
+      "intermediate": 21,
+      "advanced": 30,
+      "elite": 41
+    },
+    "expoente_bw": 0.198,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:dumbbell-side-bend"
+  },
+  "clean": {
+    "nome": "Clean",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 50,
+      "novice": 69,
+      "intermediate": 92,
+      "advanced": 118,
+      "elite": 145
+    },
+    "limiares_mulher": {
+      "beginner": 32,
+      "novice": 43,
+      "intermediate": 57,
+      "advanced": 72,
+      "elite": 88
+    },
+    "expoente_bw": 0.917,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:clean"
+  },
+  "hang-clean": {
+    "nome": "Hang Clean",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 47,
+      "novice": 65,
+      "intermediate": 86,
+      "advanced": 110,
+      "elite": 136
+    },
+    "limiares_mulher": {
+      "beginner": 28,
+      "novice": 39,
+      "intermediate": 53,
+      "advanced": 68,
+      "elite": 85
+    },
+    "expoente_bw": 0.917,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:hang-clean"
+  },
+  "hang-power-clean": {
+    "nome": "Hang Power Clean",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 46,
+      "novice": 63,
+      "intermediate": 84,
+      "advanced": 108,
+      "elite": 134
+    },
+    "limiares_mulher": {
+      "beginner": 28,
+      "novice": 39,
+      "intermediate": 51,
+      "advanced": 65,
+      "elite": 81
+    },
+    "expoente_bw": 0.917,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:hang-power-clean"
+  },
+  "hang-snatch": {
+    "nome": "Hang Snatch",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 33,
+      "novice": 49,
+      "intermediate": 68,
+      "advanced": 92,
+      "elite": 117
+    },
+    "limiares_mulher": {
+      "beginner": 22,
+      "novice": 31,
+      "intermediate": 41,
+      "advanced": 52,
+      "elite": 64
+    },
+    "expoente_bw": 0.917,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:hang-snatch"
+  },
+  "muscle-snatch": {
+    "nome": "Muscle Snatch",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 31,
+      "novice": 46,
+      "intermediate": 64,
+      "advanced": 85,
+      "elite": 108
+    },
+    "limiares_mulher": {
+      "beginner": 21,
+      "novice": 29,
+      "intermediate": 38,
+      "advanced": 48,
+      "elite": 59
+    },
+    "expoente_bw": 0.917,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:muscle-snatch"
+  },
+  "push-jerk": {
+    "nome": "Push Jerk",
+    "parte_corpo": "Shoulders",
+    "musculo": "front_delt",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 45,
+      "novice": 64,
+      "intermediate": 87,
+      "advanced": 114,
+      "elite": 143
+    },
+    "limiares_mulher": {
+      "beginner": 30,
+      "novice": 40,
+      "intermediate": 51,
+      "advanced": 65,
+      "elite": 79
+    },
+    "expoente_bw": 0.224,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:push-jerk"
+  },
+  "split-jerk": {
+    "nome": "Split Jerk",
+    "parte_corpo": "Shoulders",
+    "musculo": "front_delt",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 48,
+      "novice": 69,
+      "intermediate": 94,
+      "advanced": 123,
+      "elite": 154
+    },
+    "limiares_mulher": {
+      "beginner": 30,
+      "novice": 42,
+      "intermediate": 56,
+      "advanced": 72,
+      "elite": 89
+    },
+    "expoente_bw": 0.224,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:split-jerk"
   }
 }
