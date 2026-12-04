@@ -35,6 +35,7 @@ SOURCES = [
     'Views/ActiveWorkoutView.swift',
     'Views/PhotoExerciseView.swift',
     'Views/BodyPartIcon.swift',
+    'Views/ImagemExercicio.swift',
     'Views/ProgressoViews.swift',
     'Views/GaleriaViews.swift',
     'Engine/Progresso.swift',

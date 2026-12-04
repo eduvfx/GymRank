@@ -47,7 +47,7 @@ struct GaleriaRanksView: View {
 
     private func cartao(_ item: ExerciseRank) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Image("exercicio-\(item.exercise.standardID)-fim")
+            Image(ImagemExercicio.nome(item.exercise.standardID))
                 .resizable()
                 .scaledToFit()
                 .frame(maxWidth: .infinity)
@@ -138,7 +138,7 @@ struct CatalogoView: View {
     private func linha(_ exercise: Exercise) -> some View {
         let item = resumo.rank(for: exercise.standardID)
         return HStack(spacing: 10) {
-            Image("exercicio-\(exercise.standardID)-fim")
+            Image(ImagemExercicio.nome(exercise.standardID))
                 .resizable()
                 .scaledToFit()
                 .frame(width: 52, height: 52)

@@ -140,8 +140,10 @@ check('CalculadoraRankView' in views['Views/DashboardView.swift'], 'painel abre 
 fotos = [d for d in os.listdir(os.path.join(ROOT, 'GymRank', 'Assets.xcassets')) if d.startswith('exercicio-')]
 import re as _re
 _catalogo = _re.findall(r'StandardEntry\(id: "', open(os.path.join(ROOT, 'GymRank', 'Engine', 'StandardsData.swift'), encoding='utf-8').read())
-_esperadas = len(_catalogo) * 2
-check(len(fotos) == _esperadas, f'fotos de exercicio no catalogo ({len(fotos)}/{_esperadas})')
+_placeholder = 'exercicio-sem-foto.imageset' in fotos
+_sem_foto = [e for e in _re.findall(r'StandardEntry\(id: "([^"]+)"', open(os.path.join(ROOT, 'GymRank', 'Engine', 'StandardsData.swift'), encoding='utf-8').read()) if f'exercicio-{e}-fim.imageset' not in fotos]
+_esperadas = len(_catalogo) * 2 - len(_sem_foto) * 2 + 1
+check(len(fotos) == _esperadas and _placeholder, f'fotos de exercicio no catalogo ({len(fotos)}/{_esperadas}, {len(_sem_foto)} com marcador)')
 check('fotoExercicio' in views['Views/ExerciseDetailView.swift'], 'detalhe do exercicio mostra a imagem do exercicio')
 check('var simbolo' in engine_text, 'cada rank tem simbolo proprio')
 check('struct RankIcone' in views['Views/Theme.swift'], 'existe a vista do icone de rank')

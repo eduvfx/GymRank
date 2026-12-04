@@ -107,7 +107,7 @@ struct BodyPartView: View {
     private func linha(_ exercise: Exercise) -> some View {
         let posicao = summary.rank(for: exercise.standardID)
         return HStack(spacing: 10) {
-            Image("exercicio-\(exercise.standardID)-fim")
+            Image(ImagemExercicio.nome(exercise.standardID))
                 .resizable()
                 .scaledToFit()
                 .frame(width: 58, height: 58)

@@ -105,7 +105,7 @@ struct ExerciseDetailView: View {
     }
 
     private var fotos: some View {
-        Image("exercicio-\(chave)-fim")
+        Image(ImagemExercicio.nome(chave))
             .resizable()
             .scaledToFit()
             .frame(maxWidth: .infinity)

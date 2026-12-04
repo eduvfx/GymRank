@@ -102,7 +102,7 @@ struct CalculadoraRankView: View {
                 } label: {
                     HStack(spacing: 10) {
                         if let exercicio {
-                            Image("exercicio-\(exercicio.standardID)-fim")
+                            Image(ImagemExercicio.nome(exercicio.standardID))
                                 .resizable()
                                 .scaledToFit()
                                 .frame(width: 56, height: 56)
@@ -264,7 +264,7 @@ struct CalculadoraRankView: View {
     private func linhaHistorico(_ registo: WorkoutSet) -> some View {
         let chave = registo.standardID ?? ""
         let corpo = HStack(spacing: 10) {
-            Image("exercicio-\(chave)-fim")
+            Image(ImagemExercicio.nome(chave))
                 .resizable()
                 .scaledToFit()
                 .frame(width: 48, height: 48)
@@ -456,7 +456,7 @@ struct SeletorExercicio: View {
                         escolher()
                     } label: {
                         HStack(spacing: 12) {
-                            Image("exercicio-\(ex.standardID)-fim")
+                            Image(ImagemExercicio.nome(ex.standardID))
                                 .resizable()
                                 .scaledToFit()
                                 .frame(width: 64, height: 64)
