@@ -6823,5 +6823,189 @@
     "expoente_bw": 0.222,
     "fonte": "strengthlevel.com",
     "imagem": "repdb:dumbbell-floor-press"
+  },
+  "cable-row": {
+    "nome": "Cable Row",
+    "parte_corpo": "Back",
+    "musculo": "lats",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 41,
+      "novice": 60,
+      "intermediate": 84,
+      "advanced": 112,
+      "elite": 142
+    },
+    "limiares_mulher": {
+      "beginner": 22,
+      "novice": 33,
+      "intermediate": 48,
+      "advanced": 65,
+      "elite": 84
+    },
+    "expoente_bw": 0.196,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:cable-bent-over-row"
+  },
+  "barbell-pullover": {
+    "nome": "Barbell Pullover",
+    "parte_corpo": "Back",
+    "musculo": "lats",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 13,
+      "novice": 27,
+      "intermediate": 47,
+      "advanced": 72,
+      "elite": 102
+    },
+    "limiares_mulher": {
+      "beginner": 7,
+      "novice": 14,
+      "intermediate": 25,
+      "advanced": 38,
+      "elite": 55
+    },
+    "expoente_bw": 0.994,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:barbell-pullover"
+  },
+  "rack-pull": {
+    "nome": "Rack Pull",
+    "parte_corpo": "Back",
+    "musculo": "lower_back",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 96,
+      "novice": 138,
+      "intermediate": 192,
+      "advanced": 253,
+      "elite": 320
+    },
+    "limiares_mulher": {
+      "beginner": 55,
+      "novice": 82,
+      "intermediate": 116,
+      "advanced": 155,
+      "elite": 198
+    },
+    "expoente_bw": 0.917,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:rack-pull"
+  },
+  "deficit-deadlift": {
+    "nome": "Deficit Deadlift",
+    "parte_corpo": "Back",
+    "musculo": "lower_back",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 90,
+      "novice": 124,
+      "intermediate": 165,
+      "advanced": 212,
+      "elite": 262
+    },
+    "limiares_mulher": {
+      "beginner": 51,
+      "novice": 72,
+      "intermediate": 97,
+      "advanced": 126,
+      "elite": 157
+    },
+    "expoente_bw": 0.917,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:deficit-deadlift"
+  },
+  "stiff-leg-deadlift": {
+    "nome": "Stiff Leg Deadlift",
+    "parte_corpo": "Legs",
+    "musculo": "hamstrings",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 61,
+      "novice": 91,
+      "intermediate": 129,
+      "advanced": 173,
+      "elite": 222
+    },
+    "limiares_mulher": {
+      "beginner": 29,
+      "novice": 47,
+      "intermediate": 70,
+      "advanced": 97,
+      "elite": 128
+    },
+    "expoente_bw": 0.917,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:stiff-leg-deadlift"
+  },
+  "cable-hammer-curl": {
+    "nome": "Cable Hammer Curl",
+    "parte_corpo": "Arms",
+    "musculo": "forearm",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 14,
+      "novice": 25,
+      "intermediate": 41,
+      "advanced": 61,
+      "elite": 84
+    },
+    "limiares_mulher": {
+      "beginner": 9,
+      "novice": 16,
+      "intermediate": 26,
+      "advanced": 38,
+      "elite": 51
+    },
+    "expoente_bw": 0.234,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:cable-hammer-curl"
+  },
+  "overhead-cable-tricep-extension": {
+    "nome": "Overhead Cable Tricep Extension",
+    "parte_corpo": "Arms",
+    "musculo": "triceps",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 12,
+      "novice": 24,
+      "intermediate": 41,
+      "advanced": 62,
+      "elite": 86
+    },
+    "limiares_mulher": {
+      "beginner": 6,
+      "novice": 12,
+      "intermediate": 22,
+      "advanced": 34,
+      "elite": 47
+    },
+    "expoente_bw": 1.199,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:cable-overhead-tricep-extension"
+  },
+  "glute-kickback": {
+    "nome": "Glute Kickback",
+    "parte_corpo": "Legs",
+    "musculo": "glutes",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 1,
+      "novice": 16,
+      "intermediate": 35,
+      "advanced": 58,
+      "elite": 83
+    },
+    "limiares_mulher": {
+      "beginner": 2,
+      "novice": 14,
+      "intermediate": 31,
+      "advanced": 50,
+      "elite": 71
+    },
+    "expoente_bw": 0.283,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:glute-kickback"
   }
 }
