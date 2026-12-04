@@ -2,14 +2,21 @@ import SwiftUI
 
 enum Popularidade {
     static let ordem: [String] = [
-        "bench-press", "squat", "deadlift", "lat-pulldown", "barbell-curl",
-        "dumbbell-curl", "shoulder-press", "bent-over-row", "tricep-pushdown",
-        "romanian-deadlift", "incline-bench-press", "dumbbell-bench-press",
-        "leg-extension", "seated-cable-row", "dumbbell-shoulder-press",
-        "dumbbell-lateral-raise", "hammer-curl", "lying-leg-curl", "sled-leg-press",
-        "machine-calf-raise", "hip-thrust", "front-squat", "cable-crunch",
-        "russian-twist", "reverse-fly", "barbell-shrug", "lying-tricep-extension",
-        "abductor-machine", "adductor-machine"
+        "bench-press", "squat", "deadlift", "shoulder-press",
+        "dumbbell-bench-press", "dumbbell-curl", "sled-leg-press", "barbell-curl",
+        "incline-bench-press", "bent-over-row", "pendlay-row", "front-squat",
+        "hex-bar-deadlift", "hip-thrust", "romanian-deadlift", "sumo-deadlift",
+        "clean-and-jerk", "ez-bar-curl", "lying-tricep-extension", "skull-crusher",
+        "close-grip-bench-press", "snatch", "preacher-curl", "seated-shoulder-press",
+        "barbell-shrug", "t-bar-row", "push-press", "smith-machine-bench-press",
+        "decline-bench-press", "cable-crunch", "russian-twist", "dumbbell-shoulder-press",
+        "arnold-press", "dumbbell-lateral-raise", "dumbbell-row", "hammer-curl",
+        "bulgarian-split-squat", "goblet-squat", "dumbbell-fly", "face-pull",
+        "pec-deck", "reverse-fly", "leg-extension", "horizontal-leg-press",
+        "chest-press", "hack-squat", "machine-shoulder-press", "machine-chest-fly",
+        "seated-leg-curl", "lying-leg-curl", "machine-calf-raise", "abductor-machine",
+        "adductor-machine", "lat-pulldown", "tricep-pushdown", "seated-cable-row",
+        "chest-supported-row",
     ]
 
     static func posicao(_ id: String) -> Int {
