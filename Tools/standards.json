@@ -7007,5 +7007,74 @@
     "expoente_bw": 0.283,
     "fonte": "strengthlevel.com",
     "imagem": "repdb:glute-kickback"
+  },
+  "incline-dumbbell-press": {
+    "nome": "Incline Dumbbell Press",
+    "parte_corpo": "Chest",
+    "musculo": "upper_chest",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 19,
+      "novice": 27,
+      "intermediate": 38,
+      "advanced": 50,
+      "elite": 64
+    },
+    "limiares_mulher": {
+      "beginner": 8,
+      "novice": 13,
+      "intermediate": 20,
+      "advanced": 28,
+      "elite": 38
+    },
+    "expoente_bw": 0.235,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:incline-db-press"
+  },
+  "seated-dumbbell-curl": {
+    "nome": "Seated Dumbbell Curl",
+    "parte_corpo": "Arms",
+    "musculo": "biceps",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 9,
+      "novice": 14,
+      "intermediate": 20,
+      "advanced": 28,
+      "elite": 37
+    },
+    "limiares_mulher": {
+      "beginner": 5,
+      "novice": 8,
+      "intermediate": 12,
+      "advanced": 16,
+      "elite": 21
+    },
+    "expoente_bw": 0.198,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:seated-dumbbell-curl"
+  },
+  "leg-press-calf-raise": {
+    "nome": "Leg Press Calf Raise",
+    "parte_corpo": "Legs",
+    "musculo": "calves",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 71,
+      "novice": 125,
+      "intermediate": 197,
+      "advanced": 285,
+      "elite": 385
+    },
+    "limiares_mulher": {
+      "beginner": 41,
+      "novice": 80,
+      "intermediate": 134,
+      "advanced": 203,
+      "elite": 281
+    },
+    "expoente_bw": 0.211,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:hack-squat-calf-raise"
   }
 }
