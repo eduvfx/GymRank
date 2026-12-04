@@ -6662,5 +6662,97 @@
     "expoente_bw": 0.917,
     "fonte": "strengthlevel.com",
     "imagem": "repdb:back-extension"
+  },
+  "single-leg-press": {
+    "nome": "Single Leg Press",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 38,
+      "novice": 73,
+      "intermediate": 123,
+      "advanced": 186,
+      "elite": 259
+    },
+    "limiares_mulher": {
+      "beginner": 21,
+      "novice": 43,
+      "intermediate": 74,
+      "advanced": 113,
+      "elite": 158
+    },
+    "expoente_bw": 0.6,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:single-leg-press"
+  },
+  "close-grip-lat-pulldown": {
+    "nome": "Close Grip Lat Pulldown",
+    "parte_corpo": "Back",
+    "musculo": "lats",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 49,
+      "novice": 67,
+      "intermediate": 89,
+      "advanced": 114,
+      "elite": 140
+    },
+    "limiares_mulher": {
+      "beginner": 27,
+      "novice": 38,
+      "intermediate": 52,
+      "advanced": 68,
+      "elite": 85
+    },
+    "expoente_bw": 0.696,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:close-grip-lat-pulldown"
+  },
+  "cable-pull-through": {
+    "nome": "Cable Pull Through",
+    "parte_corpo": "Legs",
+    "musculo": "glutes",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 13,
+      "novice": 32,
+      "intermediate": 60,
+      "advanced": 97,
+      "elite": 140
+    },
+    "limiares_mulher": {
+      "beginner": 10,
+      "novice": 22,
+      "intermediate": 40,
+      "advanced": 64,
+      "elite": 92
+    },
+    "expoente_bw": 0.283,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:cable-pull-through"
+  },
+  "machine-shrug": {
+    "nome": "Machine Shrug",
+    "parte_corpo": "Back",
+    "musculo": "traps",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 57,
+      "novice": 96,
+      "intermediate": 149,
+      "advanced": 213,
+      "elite": 285
+    },
+    "limiares_mulher": {
+      "beginner": 23,
+      "novice": 53,
+      "intermediate": 98,
+      "advanced": 156,
+      "elite": 225
+    },
+    "expoente_bw": 0.917,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:smith-machine-shrug"
   }
 }
