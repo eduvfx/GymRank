@@ -6203,29 +6203,6 @@
     "fonte": "strengthlevel.com",
     "imagem": "repdb:goblet-squat"
   },
-  "horizontal-leg-press": {
-    "nome": "Horizontal Leg Press",
-    "parte_corpo": "Legs",
-    "musculo": "quads",
-    "unidade": "kg",
-    "limiares_homem": {
-      "beginner": 66,
-      "novice": 110,
-      "intermediate": 168,
-      "advanced": 238,
-      "elite": 316
-    },
-    "limiares_mulher": {
-      "beginner": 41,
-      "novice": 71,
-      "intermediate": 112,
-      "advanced": 162,
-      "elite": 219
-    },
-    "expoente_bw": 0.6,
-    "fonte": "strengthlevel.com",
-    "imagem": "repdb:horizontal-leg-press"
-  },
   "chest-press": {
     "nome": "Chest Press",
     "parte_corpo": "Chest",
@@ -6248,29 +6225,6 @@
     "expoente_bw": 0.222,
     "fonte": "strengthlevel.com",
     "imagem": "repdb:chest-press-machine"
-  },
-  "machine-chest-fly": {
-    "nome": "Machine Chest Fly",
-    "parte_corpo": "Chest",
-    "musculo": "lower_chest",
-    "unidade": "kg",
-    "limiares_homem": {
-      "beginner": 37,
-      "novice": 58,
-      "intermediate": 85,
-      "advanced": 118,
-      "elite": 154
-    },
-    "limiares_mulher": {
-      "beginner": 13,
-      "novice": 24,
-      "intermediate": 40,
-      "advanced": 59,
-      "elite": 80
-    },
-    "expoente_bw": 0.225,
-    "fonte": "strengthlevel.com",
-    "imagem": "repdb:machine-chest-fly"
   },
   "seated-shoulder-press": {
     "nome": "Seated Shoulder Press",
