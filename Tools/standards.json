@@ -6271,5 +6271,189 @@
     "expoente_bw": 0.225,
     "fonte": "strengthlevel.com",
     "imagem": "repdb:db-fly"
+  },
+  "dumbbell-shrug": {
+    "nome": "Dumbbell Shrug",
+    "parte_corpo": "Back",
+    "musculo": "traps",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 14,
+      "novice": 26,
+      "intermediate": 42,
+      "advanced": 62,
+      "elite": 85
+    },
+    "limiares_mulher": {
+      "beginner": 7,
+      "novice": 14,
+      "intermediate": 25,
+      "advanced": 39,
+      "elite": 54
+    },
+    "expoente_bw": 0.917,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:db-shrug"
+  },
+  "concentration-curl": {
+    "nome": "Concentration Curl",
+    "parte_corpo": "Arms",
+    "musculo": "biceps",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 8,
+      "novice": 14,
+      "intermediate": 21,
+      "advanced": 30,
+      "elite": 40
+    },
+    "limiares_mulher": {
+      "beginner": 5,
+      "novice": 8,
+      "intermediate": 13,
+      "advanced": 18,
+      "elite": 24
+    },
+    "expoente_bw": 0.198,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:concentration-curl"
+  },
+  "cable-curl": {
+    "nome": "Cable Curl",
+    "parte_corpo": "Arms",
+    "musculo": "biceps",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 17,
+      "novice": 31,
+      "intermediate": 49,
+      "advanced": 71,
+      "elite": 97
+    },
+    "limiares_mulher": {
+      "beginner": 8,
+      "novice": 15,
+      "intermediate": 25,
+      "advanced": 38,
+      "elite": 53
+    },
+    "expoente_bw": 0.202,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:cable-curl"
+  },
+  "upright-row": {
+    "nome": "Upright Row",
+    "parte_corpo": "Shoulders",
+    "musculo": "side_delt",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 21,
+      "novice": 37,
+      "intermediate": 59,
+      "advanced": 85,
+      "elite": 115
+    },
+    "limiares_mulher": {
+      "beginner": 12,
+      "novice": 20,
+      "intermediate": 31,
+      "advanced": 44,
+      "elite": 60
+    },
+    "expoente_bw": 0.219,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:upright-row"
+  },
+  "good-morning": {
+    "nome": "Good Morning",
+    "parte_corpo": "Legs",
+    "musculo": "hamstrings",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 27,
+      "novice": 52,
+      "intermediate": 86,
+      "advanced": 129,
+      "elite": 178
+    },
+    "limiares_mulher": {
+      "beginner": 16,
+      "novice": 29,
+      "intermediate": 46,
+      "advanced": 68,
+      "elite": 92
+    },
+    "expoente_bw": 0.917,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:good-morning"
+  },
+  "cable-crossover": {
+    "nome": "Cable Crossover",
+    "parte_corpo": "Chest",
+    "musculo": "lower_chest",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 7,
+      "novice": 18,
+      "intermediate": 35,
+      "advanced": 57,
+      "elite": 84
+    },
+    "limiares_mulher": {
+      "beginner": 4,
+      "novice": 10,
+      "intermediate": 19,
+      "advanced": 31,
+      "elite": 45
+    },
+    "expoente_bw": 0.225,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:cable-fly"
+  },
+  "dumbbell-pullover": {
+    "nome": "Dumbbell Pullover",
+    "parte_corpo": "Back",
+    "musculo": "lats",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 13,
+      "novice": 22,
+      "intermediate": 34,
+      "advanced": 49,
+      "elite": 66
+    },
+    "limiares_mulher": {
+      "beginner": 7,
+      "novice": 12,
+      "intermediate": 19,
+      "advanced": 27,
+      "elite": 36
+    },
+    "expoente_bw": 0.994,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:db-pullover"
+  },
+  "wrist-curl": {
+    "nome": "Wrist Curl",
+    "parte_corpo": "Arms",
+    "musculo": "forearm",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 6,
+      "novice": 19,
+      "intermediate": 41,
+      "advanced": 71,
+      "elite": 109
+    },
+    "limiares_mulher": {
+      "beginner": 1,
+      "novice": 9,
+      "intermediate": 24,
+      "advanced": 46,
+      "elite": 74
+    },
+    "expoente_bw": 0.234,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:barbell-wrist-curl"
   }
 }
