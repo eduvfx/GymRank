@@ -7076,5 +7076,235 @@
     "expoente_bw": 0.211,
     "fonte": "strengthlevel.com",
     "imagem": "repdb:hack-squat-calf-raise"
+  },
+  "behind-the-neck-press": {
+    "nome": "Behind The Neck Press",
+    "parte_corpo": "Shoulders",
+    "musculo": "front_delt",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 27,
+      "novice": 43,
+      "intermediate": 63,
+      "advanced": 87,
+      "elite": 113
+    },
+    "limiares_mulher": {
+      "beginner": 14,
+      "novice": 23,
+      "intermediate": 35,
+      "advanced": 49,
+      "elite": 65
+    },
+    "expoente_bw": 0.224,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:behind-the-neck-press"
+  },
+  "reverse-grip-bent-over-row": {
+    "nome": "Reverse Grip Bent Over Row",
+    "parte_corpo": "Back",
+    "musculo": "lats",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 50,
+      "novice": 72,
+      "intermediate": 100,
+      "advanced": 132,
+      "elite": 166
+    },
+    "limiares_mulher": {
+      "beginner": 26,
+      "novice": 38,
+      "intermediate": 53,
+      "advanced": 70,
+      "elite": 89
+    },
+    "expoente_bw": 0.994,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:reverse-grip-bent-over-row"
+  },
+  "reverse-grip-lat-pulldown": {
+    "nome": "Reverse Grip Lat Pulldown",
+    "parte_corpo": "Back",
+    "musculo": "lats",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 48,
+      "novice": 67,
+      "intermediate": 90,
+      "advanced": 117,
+      "elite": 146
+    },
+    "limiares_mulher": {
+      "beginner": 26,
+      "novice": 38,
+      "intermediate": 53,
+      "advanced": 70,
+      "elite": 89
+    },
+    "expoente_bw": 0.696,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:reverse-grip-lat-pulldown"
+  },
+  "cable-upright-row": {
+    "nome": "Cable Upright Row",
+    "parte_corpo": "Shoulders",
+    "musculo": "side_delt",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 21,
+      "novice": 38,
+      "intermediate": 62,
+      "advanced": 92,
+      "elite": 126
+    },
+    "limiares_mulher": {
+      "beginner": 10,
+      "novice": 20,
+      "intermediate": 36,
+      "advanced": 55,
+      "elite": 77
+    },
+    "expoente_bw": 0.219,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:cable-upright-row"
+  },
+  "machine-reverse-fly": {
+    "nome": "Machine Reverse Fly",
+    "parte_corpo": "Shoulders",
+    "musculo": "rear_delt",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 25,
+      "novice": 42,
+      "intermediate": 64,
+      "advanced": 90,
+      "elite": 120
+    },
+    "limiares_mulher": {
+      "beginner": 11,
+      "novice": 19,
+      "intermediate": 30,
+      "advanced": 44,
+      "elite": 59
+    },
+    "expoente_bw": 0.219,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:machine-reverse-fly"
+  },
+  "rear-delt-fly": {
+    "nome": "Rear Delt Fly",
+    "parte_corpo": "Shoulders",
+    "musculo": "rear_delt",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 3,
+      "novice": 8,
+      "intermediate": 17,
+      "advanced": 28,
+      "elite": 42
+    },
+    "limiares_mulher": {
+      "beginner": 3,
+      "novice": 6,
+      "intermediate": 10,
+      "advanced": 15,
+      "elite": 22
+    },
+    "expoente_bw": 0.219,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:rear-delt-fly"
+  },
+  "cheat-curl": {
+    "nome": "Cheat Curl",
+    "parte_corpo": "Arms",
+    "musculo": "biceps",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 27,
+      "novice": 44,
+      "intermediate": 67,
+      "advanced": 94,
+      "elite": 124
+    },
+    "limiares_mulher": {
+      "beginner": 13,
+      "novice": 27,
+      "intermediate": 48,
+      "advanced": 74,
+      "elite": 105
+    },
+    "expoente_bw": 0.202,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:cheat-curl"
+  },
+  "strict-curl": {
+    "nome": "Strict Curl",
+    "parte_corpo": "Arms",
+    "musculo": "biceps",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 24,
+      "novice": 36,
+      "intermediate": 51,
+      "advanced": 69,
+      "elite": 89
+    },
+    "limiares_mulher": {
+      "beginner": 9,
+      "novice": 20,
+      "intermediate": 35,
+      "advanced": 54,
+      "elite": 77
+    },
+    "expoente_bw": 0.202,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:strict-curl"
+  },
+  "sumo-squat": {
+    "nome": "Sumo Squat",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 23,
+      "novice": 55,
+      "intermediate": 102,
+      "advanced": 164,
+      "elite": 237
+    },
+    "limiares_mulher": {
+      "beginner": 12,
+      "novice": 26,
+      "intermediate": 45,
+      "advanced": 69,
+      "elite": 98
+    },
+    "expoente_bw": 0.221,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:sumo-squat"
+  },
+  "paused-squat": {
+    "nome": "Paused Squat",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 69,
+      "novice": 98,
+      "intermediate": 133,
+      "advanced": 173,
+      "elite": 216
+    },
+    "limiares_mulher": {
+      "beginner": 36,
+      "novice": 54,
+      "intermediate": 76,
+      "advanced": 103,
+      "elite": 131
+    },
+    "expoente_bw": 0.221,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:pause-squat"
   }
 }
