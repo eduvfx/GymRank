@@ -21,6 +21,11 @@ PARTE_KOTLIN = {"Chest": "CHEST", "Back": "BACK", "Shoulders": "SHOULDERS",
                 "Arms": "ARMS", "Legs": "LEGS", "Core": "CORE"}
 
 
+def fmt(v):
+    t = round(float(v), 1)
+    return f'{t:.1f}' if t != int(t) else f'{int(t)}.0'
+
+
 def camel(chave):
     partes = chave.split("_")
     return partes[0] + "".join(p.capitalize() for p in partes[1:])
@@ -105,8 +110,8 @@ for slug, v in itens:
     kotlin.append(
         f'        StandardEntry("{slug}", "{v["nome"]}", BodyPart.{PARTE_KOTLIN[v["parte_corpo"]]}, '
         f'Muscle.{caixa(v["musculo"])}, {float(v.get("fracao_corporal") or 0)}, {v.get("expoente_bw") or 0.6}, '
-        f'doubleArrayOf({m["beginner"]}.0, {m["novice"]}.0, {m["intermediate"]}.0, {m["advanced"]}.0, {m["elite"]}.0), '
-        f'doubleArrayOf({f["beginner"]}.0, {f["novice"]}.0, {f["intermediate"]}.0, {f["advanced"]}.0, {f["elite"]}.0)),'
+        f'doubleArrayOf({fmt(m["beginner"])}, {fmt(m["novice"])}, {fmt(m["intermediate"])}, {fmt(m["advanced"])}, {fmt(m["elite"])}), '
+        f'doubleArrayOf({fmt(f["beginner"])}, {fmt(f["novice"])}, {fmt(f["intermediate"])}, {fmt(f["advanced"])}, {fmt(f["elite"])})),'
     )
 kotlin.append("    )")
 kotlin.append("")
