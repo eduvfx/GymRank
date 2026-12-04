@@ -6455,5 +6455,212 @@
     "expoente_bw": 0.234,
     "fonte": "strengthlevel.com",
     "imagem": "repdb:barbell-wrist-curl"
+  },
+  "cable-lateral-raise": {
+    "nome": "Cable Lateral Raise",
+    "parte_corpo": "Shoulders",
+    "musculo": "side_delt",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 3,
+      "novice": 8,
+      "intermediate": 15,
+      "advanced": 26,
+      "elite": 39
+    },
+    "limiares_mulher": {
+      "beginner": 2,
+      "novice": 6,
+      "intermediate": 11,
+      "advanced": 18,
+      "elite": 26
+    },
+    "expoente_bw": 0.219,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:cable-lateral-raise"
+  },
+  "front-raise": {
+    "nome": "Front Raise",
+    "parte_corpo": "Shoulders",
+    "musculo": "front_delt",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 4,
+      "novice": 9,
+      "intermediate": 17,
+      "advanced": 27,
+      "elite": 39
+    },
+    "limiares_mulher": {
+      "beginner": 3,
+      "novice": 6,
+      "intermediate": 9,
+      "advanced": 14,
+      "elite": 20
+    },
+    "expoente_bw": 0.237,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:dumbbell-front-raise"
+  },
+  "reverse-curl": {
+    "nome": "Reverse Curl",
+    "parte_corpo": "Arms",
+    "musculo": "forearm",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 13,
+      "novice": 24,
+      "intermediate": 38,
+      "advanced": 56,
+      "elite": 77
+    },
+    "limiares_mulher": {
+      "beginner": 7,
+      "novice": 13,
+      "intermediate": 22,
+      "advanced": 32,
+      "elite": 44
+    },
+    "expoente_bw": 0.234,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:reverse-curl"
+  },
+  "seated-calf-raise": {
+    "nome": "Seated Calf Raise",
+    "parte_corpo": "Legs",
+    "musculo": "calves",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 28,
+      "novice": 54,
+      "intermediate": 91,
+      "advanced": 137,
+      "elite": 190
+    },
+    "limiares_mulher": {
+      "beginner": 15,
+      "novice": 35,
+      "intermediate": 66,
+      "advanced": 106,
+      "elite": 154
+    },
+    "expoente_bw": 0.211,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:seated-calf-raise"
+  },
+  "smith-machine-squat": {
+    "nome": "Smith Machine Squat",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 48,
+      "novice": 76,
+      "intermediate": 112,
+      "advanced": 154,
+      "elite": 202
+    },
+    "limiares_mulher": {
+      "beginner": 22,
+      "novice": 39,
+      "intermediate": 62,
+      "advanced": 90,
+      "elite": 122
+    },
+    "expoente_bw": 0.221,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:smith-machine-squat"
+  },
+  "cable-kickback": {
+    "nome": "Cable Kickback",
+    "parte_corpo": "Arms",
+    "musculo": "triceps",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 5,
+      "novice": 20,
+      "intermediate": 47,
+      "advanced": 84,
+      "elite": 130
+    },
+    "limiares_mulher": {
+      "beginner": 6,
+      "novice": 14,
+      "intermediate": 28,
+      "advanced": 46,
+      "elite": 67
+    },
+    "expoente_bw": 0.904,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:cable-tricep-kickback"
+  },
+  "incline-dumbbell-curl": {
+    "nome": "Incline Dumbbell Curl",
+    "parte_corpo": "Arms",
+    "musculo": "biceps",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 8,
+      "novice": 13,
+      "intermediate": 19,
+      "advanced": 25,
+      "elite": 33
+    },
+    "limiares_mulher": {
+      "beginner": 5,
+      "novice": 8,
+      "intermediate": 11,
+      "advanced": 15,
+      "elite": 20
+    },
+    "expoente_bw": 0.198,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:incline-db-curl"
+  },
+  "spider-curl": {
+    "nome": "Spider Curl",
+    "parte_corpo": "Arms",
+    "musculo": "biceps",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 10,
+      "novice": 19,
+      "intermediate": 32,
+      "advanced": 48,
+      "elite": 66
+    },
+    "limiares_mulher": {
+      "beginner": 7,
+      "novice": 13,
+      "intermediate": 21,
+      "advanced": 31,
+      "elite": 42
+    },
+    "expoente_bw": 0.198,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:spider-curl"
+  },
+  "back-extension": {
+    "nome": "Back Extension",
+    "parte_corpo": "Back",
+    "musculo": "lower_back",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 4,
+      "novice": 15,
+      "intermediate": 29,
+      "advanced": 45,
+      "elite": 63
+    },
+    "limiares_mulher": {
+      "beginner": 5,
+      "novice": 13,
+      "intermediate": 24,
+      "advanced": 36,
+      "elite": 49
+    },
+    "expoente_bw": 0.917,
+    "fonte": "strengthlevel.com",
+    "imagem": "repdb:back-extension"
   }
 }
