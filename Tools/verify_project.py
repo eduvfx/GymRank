@@ -109,8 +109,8 @@ check(len(entries) >= 20, f'pelo menos 20 exercicios com standards (tem {len(ent
 check(len(entries) == len(set(entries)), 'ids de exercicio unicos')
 for slug in ['bench-press', 'squat', 'deadlift', 'shoulder-press', 'barbell-curl']:
     check(slug in entries, f'standard de {slug}')
-check(len(re.findall(r'(?<!fe)male: \[[\d, ]+\]', stdlib)) == len(entries), 'todos tem limiares masculinos')
-check(len(re.findall(r'female: \[[\d, ]+\]', stdlib)) == len(entries), 'todos tem limiares femininos')
+check(len(re.findall(r'(?<!fe)male: \[[\d., ]+\]', stdlib)) == len(entries), 'todos tem limiares masculinos')
+check(len(re.findall(r'female: \[[\d., ]+\]', stdlib)) == len(entries), 'todos tem limiares femininos')
 fem_zero = len(re.findall(r'female: \[0, 0, 0, 0, 0\]', stdlib))
 check(fem_zero == 0, f'nenhum exercicio com limiares femininos a zero (tem {fem_zero})')
 check('maleReferenceWeight: Double = 72' in stdlib and 'femaleReferenceWeight: Double = 68' in stdlib,

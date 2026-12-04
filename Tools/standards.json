@@ -10204,5 +10204,603 @@
     "expoente_bw": 0.917,
     "fonte": "strengthlevel.com",
     "imagem": "site:dumbbell-hang-clean"
+  },
+  "barbell-drag-curl": {
+    "nome": "Barbell Drag Curl",
+    "parte_corpo": "Arms",
+    "musculo": "biceps",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 14.4,
+      "novice": 23.0,
+      "intermediate": 34.6,
+      "advanced": 49.0,
+      "elite": 64.8
+    },
+    "limiares_mulher": {
+      "beginner": 6.8,
+      "novice": 12.2,
+      "intermediate": 20.4,
+      "advanced": 30.6,
+      "elite": 39.4
+    },
+    "expoente_bw": 1.0,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:barbell-drag-curl"
+  },
+  "bayesian-curl": {
+    "nome": "Bayesian Curl",
+    "parte_corpo": "Arms",
+    "musculo": "biceps",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 5.0,
+      "novice": 8.6,
+      "intermediate": 14.4,
+      "advanced": 21.6,
+      "elite": 30.2
+    },
+    "limiares_mulher": {
+      "beginner": 2.7,
+      "novice": 4.8,
+      "intermediate": 8.8,
+      "advanced": 13.6,
+      "elite": 19.0
+    },
+    "expoente_bw": 1.0,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:bayesian-curl"
+  },
+  "behind-back-wrist-curl": {
+    "nome": "Behind Back Wrist Curl",
+    "parte_corpo": "Arms",
+    "musculo": "forearm",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 8.6,
+      "novice": 14.4,
+      "intermediate": 23.0,
+      "advanced": 32.4,
+      "elite": 41.8
+    },
+    "limiares_mulher": {
+      "beginner": 4.8,
+      "novice": 8.2,
+      "intermediate": 13.6,
+      "advanced": 20.4,
+      "elite": 27.2
+    },
+    "expoente_bw": 1.0,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:behind-back-wrist-curl"
+  },
+  "belt-squat": {
+    "nome": "Belt Squat",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 50.4,
+      "novice": 75.6,
+      "intermediate": 111.6,
+      "advanced": 151.2,
+      "elite": 194.4
+    },
+    "limiares_mulher": {
+      "beginner": 30.6,
+      "novice": 47.6,
+      "intermediate": 74.8,
+      "advanced": 105.4,
+      "elite": 136.0
+    },
+    "expoente_bw": 1.0,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:belt-squat"
+  },
+  "board-press": {
+    "nome": "Board Press",
+    "parte_corpo": "Chest",
+    "musculo": "lower_chest",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 36.0,
+      "novice": 54.0,
+      "intermediate": 79.2,
+      "advanced": 111.6,
+      "elite": 144.0
+    },
+    "limiares_mulher": {
+      "beginner": 17.0,
+      "novice": 28.6,
+      "intermediate": 44.2,
+      "advanced": 64.6,
+      "elite": 81.6
+    },
+    "expoente_bw": 1.0,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:board-press"
+  },
+  "cable-hip-abduction": {
+    "nome": "Cable Hip Abduction",
+    "parte_corpo": "Legs",
+    "musculo": "abductors",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 7.2,
+      "novice": 12.2,
+      "intermediate": 19.4,
+      "advanced": 28.8,
+      "elite": 37.4
+    },
+    "limiares_mulher": {
+      "beginner": 4.8,
+      "novice": 8.2,
+      "intermediate": 13.6,
+      "advanced": 20.4,
+      "elite": 27.2
+    },
+    "expoente_bw": 1.0,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:cable-hip-abduction"
+  },
+  "cable-overhead-ext": {
+    "nome": "Cable Overhead Ext",
+    "parte_corpo": "Arms",
+    "musculo": "triceps",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 7.2,
+      "novice": 12.2,
+      "intermediate": 19.4,
+      "advanced": 28.8,
+      "elite": 39.6
+    },
+    "limiares_mulher": {
+      "beginner": 3.4,
+      "novice": 6.8,
+      "intermediate": 11.6,
+      "advanced": 19.0,
+      "elite": 25.2
+    },
+    "expoente_bw": 1.0,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:cable-overhead-ext"
+  },
+  "cable-woodchop": {
+    "nome": "Cable Woodchop",
+    "parte_corpo": "Core",
+    "musculo": "abs",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 7.2,
+      "novice": 12.2,
+      "intermediate": 19.4,
+      "advanced": 28.8,
+      "elite": 39.6
+    },
+    "limiares_mulher": {
+      "beginner": 3.4,
+      "novice": 6.8,
+      "intermediate": 11.6,
+      "advanced": 18.4,
+      "elite": 25.2
+    },
+    "expoente_bw": 1.0,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:cable-woodchop"
+  },
+  "dumbbell-decline-press": {
+    "nome": "Dumbbell Decline Press",
+    "parte_corpo": "Chest",
+    "musculo": "lower_chest",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 14.4,
+      "novice": 23.0,
+      "intermediate": 34.6,
+      "advanced": 49.0,
+      "elite": 63.4
+    },
+    "limiares_mulher": {
+      "beginner": 6.8,
+      "novice": 12.2,
+      "intermediate": 20.4,
+      "advanced": 30.6,
+      "elite": 39.4
+    },
+    "expoente_bw": 1.0,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:dumbbell-decline-press"
+  },
+  "dumbbell-pullover-incline": {
+    "nome": "Dumbbell Pullover Incline",
+    "parte_corpo": "Back",
+    "musculo": "lats",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 7.2,
+      "novice": 12.2,
+      "intermediate": 20.2,
+      "advanced": 30.2,
+      "elite": 39.6
+    },
+    "limiares_mulher": {
+      "beginner": 3.4,
+      "novice": 6.8,
+      "intermediate": 12.2,
+      "advanced": 19.0,
+      "elite": 25.8
+    },
+    "expoente_bw": 0.994,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:dumbbell-pullover-incline"
+  },
+  "dumbbell-rear-lunge": {
+    "nome": "Dumbbell Rear Lunge",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 8.6,
+      "novice": 14.4,
+      "intermediate": 23.0,
+      "advanced": 34.6,
+      "elite": 44.6
+    },
+    "limiares_mulher": {
+      "beginner": 4.8,
+      "novice": 8.2,
+      "intermediate": 15.0,
+      "advanced": 23.8,
+      "elite": 30.6
+    },
+    "expoente_bw": 1.0,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:dumbbell-rear-lunge"
+  },
+  "dumbbell-step-up": {
+    "nome": "Dumbbell Step Up",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 7.2,
+      "novice": 12.2,
+      "intermediate": 19.4,
+      "advanced": 28.8,
+      "elite": 39.6
+    },
+    "limiares_mulher": {
+      "beginner": 3.4,
+      "novice": 6.8,
+      "intermediate": 11.6,
+      "advanced": 19.0,
+      "elite": 25.8
+    },
+    "expoente_bw": 1.0,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:dumbbell-step-up"
+  },
+  "dumbbell-tricep-ext": {
+    "nome": "Dumbbell Tricep Ext",
+    "parte_corpo": "Arms",
+    "musculo": "triceps",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 5.8,
+      "novice": 9.4,
+      "intermediate": 14.4,
+      "advanced": 21.6,
+      "elite": 28.8
+    },
+    "limiares_mulher": {
+      "beginner": 2.7,
+      "novice": 5.4,
+      "intermediate": 8.8,
+      "advanced": 13.6,
+      "elite": 18.4
+    },
+    "expoente_bw": 1.0,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:dumbbell-tricep-ext"
+  },
+  "glute-ham-raise": {
+    "nome": "Glute Ham Raise",
+    "parte_corpo": "Legs",
+    "musculo": "hamstrings",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 14.4,
+      "novice": 25.2,
+      "intermediate": 39.6,
+      "advanced": 57.6,
+      "elite": 75.6
+    },
+    "limiares_mulher": {
+      "beginner": 6.8,
+      "novice": 13.6,
+      "intermediate": 23.8,
+      "advanced": 37.4,
+      "elite": 47.6
+    },
+    "expoente_bw": 0.917,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:glute-ham-raise"
+  },
+  "landmine-row": {
+    "nome": "Landmine Row",
+    "parte_corpo": "Back",
+    "musculo": "lats",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 21.6,
+      "novice": 36.0,
+      "intermediate": 50.4,
+      "advanced": 72.0,
+      "elite": 93.6
+    },
+    "limiares_mulher": {
+      "beginner": 12.2,
+      "novice": 20.4,
+      "intermediate": 32.6,
+      "advanced": 47.6,
+      "elite": 61.2
+    },
+    "expoente_bw": 1.0,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:landmine-row"
+  },
+  "pallof-press": {
+    "nome": "Pallof Press",
+    "parte_corpo": "Chest",
+    "musculo": "lower_chest",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 7.2,
+      "novice": 12.2,
+      "intermediate": 19.4,
+      "advanced": 28.8,
+      "elite": 37.4
+    },
+    "limiares_mulher": {
+      "beginner": 3.4,
+      "novice": 6.8,
+      "intermediate": 11.6,
+      "advanced": 18.4,
+      "elite": 23.8
+    },
+    "expoente_bw": 1.0,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:pallof-press"
+  },
+  "pause-squat": {
+    "nome": "Pause Squat",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 43.2,
+      "novice": 61.2,
+      "intermediate": 90.0,
+      "advanced": 122.4,
+      "elite": 154.8
+    },
+    "limiares_mulher": {
+      "beginner": 27.2,
+      "novice": 37.4,
+      "intermediate": 57.8,
+      "advanced": 85.0,
+      "elite": 105.4
+    },
+    "expoente_bw": 1.0,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:pause-squat"
+  },
+  "pendulum-squat": {
+    "nome": "Pendulum Squat",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 50.4,
+      "novice": 75.6,
+      "intermediate": 111.6,
+      "advanced": 151.2,
+      "elite": 194.4
+    },
+    "limiares_mulher": {
+      "beginner": 30.6,
+      "novice": 47.6,
+      "intermediate": 74.8,
+      "advanced": 105.4,
+      "elite": 136.0
+    },
+    "expoente_bw": 1.0,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:pendulum-squat"
+  },
+  "reverse-hyper": {
+    "nome": "Reverse Hyper",
+    "parte_corpo": "Back",
+    "musculo": "lower_back",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 18.0,
+      "novice": 28.8,
+      "intermediate": 43.2,
+      "advanced": 61.2,
+      "elite": 79.2
+    },
+    "limiares_mulher": {
+      "beginner": 10.2,
+      "novice": 17.0,
+      "intermediate": 27.2,
+      "advanced": 40.8,
+      "elite": 51.0
+    },
+    "expoente_bw": 1.0,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:reverse-hyper"
+  },
+  "single-arm-db-press": {
+    "nome": "Single Arm Db Press",
+    "parte_corpo": "Chest",
+    "musculo": "lower_chest",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 10.8,
+      "novice": 15.8,
+      "intermediate": 25.2,
+      "advanced": 36.0,
+      "elite": 46.8
+    },
+    "limiares_mulher": {
+      "beginner": 4.8,
+      "novice": 8.2,
+      "intermediate": 13.6,
+      "advanced": 21.8,
+      "elite": 28.6
+    },
+    "expoente_bw": 1.0,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:single-arm-db-press"
+  },
+  "sissy-squat-machine": {
+    "nome": "Sissy Squat Machine",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 18.0,
+      "novice": 28.8,
+      "intermediate": 43.2,
+      "advanced": 61.2,
+      "elite": 79.2
+    },
+    "limiares_mulher": {
+      "beginner": 10.2,
+      "novice": 17.0,
+      "intermediate": 28.6,
+      "advanced": 40.8,
+      "elite": 53.0
+    },
+    "expoente_bw": 1.0,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:sissy-squat-machine"
+  },
+  "smith-romanian-dl": {
+    "nome": "Smith Romanian Dl",
+    "parte_corpo": "Legs",
+    "musculo": "hamstrings",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 43.2,
+      "novice": 61.2,
+      "intermediate": 86.4,
+      "advanced": 115.2,
+      "elite": 147.6
+    },
+    "limiares_mulher": {
+      "beginner": 23.8,
+      "novice": 37.4,
+      "intermediate": 57.8,
+      "advanced": 81.6,
+      "elite": 105.4
+    },
+    "expoente_bw": 1.0,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:smith-romanian-dl"
+  },
+  "sots-press": {
+    "nome": "Sots Press",
+    "parte_corpo": "Chest",
+    "musculo": "lower_chest",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 13.0,
+      "novice": 21.6,
+      "intermediate": 32.4,
+      "advanced": 46.8,
+      "elite": 61.2
+    },
+    "limiares_mulher": {
+      "beginner": 5.4,
+      "novice": 10.2,
+      "intermediate": 19.0,
+      "advanced": 28.6,
+      "elite": 37.4
+    },
+    "expoente_bw": 1.0,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:sots-press"
+  },
+  "standing-calf-raise": {
+    "nome": "Standing Calf Raise",
+    "parte_corpo": "Legs",
+    "musculo": "calves",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 39.6,
+      "novice": 61.2,
+      "intermediate": 86.4,
+      "advanced": 115.2,
+      "elite": 147.6
+    },
+    "limiares_mulher": {
+      "beginner": 21.8,
+      "novice": 37.4,
+      "intermediate": 57.8,
+      "advanced": 78.2,
+      "elite": 98.6
+    },
+    "expoente_bw": 1.0,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:standing-calf-raise"
+  },
+  "tempo-squat": {
+    "nome": "Tempo Squat",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 36.0,
+      "novice": 51.8,
+      "intermediate": 77.8,
+      "advanced": 106.6,
+      "elite": 135.4
+    },
+    "limiares_mulher": {
+      "beginner": 20.4,
+      "novice": 30.6,
+      "intermediate": 49.0,
+      "advanced": 71.4,
+      "elite": 89.8
+    },
+    "expoente_bw": 1.0,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:tempo-squat"
+  },
+  "trap-bar-deadlift": {
+    "nome": "Trap Bar Deadlift",
+    "parte_corpo": "Back",
+    "musculo": "traps",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 75.6,
+      "novice": 93.6,
+      "intermediate": 129.6,
+      "advanced": 169.2,
+      "elite": 219.6
+    },
+    "limiares_mulher": {
+      "beginner": 37.4,
+      "novice": 54.4,
+      "intermediate": 88.4,
+      "advanced": 122.4,
+      "elite": 156.4
+    },
+    "expoente_bw": 1.0,
+    "fonte": "strength-calculator.com",
+    "imagem": "site:trap-bar-deadlift"
   }
 }
