@@ -8433,5 +8433,143 @@
     "expoente_bw": 0.211,
     "fonte": "strengthlevel.com (só tabela masculina)",
     "imagem": "repdb:donkey-calf-raise"
+  },
+  "incline-dumbbell-bench-press": {
+    "nome": "Incline Dumbbell Bench Press",
+    "parte_corpo": "Chest",
+    "musculo": "upper_chest",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 19,
+      "novice": 27,
+      "intermediate": 38,
+      "advanced": 50,
+      "elite": 64
+    },
+    "limiares_mulher": {
+      "beginner": 8,
+      "novice": 13,
+      "intermediate": 20,
+      "advanced": 28,
+      "elite": 38
+    },
+    "expoente_bw": 0.235,
+    "fonte": "strengthlevel.com",
+    "imagem": "site:incline-dumbbell-bench-press"
+  },
+  "power-clean": {
+    "nome": "Power Clean",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 46,
+      "novice": 65,
+      "intermediate": 87,
+      "advanced": 113,
+      "elite": 141
+    },
+    "limiares_mulher": {
+      "beginner": 28,
+      "novice": 39,
+      "intermediate": 53,
+      "advanced": 69,
+      "elite": 86
+    },
+    "expoente_bw": 0.917,
+    "fonte": "strengthlevel.com",
+    "imagem": "site:power-clean"
+  },
+  "military-press": {
+    "nome": "Military Press",
+    "parte_corpo": "Shoulders",
+    "musculo": "front_delt",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 32,
+      "novice": 45,
+      "intermediate": 63,
+      "advanced": 83,
+      "elite": 105
+    },
+    "limiares_mulher": {
+      "beginner": 15,
+      "novice": 23,
+      "intermediate": 33,
+      "advanced": 45,
+      "elite": 59
+    },
+    "expoente_bw": 0.224,
+    "fonte": "strengthlevel.com",
+    "imagem": "site:military-press"
+  },
+  "seated-dumbbell-shoulder-press": {
+    "nome": "Seated Dumbbell Shoulder Press",
+    "parte_corpo": "Shoulders",
+    "musculo": "front_delt",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 15,
+      "novice": 23,
+      "intermediate": 32,
+      "advanced": 43,
+      "elite": 55
+    },
+    "limiares_mulher": {
+      "beginner": 8,
+      "novice": 12,
+      "intermediate": 17,
+      "advanced": 23,
+      "elite": 30
+    },
+    "expoente_bw": 0.237,
+    "fonte": "strengthlevel.com",
+    "imagem": "site:seated-dumbbell-shoulder-press"
+  },
+  "dumbbell-bulgarian-split-squat": {
+    "nome": "Dumbbell Bulgarian Split Squat",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 11,
+      "novice": 20,
+      "intermediate": 31,
+      "advanced": 46,
+      "elite": 62
+    },
+    "limiares_mulher": {
+      "beginner": 7,
+      "novice": 13,
+      "intermediate": 20,
+      "advanced": 30,
+      "elite": 41
+    },
+    "expoente_bw": 0.221,
+    "fonte": "strengthlevel.com",
+    "imagem": "site:dumbbell-bulgarian-split-squat"
+  },
+  "horizontal-leg-press": {
+    "nome": "Horizontal Leg Press",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 66,
+      "novice": 110,
+      "intermediate": 168,
+      "advanced": 238,
+      "elite": 316
+    },
+    "limiares_mulher": {
+      "beginner": 41,
+      "novice": 71,
+      "intermediate": 112,
+      "advanced": 162,
+      "elite": 219
+    },
+    "expoente_bw": 0.6,
+    "fonte": "strengthlevel.com",
+    "imagem": "site:horizontal-leg-press"
   }
 }
