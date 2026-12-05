@@ -33,7 +33,7 @@ extension Rank {
     /// nos outros é a mesma cor repetida, para o desenho ser sempre um gradiente.
     var cores: [Color] {
         if self == .olympia {
-            return [Color(hex: "FFFFFF"), Color(hex: "BBD2FF"), Color(hex: "9A6BFF"), Color(hex: "E9F1FF"), Color(hex: "FFFFFF")]
+            return [Color(hex: "FFFFFF"), Color(hex: "A9C6FF"), Color(hex: "6E3DFF"), Color(hex: "D9C2FF"), Color(hex: "FFFFFF")]
         }
         return [color, color]
     }
