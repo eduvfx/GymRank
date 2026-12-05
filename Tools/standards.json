@@ -10871,5 +10871,51 @@
     "expoente_bw": 0.6,
     "fonte": "estimado a partir do leg extension (strengthlevel), unica perna a 55% do bilateral",
     "imagem": "site:single-leg-extension"
+  },
+  "single-leg-lying-curl": {
+    "nome": "Single Leg Lying Curl",
+    "parte_corpo": "Legs",
+    "musculo": "hamstrings",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 18.6,
+      "novice": 30.7,
+      "intermediate": 45.0,
+      "advanced": 63.6,
+      "elite": 82.9
+    },
+    "limiares_mulher": {
+      "beginner": 12.4,
+      "novice": 21.3,
+      "intermediate": 31.0,
+      "advanced": 43.4,
+      "elite": 56.7
+    },
+    "expoente_bw": 0.6,
+    "fonte": "estimado a partir do lying-leg-curl (strengthlevel), ancorado no single leg standing curl",
+    "imagem": "site:single-leg-lying-curl"
+  },
+  "single-leg-seated-curl": {
+    "nome": "Single Leg Seated Curl",
+    "parte_corpo": "Legs",
+    "musculo": "hamstrings",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 19.7,
+      "novice": 30.9,
+      "intermediate": 45.0,
+      "advanced": 61.9,
+      "elite": 80.4
+    },
+    "limiares_mulher": {
+      "beginner": 12.7,
+      "novice": 20.2,
+      "intermediate": 31.0,
+      "advanced": 43.7,
+      "elite": 58.2
+    },
+    "expoente_bw": 0.6,
+    "fonte": "estimado a partir do seated-leg-curl (strengthlevel), ancorado no single leg standing curl",
+    "imagem": "site:single-leg-seated-curl"
   }
 }
