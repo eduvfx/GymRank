@@ -27,11 +27,17 @@ struct BodyGraph: View {
                 .scaledToFit()
 
             ForEach(comDados, id: \.self) { musculo in
+                if musculos.first(where: { $0.muscle == musculo })?.position?.rank == .olympia {
+                    Image("corpo2-\(musculo.rawValue)-olympia")
+                        .resizable()
+                        .scaledToFit()
+                } else {
                 Image("corpo2-\(musculo.rawValue)")
                     .renderingMode(.template)
                     .resizable()
                     .scaledToFit()
                     .foregroundStyle(estilo(musculo))
+                }
             }
         }
         .frame(maxWidth: .infinity)
