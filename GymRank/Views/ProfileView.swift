@@ -106,6 +106,12 @@ struct ProfileView: View {
                         }
                     }
 
+                    Text("Ilustrações: RepDB (repdb.dev) · Ranks: Strength Level (2026) · 1RM: Epley")
+                        .font(.system(size: 9))
+                        .foregroundStyle(Color.gymMuted.opacity(0.75))
+                        .frame(maxWidth: .infinity, alignment: .center)
+                        .padding(.top, 2)
+
                 }
                 .padding(16)
             }
