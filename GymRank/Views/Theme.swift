@@ -155,7 +155,7 @@ struct RankProgressBar: View {
                     .fill(LinearGradient(colors: (position?.rank.cores ?? [Color.gymAccent, Color.gymAccent]),
                                          startPoint: .leading, endPoint: .trailing))
                     .frame(width: position?.isOlympia == true
-                           ? max(4, geo.size.width * min(1, max(0.02, Double(lp ?? 0) / 99)))
+                           ? geo.size.width
                            : max(4, geo.size.width * max(0, min(1, progress))))
             }
         }
