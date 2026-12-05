@@ -21,6 +21,12 @@ struct ExerciseRank: Identifiable {
     /// Pontos do Olympia (0 nos outros níveis).
     var olympiaPoints: Int { position.isOlympia ? thresholds.olympiaPoints(forUMRM: bestUMRM) : 0 }
 
+    /// LP na mesma escala dos outros ranks: 0...99 em cada nível, sem tecto no Olympia.
+    var lp: Int {
+        position.isOlympia ? thresholds.olympiaLP(forUMRM: bestUMRM)
+                           : min(99, max(0, Int((progress * 100).rounded())))
+    }
+
     /// Pontuação contínua: 0...21 nos níveis normais, sem tecto no Olympia.
     var score: Double {
         position.isOlympia ? 21 + Double(max(0, olympiaPoints - 1000)) / 1000
@@ -41,6 +47,11 @@ struct MuscleRank: Identifiable {
         guard let score, score >= 21 else { return nil }
         return RankEngine.aggregatePoints(forScore: score)
     }
+    var lp: Int? {
+        guard let score else { return nil }
+        if score >= 21 { return Int(((score - 21) * 99).rounded()) }
+        return min(99, max(0, Int((RankEngine.progress(forScore: score) * 100).rounded())))
+    }
     var hasData: Bool { score != nil }
 }
 
@@ -54,6 +65,11 @@ struct BodyPartRank: Identifiable {
     var olympiaPoints: Int? {
         guard let score, score >= 21 else { return nil }
         return RankEngine.aggregatePoints(forScore: score)
+    }
+    var lp: Int? {
+        guard let score else { return nil }
+        if score >= 21 { return Int(((score - 21) * 99).rounded()) }
+        return min(99, max(0, Int((RankEngine.progress(forScore: score) * 100).rounded())))
     }
     var hasData: Bool { score != nil }
 }
@@ -70,6 +86,12 @@ struct RankSummary {
     var overallPoints: Int? {
         guard let overall, overall >= 21 else { return nil }
         return RankEngine.aggregatePoints(forScore: overall)
+    }
+
+    var overallLP: Int? {
+        guard let overall else { return nil }
+        if overall >= 21 { return Int(((overall - 21) * 99).rounded()) }
+        return min(99, max(0, Int((overallProgress * 100).rounded())))
     }
 
     func exerciseRanks(for part: BodyPart) -> [ExerciseRank] {

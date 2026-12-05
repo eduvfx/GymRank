@@ -96,9 +96,22 @@ struct ExerciseDetailView: View {
                         .accessibilityIdentifier("apagarRankExercicio")
                     }
                 }
-                Text(meu?.position.nome ?? "Sem registos")
-                    .font(.system(size: 28, weight: .heavy, design: .rounded))
-                    .foregroundStyle(corPosicao)
+                HStack(spacing: 8) {
+                    if let posicao = meu?.position {
+                        RankIcone(rank: posicao.rank, size: 34)
+                    }
+                    Text(meu?.position.nome ?? "Sem registos")
+                        .font(.system(size: 26, weight: .heavy, design: .rounded))
+                        .foregroundStyle(corPosicao)
+                    if let lp = meu?.lp {
+                        Text("\(lp) LP")
+                            .font(.system(size: 13, weight: .heavy, design: .rounded))
+                            .foregroundStyle(meu?.position.rank.gradiente ?? LinearGradient(colors: [Color.gymMuted, Color.gymMuted], startPoint: .top, endPoint: .bottom))
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 3)
+                            .background(Capsule().fill(meu?.position.rank.gradienteSuave ?? LinearGradient(colors: [Color.gymLine, Color.gymLine], startPoint: .top, endPoint: .bottom)))
+                    }
+                }
                 detalhe
             }
         }
@@ -127,14 +140,11 @@ struct ExerciseDetailView: View {
                 .foregroundStyle(Color.gymMuted)
             VStack(spacing: 2) {
                 Text("Estás no top \(RankEngine.percentilTexto(RankEngine.percentil(for: meu.position, progress: meu.progress)))% deste exercício")
-                Text(meu.position.isOlympia ? "\(meu.olympiaPoints) pontos" : "\(Progresso.lp(progresso: meu.progress)) LP")
-                    .fontWeight(.bold)
-                    .foregroundStyle(meu.position.rank.color)
             }
                 .font(.caption2)
                 .foregroundStyle(Color.gymMuted)
             if meu.position.isOlympia {
-                Text("\(meu.olympiaPoints) pontos · sistema sem tecto")
+                Text("\(meu.lp) LP · o Olympia não tem tecto")
                     .font(.system(size: 12, weight: .bold))
                     .foregroundStyle(meu.position.rank.color)
                 RankProgressBar(position: meu.position, progress: 1)
@@ -149,10 +159,16 @@ struct ExerciseDetailView: View {
         }
     }
 
+    private var melhorSerie: WorkoutSet? {
+        sets.filter { $0.standardID == chave }.max { $0.umRM < $1.umRM }
+    }
+
     private func linha1RM(_ posicao: ExerciseRank) -> String {
-        let kg = String(format: "%.1f", posicao.bestUMRM)
-        let vezes = String(format: "%.2f", posicao.bestUMRM / max(1, profile.pesoKg))
-        return "1RM estimado \(kg) kg · \(vezes)× o teu peso"
+        guard let serie = melhorSerie else {
+            return String(format: "1RM %.1f kg", posicao.bestUMRM)
+        }
+        let kg = String(format: "%.1f", serie.pesoKg)
+        return "\(kg) kg × \(serie.reps) reps"
     }
 
     @ViewBuilder
@@ -182,16 +198,9 @@ struct ExerciseDetailView: View {
                 .font(.system(size: 11.5, weight: atual ? .heavy : .regular))
                 .foregroundStyle(atual ? posicao.rank.color : .white)
             Spacer()
-            VStack(alignment: .trailing, spacing: 1) {
-                Text(alvo(limite: limite, posicao: posicao))
-                    .font(.system(size: 10, weight: atual ? .bold : .regular))
-                    .foregroundStyle(atual ? posicao.rank.color : Color.gymMuted)
-                if !posicao.isOlympia {
-                    Text("≈ \(String(format: "%.1f", arredondar(limite / 1.3333))) kg")
-                        .font(.system(size: 8))
-                        .foregroundStyle(Color.gymMuted.opacity(0.65))
-                }
-            }
+            Text(alvo(limite: limite, posicao: posicao))
+                .font(.system(size: 11, weight: atual ? .bold : .regular))
+                .foregroundStyle(atual ? posicao.rank.color : Color.gymMuted)
             if atual {
                 Text("←")
                     .font(.system(size: 10, weight: .bold))
@@ -205,9 +214,9 @@ struct ExerciseDetailView: View {
     }
 
     private func alvo(limite: Double, posicao: RankPosition) -> String {
-        let paraDez = limite / (1 + 10.0 / 30)
+        let paraDez = arredondar(limite / (1 + 10.0 / 30))
         if posicao.isOlympia {
-            return limite > 0 ? "≥ \(String(format: "%.1f", paraDez)) kg × 10 · ∞ pts" : "∞ pts"
+            return limite > 0 ? "≥ \(String(format: "%.1f", paraDez)) kg × 10" : "—"
         }
         return "\(String(format: "%.1f", paraDez)) kg × 10"
     }

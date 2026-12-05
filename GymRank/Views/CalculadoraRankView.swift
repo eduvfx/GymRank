@@ -53,7 +53,7 @@ struct CalculadoraRankView: View {
 
     private var pontos: Int? {
         guard let limiares, let posicao, posicao.isOlympia else { return nil }
-        return limiares.olympiaPoints(forUMRM: umRM)
+        return limiares.olympiaLP(forUMRM: umRM)
     }
 
     private var textoFalta: String? {
@@ -350,7 +350,7 @@ struct CalculadoraRankView: View {
     @ViewBuilder
     private var textoDetalhe: some View {
         if let pontos {
-            Text("\(pontos) pontos no Olympia. A pontuação sobe sem tecto.")
+            Text("\(pontos) LP no Olympia — a escada continua acima de 99.")
                 .font(.caption2)
                 .foregroundStyle(Color.gymMuted)
         } else if let textoFalta {

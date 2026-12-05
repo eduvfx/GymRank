@@ -115,7 +115,7 @@ struct DashboardView: View {
                         VStack(spacing: 10) {
                             RankRing(position: summary.overallPosition,
                                      progress: summary.overallProgress,
-                                     points: summary.overallPoints,
+                                     lp: summary.overallLP,
                                      lp: summary.overallPosition?.isOlympia == true
                                          ? nil
                                          : Progresso.lp(progresso: summary.overallProgress))

@@ -28,6 +28,23 @@ extension Color {
 
 extension Rank {
     var color: Color { Color(hex: hex) }
+
+    /// Cores do rank. No Olympia é um gradiente de cristal (branco dominante);
+    /// nos outros é a mesma cor repetida, para o desenho ser sempre um gradiente.
+    var cores: [Color] {
+        if self == .olympia {
+            return [Color(hex: "FFFFFF"), Color(hex: "DCE7FF"), Color(hex: "C7ADFF"), Color(hex: "FFFFFF")]
+        }
+        return [color, color]
+    }
+
+    var gradiente: LinearGradient {
+        LinearGradient(colors: cores, startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
+
+    var gradienteSuave: LinearGradient {
+        LinearGradient(colors: cores.map { $0.opacity(0.18) }, startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
 }
 
 struct RankIcone: View {
@@ -40,10 +57,10 @@ struct RankIcone: View {
             .resizable()
             .scaledToFit()
             .frame(width: size * 0.56, height: size * 0.56)
-            .foregroundStyle(rank.color)
+            .foregroundStyle(rank.gradiente)
             .frame(width: size, height: size)
-            .background(Circle().fill(rank.color.opacity(0.16)))
-            .overlay(Circle().stroke(rank.color.opacity(0.4), lineWidth: 1))
+            .background(Circle().fill(rank.gradienteSuave))
+            .overlay(Circle().stroke(rank.gradiente, lineWidth: 1).opacity(0.45))
             .accessibilityHidden(true)
     }
 }
@@ -63,11 +80,11 @@ struct RankBadge: View {
                 .font(.system(size: compact ? 8.5 : 11, weight: .heavy, design: .rounded))
                 .kerning(0.5)
         }
-        .foregroundStyle(position.rank.color)
+        .foregroundStyle(position.rank.gradiente)
         .padding(.horizontal, compact ? 7 : 10)
         .padding(.vertical, compact ? 2 : 4)
-        .background(Capsule().fill(position.rank.color.opacity(0.14)))
-        .overlay(Capsule().stroke(position.rank.color.opacity(0.45), lineWidth: 1))
+        .background(Capsule().fill(position.rank.gradienteSuave))
+        .overlay(Capsule().stroke(position.rank.gradiente, lineWidth: 1).opacity(0.5))
     }
 }
 
@@ -79,12 +96,18 @@ struct RankRing: View {
     var lp: Int? = nil
     var caption: String = "rank geral do corpo"
 
+    private var preenchido: Double {
+        if position?.isOlympia == true { return min(1, max(0.02, Double(lp ?? 0) / 99)) }
+        return max(0.02, min(1, progress))
+    }
+
     var body: some View {
         ZStack {
             Circle().stroke(Color.gymLine, lineWidth: 14)
             Circle()
-                .trim(from: 0, to: position?.isOlympia == true ? 1 : max(0.02, min(1, progress)))
-                .stroke(position?.rank.color ?? Color.gymLine,
+                .trim(from: 0, to: preenchido)
+                .stroke(LinearGradient(colors: (position?.rank.cores ?? [Color.gymLine, Color.gymLine]),
+                                       startPoint: .topLeading, endPoint: .bottomTrailing),
                         style: StrokeStyle(lineWidth: 14, lineCap: .round))
                 .rotationEffect(.degrees(-90))
             VStack(spacing: 2) {
@@ -94,25 +117,20 @@ struct RankRing: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 22, height: 22)
-                        .foregroundStyle(position.rank.color)
+                        .foregroundStyle(position.rank.gradiente)
                 }
                 Text(position?.rank.nome ?? "—")
                     .font(.system(size: 19, weight: .heavy, design: .rounded))
-                    .foregroundStyle(position?.rank.color ?? Color.gymMuted)
+                    .foregroundStyle(position?.rank.gradiente ?? LinearGradient(colors: [Color.gymMuted, Color.gymMuted], startPoint: .top, endPoint: .bottom))
                 if let position, !position.isOlympia {
                     Text("divisão \(position.division)")
                         .font(.system(size: 11, weight: .bold, design: .rounded))
                         .foregroundStyle(position.rank.color.opacity(0.85))
                 }
-                if let lp, position?.isOlympia != true {
+                if let lp {
                     Text("\(lp) LP")
                         .font(.system(size: 11, weight: .bold, design: .rounded))
-                        .foregroundStyle(position?.rank.color ?? Color.gymMuted)
-                }
-                if let points, position?.isOlympia == true {
-                    Text("\(points) pts")
-                        .font(.system(size: 12, weight: .bold, design: .rounded))
-                        .foregroundStyle(position?.rank.color ?? Color.gymMuted)
+                        .foregroundStyle(position?.rank.gradiente ?? LinearGradient(colors: [Color.gymMuted, Color.gymMuted], startPoint: .top, endPoint: .bottom))
                 }
                 Text(caption)
                     .font(.system(size: 8.5))
@@ -134,9 +152,10 @@ struct RankProgressBar: View {
             ZStack(alignment: .leading) {
                 Capsule().fill(Color.gymLine)
                 Capsule()
-                    .fill(position?.rank.color ?? Color.gymAccent)
+                    .fill(LinearGradient(colors: (position?.rank.cores ?? [Color.gymAccent, Color.gymAccent]),
+                                         startPoint: .leading, endPoint: .trailing))
                     .frame(width: position?.isOlympia == true
-                           ? geo.size.width
+                           ? max(4, geo.size.width * min(1, max(0.02, Double(lp ?? 0) / 99)))
                            : max(4, geo.size.width * max(0, min(1, progress))))
             }
         }

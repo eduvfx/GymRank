@@ -62,7 +62,7 @@ struct GaleriaRanksView: View {
             HStack(spacing: 6) {
                 RankBadge(position: item.position, compact: true)
                 Spacer()
-                Text("\(item.position.isOlympia ? item.olympiaPoints : Progresso.lp(progresso: item.progress))")
+                Text("\(item.lp)")
                     .font(.system(size: 10, weight: .heavy, design: .rounded))
                     .foregroundStyle(item.position.rank.color)
             }
@@ -164,7 +164,7 @@ struct CatalogoView: View {
             if let item {
                 HStack(spacing: 6) {
                     RankBadge(position: item.position, compact: true)
-                    Text(item.position.isOlympia ? "\(item.olympiaPoints) pts"
+                    Text("\(item.lp) LP"
                                                  : "\(Progresso.lp(progresso: item.progress)) LP")
                         .font(.system(size: 9, weight: .bold, design: .rounded))
                         .foregroundStyle(item.position.rank.color)

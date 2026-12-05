@@ -98,7 +98,7 @@ enum Rank: Int, Codable, CaseIterable, Comparable, Identifiable {
         case .platina: return "8FE3E8"
         case .diamante: return "6C8FE6"
         case .campeao: return "CC6BE8"
-        case .tita: return "FF6B4A"
+        case .tita: return "E23B4E"
         case .olympia: return "F2F4F8"
         }
     }
@@ -192,13 +192,19 @@ struct RankThresholds: Equatable {
         return max(1000, Int((value / olympiaEntry) * 1000))
     }
 
+    /// LP do Olympia na mesma escala dos outros ranks: 0 ao entrar, 99 ao duplicar
+    /// o limiar de entrada. Sem tecto, porque a escada continua a subir.
+    func olympiaLP(forUMRM value: Double) -> Int {
+        guard olympiaEntry > 0, value > olympiaEntry else { return 0 }
+        return min(999, Int((99 * log2(value / olympiaEntry)).rounded()))
+    }
+
     /// Pontuação contínua usada para agregar:
     /// 0...21 nos níveis normais; a partir do Olympia cresce sem tecto (21 + excesso).
     func score(forUMRM value: Double) -> Double {
         let p = position(forUMRM: value)
         if p.isOlympia {
-            let pontos = Double(olympiaPoints(forUMRM: value))
-            return 21 + max(0, (pontos - 1000) / 1000)
+            return 21 + Double(olympiaLP(forUMRM: value)) / 99
         }
         return Double(p.index) + progress(forUMRM: value, position: p)
     }

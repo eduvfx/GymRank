@@ -93,7 +93,7 @@ struct BodyPartView: View {
 
     @ViewBuilder
     private var subtitulo: some View {
-        if let pontos = (muscle == nil ? rankDaParte?.olympiaPoints : rankDeMusculo?.olympiaPoints) {
+        if let pontos = (muscle == nil ? rankDaParte?.lp : rankDeMusculo?.lp) {
             Text("\(pontos) pts")
                 .font(.system(size: 12, weight: .bold))
                 .foregroundStyle(cor)
@@ -124,7 +124,7 @@ struct BodyPartView: View {
             if let posicao {
                 VStack(alignment: .trailing, spacing: 3) {
                     RankBadge(position: posicao.position, compact: true)
-                    Text(posicao.position.isOlympia ? "\(posicao.olympiaPoints) pts"
+                    Text(posicao.position.isOlympia ? "\(posicao.lp ?? 0) LP"
                                                     : "\(Progresso.lp(progresso: posicao.progress)) LP")
                         .font(.system(size: 9, weight: .bold, design: .rounded))
                         .foregroundStyle(posicao.position.rank.color)
