@@ -10917,5 +10917,28 @@
     "expoente_bw": 0.6,
     "fonte": "estimado a partir do seated-leg-curl (strengthlevel), ancorado no single leg standing curl",
     "imagem": "site:single-leg-seated-curl"
+  },
+  "cable-wrist-curl": {
+    "nome": "Cable Wrist Curl",
+    "parte_corpo": "Arms",
+    "musculo": "forearm",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 5.4,
+      "novice": 17.1,
+      "intermediate": 36.9,
+      "advanced": 63.9,
+      "elite": 98.1
+    },
+    "limiares_mulher": {
+      "beginner": 0.9,
+      "novice": 8.1,
+      "intermediate": 21.6,
+      "advanced": 41.4,
+      "elite": 66.6
+    },
+    "expoente_bw": 0.234,
+    "fonte": "estimado a partir do wrist curl (strengthlevel), cabo a 90% da barra",
+    "imagem": "site:cable-wrist-curl"
   }
 }
