@@ -10825,5 +10825,28 @@
     "expoente_bw": 0.938,
     "fonte": "strengthmaxxer.com",
     "imagem": "site:high-cable-curl"
+  },
+  "incline-iso-lateral-press": {
+    "nome": "Incline Iso-Lateral Press",
+    "parte_corpo": "Chest",
+    "musculo": "upper_chest",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 38,
+      "novice": 54,
+      "intermediate": 76,
+      "advanced": 100,
+      "elite": 128
+    },
+    "limiares_mulher": {
+      "beginner": 16,
+      "novice": 26,
+      "intermediate": 40,
+      "advanced": 56,
+      "elite": 76
+    },
+    "expoente_bw": 0.235,
+    "fonte": "estimado a partir do incline dumbbell press (strengthlevel); foto do site incline hammer press",
+    "imagem": "site:incline-hammer-press"
   }
 }
