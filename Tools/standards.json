@@ -10802,5 +10802,28 @@
     "expoente_bw": 1.0,
     "fonte": "strength-calculator.com",
     "imagem": "site:trap-bar-deadlift"
+  },
+  "high-cable-curl": {
+    "nome": "High Cable Curl",
+    "parte_corpo": "Arms",
+    "musculo": "biceps",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 10.7,
+      "novice": 25.1,
+      "intermediate": 47.2,
+      "advanced": 76.1,
+      "elite": 110.1
+    },
+    "limiares_mulher": {
+      "beginner": 6.3,
+      "novice": 15.0,
+      "intermediate": 27.2,
+      "advanced": 43.5,
+      "elite": 62.1
+    },
+    "expoente_bw": 0.938,
+    "fonte": "strengthmaxxer.com",
+    "imagem": "site:high-cable-curl"
   }
 }
