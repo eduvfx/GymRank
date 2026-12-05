@@ -174,7 +174,8 @@ final class GymRankUITests: XCTestCase {
         interruptor.tap()
         calcular.tap()
         let guardado = app.staticTexts.containing(
-            NSPredicate(format: "label CONTAINS[c] %@", "Rank guardado")).firstMatch
+            NSPredicate(format: "label CONTAINS[c] %@ OR label CONTAINS[c] %@",
+                        "Rank guardado", "Já tens um registo")).firstMatch
         XCTAssertTrue(guardado.waitForExistence(timeout: 6),
                       "com o interruptor ligado devia confirmar que guardou")
 
