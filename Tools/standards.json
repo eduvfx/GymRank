@@ -10848,5 +10848,28 @@
     "expoente_bw": 0.235,
     "fonte": "estimado a partir do incline dumbbell press (strengthlevel); foto do site incline hammer press",
     "imagem": "site:incline-hammer-press"
+  },
+  "single-leg-extension": {
+    "nome": "Single Leg Extension",
+    "parte_corpo": "Legs",
+    "musculo": "quads",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 23.7,
+      "novice": 37.4,
+      "intermediate": 54.5,
+      "advanced": 75.4,
+      "elite": 98.5
+    },
+    "limiares_mulher": {
+      "beginner": 13.2,
+      "novice": 20.9,
+      "intermediate": 30.3,
+      "advanced": 41.8,
+      "elite": 55.0
+    },
+    "expoente_bw": 0.6,
+    "fonte": "estimado a partir do leg extension (strengthlevel), unica perna a 55% do bilateral",
+    "imagem": "site:single-leg-extension"
   }
 }
