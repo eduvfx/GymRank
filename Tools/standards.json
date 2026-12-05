@@ -10944,7 +10944,7 @@
   "chest-supported-t-bar-row": {
     "nome": "Chest Supported T-Bar Row",
     "parte_corpo": "Back",
-    "musculo": "lats",
+    "musculo": "upper_back",
     "unidade": "kg",
     "limiares_homem": {
       "beginner": 28.1,
