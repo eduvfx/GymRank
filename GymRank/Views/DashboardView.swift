@@ -115,9 +115,8 @@ struct DashboardView: View {
                         VStack(spacing: 10) {
                             RankRing(position: summary.overallPosition,
                                      progress: summary.overallProgress,
-                                     lp: summary.overallLP,
                                      lp: summary.overallPosition?.isOlympia == true
-                                         ? nil
+                                         ? summary.overallLP
                                          : Progresso.lp(progresso: summary.overallProgress))
                             if let p = summary.overallPosition {
                                 Text("Top \(RankEngine.percentilTexto(RankEngine.percentil(for: p, progress: summary.overallProgress)))% dos utilizadores")
