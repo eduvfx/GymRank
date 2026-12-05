@@ -44,7 +44,7 @@ final class RankEngineTests: XCTestCase {
             let cuts = RankEngine.thresholds(entry: entry, sexo: .masculino, pesoKg: 80, idade: 30).cuts
             XCTAssertEqual(cuts.count, 22, "\(entry.id) sem 22 níveis")
             let base = entry.fracao > 0 ? (80.0 * entry.fracao * 10).rounded() / 10 : 0
-            XCTAssertEqual(cuts.first, base, accuracy: 0.2, "\(entry.id) devia começar na carga corporal")
+            XCTAssertEqual(cuts.first ?? -1, base, accuracy: 0.2, "\(entry.id) devia começar na carga corporal")
             for i in 1..<cuts.count {
                 XCTAssertGreaterThan(cuts[i], cuts[i-1], "\(entry.id): cortes não crescentes em \(i)")
             }
