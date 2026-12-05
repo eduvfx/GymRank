@@ -217,6 +217,8 @@ struct SerieLinha: View {
     @Bindable var serie: SerieSessao
     let onConcluir: () -> Void
 
+    @Query private var perfis: [UserProfile]
+
     var body: some View {
         HStack(spacing: 6) {
             numero
