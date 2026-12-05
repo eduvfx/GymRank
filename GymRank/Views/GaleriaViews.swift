@@ -84,9 +84,15 @@ struct CatalogoView: View {
     @State private var procura = ""
     @State private var parteFiltrada: BodyPart?
     @State private var musculosFiltrados: Set<Muscle> = []
+    @State private var indiceRank: [String: ExerciseRank] = [:]
 
-    private var resumo: RankSummary {
-        RankSummary.compute(profile: profile, sets: sets, exercises: exercises)
+    private var chaveResumo: String {
+        "\(sets.count)-\(exercises.count)-\(profile.pesoKg)-\(profile.idade)-\(profile.sexo.rawValue)"
+    }
+
+    private func reconstruirIndice() {
+        let resumo = RankSummary.compute(profile: profile, sets: sets, exercises: exercises)
+        indiceRank = Dictionary(uniqueKeysWithValues: resumo.exercises.map { ($0.id, $0) })
     }
 
     private var filtrados: [Exercise] {
@@ -106,7 +112,7 @@ struct CatalogoView: View {
         ZStack {
             Color.gymBackground.ignoresSafeArea()
             ScrollView {
-                VStack(alignment: .leading, spacing: 10) {
+                LazyVStack(alignment: .leading, spacing: 10) {
                     BotaoFiltroMusculo(
                         musculos: $musculosFiltrados,
                         total: { escolha in
@@ -129,6 +135,7 @@ struct CatalogoView: View {
                 .padding(16)
             }
         }
+        .task(id: chaveResumo) { reconstruirIndice() }
         .searchable(text: $procura, prompt: "Procurar exercício")
         .navigationTitle("Exercícios")
         .navigationBarTitleDisplayMode(.inline)
@@ -136,7 +143,7 @@ struct CatalogoView: View {
     }
 
     private func linha(_ exercise: Exercise) -> some View {
-        let item = resumo.rank(for: exercise.standardID)
+        let item = indiceRank[exercise.standardID]
         return HStack(spacing: 10) {
             Image(ImagemExercicio.nome(exercise.standardID))
                 .resizable()
