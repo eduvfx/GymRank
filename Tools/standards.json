@@ -10940,5 +10940,28 @@
     "expoente_bw": 0.234,
     "fonte": "estimado a partir do wrist curl (strengthlevel), cabo a 90% da barra",
     "imagem": "site:cable-wrist-curl"
+  },
+  "chest-supported-t-bar-row": {
+    "nome": "Chest Supported T-Bar Row",
+    "parte_corpo": "Back",
+    "musculo": "lats",
+    "unidade": "kg",
+    "limiares_homem": {
+      "beginner": 28.1,
+      "novice": 45.9,
+      "intermediate": 68.8,
+      "advanced": 96.0,
+      "elite": 125.8
+    },
+    "limiares_mulher": {
+      "beginner": 12.8,
+      "novice": 23.8,
+      "intermediate": 37.4,
+      "advanced": 55.2,
+      "elite": 74.8
+    },
+    "expoente_bw": 0.994,
+    "fonte": "estimado a partir do t-bar row (strengthlevel), com apoio no peito a 85% (sem balanco do tronco)",
+    "imagem": "site:chest-supported-t-bar-row"
   }
 }
