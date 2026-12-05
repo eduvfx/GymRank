@@ -13,14 +13,19 @@ struct RootView: View {
     @Environment(\.modelContext) private var context
     @Query private var profiles: [UserProfile]
     @Query private var exercises: [Exercise]
+    @State private var jaCompleto = false
 
     var body: some View {
         Group {
-            if let profile = profiles.first, profile.isComplete {
+            if let profile = profiles.first, profile.isComplete || jaCompleto {
                 MainTabView(profile: profile)
             } else {
                 OnboardingView(existing: profiles.first)
             }
+        }
+        .onAppear { if profiles.first?.isComplete == true { jaCompleto = true } }
+        .onChange(of: profiles.first?.isComplete ?? false) { _, novo in
+            if novo { jaCompleto = true }
         }
         .preferredColorScheme(.dark)
         .tint(Color.gymAccent)

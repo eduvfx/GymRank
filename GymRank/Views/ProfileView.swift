@@ -58,12 +58,14 @@ struct ProfileView: View {
                                         .foregroundStyle(Color.gymMuted.opacity(0.7))
                                 }
                                 Spacer()
-                                Text(SessionEngine.formato(profile.descansoSegundos))
-                                    .font(.system(size: 12, weight: .bold))
-                                    .foregroundStyle(.white)
-                                Stepper("", value: $profile.descansoSegundos, in: 30...180, step: 15)
-                                    .labelsHidden()
-                                    .scaleEffect(0.85)
+                                HStack(spacing: 8) {
+                                    botaoDescanso(sistema: "minus", delta: -15)
+                                    Text(SessionEngine.formato(profile.descansoSegundos))
+                                        .font(.system(size: 13, weight: .bold))
+                                        .foregroundStyle(.white)
+                                        .frame(minWidth: 44)
+                                    botaoDescanso(sistema: "plus", delta: 15)
+                                }
                             }
                             .accessibilityIdentifier("descansoPerfil")
                         }
@@ -84,7 +86,11 @@ struct ProfileView: View {
                     GymCard {
                         VStack(alignment: .leading, spacing: 8) {
                             SectionTitle(text: "Dias de treino")
-                            CalendarioTreinos(dias: Progresso.diasComTreino(sets))
+                            CalendarioTreinos(dias: Progresso.diasComTreino(sets),
+                                              registos: sets,
+                                              nome: { id in
+                                                  exercises.first { $0.standardID == id }?.nome ?? id
+                                              })
                         }
                     }
 
@@ -100,23 +106,27 @@ struct ProfileView: View {
                         }
                     }
 
-                    GymCard {
-                        VStack(alignment: .leading, spacing: 5) {
-                            SectionTitle(text: "Sobre")
-                            Text("GymRank · projecto individual de Desenvolvimento para Dispositivos Móveis (MEI, ESTG/IPLeiria, 2026/2027).")
-                                .font(.caption2).foregroundStyle(Color.gymMuted)
-                            Text("Ranks: Strength Level (2026). 1RM: Epley.")
-                                .font(.caption2).foregroundStyle(Color.gymMuted)
-                            Text("Ilustrações de exercícios: RepDB (repdb.dev).")
-                                .font(.caption2).foregroundStyle(Color.gymMuted)
-                        }
-                    }
                 }
                 .padding(16)
             }
         }
         .navigationTitle("Perfil")
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func botaoDescanso(sistema: String, delta: Int) -> some View {
+        Button {
+            let novo = profile.descansoSegundos + delta
+            profile.descansoSegundos = min(180, max(30, novo))
+        } label: {
+            Image(systemName: sistema)
+                .font(.system(size: 11, weight: .heavy))
+                .foregroundStyle(Color.gymAccent)
+                .frame(width: 28, height: 28)
+                .background(Circle().fill(Color.gymCard2))
+                .overlay(Circle().stroke(Color.gymLine, lineWidth: 1))
+        }
+        .buttonStyle(.plain)
     }
 
     private func linha(_ titulo: String, _ valor: String) -> some View {

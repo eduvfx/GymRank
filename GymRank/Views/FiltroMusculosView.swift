@@ -202,6 +202,50 @@ struct BotaoFiltroMusculo: View {
     @State private var rascunho: Set<Muscle> = []
 
     var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            botao
+            if !musculos.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        ForEach(musculos.sorted { $0.nome < $1.nome }, id: \.self) { musculo in
+                            HStack(spacing: 4) {
+                                Image("musculo-\(musculo.rawValue)")
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: 14, height: 14)
+                                Text(musculo.nome)
+                                    .font(.system(size: 10.5, weight: .semibold))
+                                    .foregroundStyle(.white)
+                                Button {
+                                    musculos.remove(musculo)
+                                    aplicar()
+                                } label: {
+                                    Image(systemName: "xmark")
+                                        .font(.system(size: 7, weight: .black))
+                                        .foregroundStyle(Color.gymMuted)
+                                }
+                                .buttonStyle(.plain)
+                            }
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(Capsule().fill(Color.gymAccent.opacity(0.18)))
+                            .overlay(Capsule().stroke(Color.gymAccent.opacity(0.5), lineWidth: 1))
+                        }
+                    }
+                    .padding(.horizontal, 2)
+                }
+            }
+        }
+        .sheet(isPresented: $abrir) {
+            EscolherMusculoView(musculos: $rascunho, total: total) {
+                musculos = rascunho
+                aplicar()
+            }
+        }
+        .accessibilityIdentifier("abrirFiltroMusculo")
+    }
+
+    private var botao: some View {
         Button {
             rascunho = musculos
             abrir = true
@@ -224,12 +268,5 @@ struct BotaoFiltroMusculo: View {
             .overlay(RoundedRectangle(cornerRadius: 11).stroke(Color.gymLine, lineWidth: 1))
         }
         .buttonStyle(.plain)
-        .sheet(isPresented: $abrir) {
-            EscolherMusculoView(musculos: $rascunho, total: total) {
-                musculos = rascunho
-                aplicar()
-            }
-        }
-        .accessibilityIdentifier("abrirFiltroMusculo")
     }
 }

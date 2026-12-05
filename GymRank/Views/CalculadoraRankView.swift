@@ -19,6 +19,16 @@ struct CalculadoraRankView: View {
     @State private var calculado = false
     @State private var mensagem: String?
     @State private var aEscolher = false
+    @State private var calculosLocais: [CalculoLocal] = []
+
+    struct CalculoLocal: Identifiable {
+        let id = UUID()
+        let standardID: String
+        let peso: Double
+        let reps: Int
+        let umRM: Double
+        let data: Date
+    }
 
     private var resumo: RankSummary {
         RankSummary.compute(profile: profile, sets: registos, exercises: exercises)
@@ -67,7 +77,7 @@ struct CalculadoraRankView: View {
         ZStack {
             Color.gymBackground.ignoresSafeArea()
             ScrollView {
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: 8) {
                     campoExercicio
                     campoPeso
                     campoReps
@@ -94,7 +104,7 @@ struct CalculadoraRankView: View {
     }
 
     private var campoExercicio: some View {
-        GymCard {
+        GymCard(padding: 10) {
             VStack(alignment: .leading, spacing: 8) {
                 SectionTitle(text: "Exercício")
                 Button {
@@ -112,8 +122,16 @@ struct CalculadoraRankView: View {
                             Text(exercicio?.nome ?? "Escolher exercício")
                                 .font(.system(size: 15, weight: .semibold))
                                 .foregroundStyle(.white)
-                            if let parte = exercicio?.parte {
-                                Text(parte.nome).font(.caption2).foregroundStyle(Color.gymMuted)
+                            if let musculo = exercicio?.standard?.musculo {
+                                HStack(spacing: 4) {
+                                    Image("musculo-\(musculo.rawValue)")
+                                        .resizable()
+                                        .scaledToFit()
+                                        .frame(width: 12, height: 12)
+                                    Text(musculo.nome)
+                                        .font(.caption2)
+                                        .foregroundStyle(Color.gymMuted)
+                                }
                             }
                         }
                         Spacer()
@@ -129,7 +147,7 @@ struct CalculadoraRankView: View {
     }
 
     private var campoPeso: some View {
-        GymCard {
+        GymCard(padding: 10) {
             VStack(alignment: .leading, spacing: 8) {
                 SectionTitle(text: fracaoCorporal > 0 ? "Peso adicional" : "Peso levantado")
                 HStack(spacing: 10) {
@@ -159,7 +177,7 @@ struct CalculadoraRankView: View {
     }
 
     private var campoReps: some View {
-        GymCard {
+        GymCard(padding: 10) {
             VStack(alignment: .leading, spacing: 8) {
                 SectionTitle(text: "Repetições")
                 HStack(spacing: 10) {
@@ -189,7 +207,7 @@ struct CalculadoraRankView: View {
     }
 
     private var cartaoAcao: some View {
-        GymCard {
+        GymCard(padding: 10) {
             VStack(alignment: .leading, spacing: 12) {
                 Button {
                     guardarRank.toggle()
@@ -252,6 +270,12 @@ struct CalculadoraRankView: View {
 
     @ViewBuilder
     private var historicoCalculos: some View {
+        if !calculosLocais.isEmpty {
+            SectionTitle(text: "Cálculos desta sessão")
+            ForEach(calculosLocais.prefix(10)) { calculo in
+                linhaLocal(calculo)
+            }
+        }
         if !registos.isEmpty {
             SectionTitle(text: "Histórico dos cálculos")
                 .accessibilityIdentifier("historicoCalculos")
@@ -259,6 +283,36 @@ struct CalculadoraRankView: View {
                 linhaHistorico(registo)
             }
         }
+    }
+
+    private func linhaLocal(_ calculo: CalculoLocal) -> some View {
+        let exercicioLocal = comStandard.first { $0.standardID == calculo.standardID }
+        return HStack(spacing: 10) {
+            Image(ImagemExercicio.nome(calculo.standardID))
+                .resizable()
+                .scaledToFit()
+                .frame(width: 44, height: 44)
+                .background(RoundedRectangle(cornerRadius: 9).fill(Color.gymCard2))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(exercicioLocal?.nome ?? "Exercício")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(.white)
+                Text(String(format: "%.1f kg × %d reps · não guardado", calculo.peso, calculo.reps))
+                    .font(.caption2)
+                    .foregroundStyle(Color.gymMuted)
+            }
+            Spacer()
+            if let standard = exercicioLocal?.standard {
+                let limiares = RankEngine.thresholds(entry: standard, sexo: profile.sexo,
+                                                     pesoKg: profile.pesoKg, idade: profile.idade)
+                if !limiares.isEmpty {
+                    RankBadge(position: limiares.position(forUMRM: calculo.umRM), compact: true)
+                }
+            }
+        }
+        .padding(9)
+        .background(RoundedRectangle(cornerRadius: 12).fill(Color.gymCard.opacity(0.6)))
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.gymLine, lineWidth: 1))
     }
 
     private func linhaHistorico(_ registo: WorkoutSet) -> some View {
@@ -390,6 +444,9 @@ struct CalculadoraRankView: View {
             return
         }
         calculado = true
+        let chave = exercicio?.standardID ?? ""
+        calculosLocais.insert(CalculoLocal(standardID: chave, peso: peso, reps: reps, umRM: umRM, data: .now), at: 0)
+        if calculosLocais.count > 20 { calculosLocais.removeLast() }
         if guardarRank {
             guardar()
         } else {
@@ -400,6 +457,11 @@ struct CalculadoraRankView: View {
     private func guardar() {
         guard let exercicio else { return }
         let standardID = exercicio.standardID
+        let existentes = registos.filter { $0.standardID == standardID }
+        if let melhor = existentes.map({ $0.umRM }).max(), melhor >= umRM - 0.05 {
+            mensagem = String(format: "Já tens um registo igual ou melhor (%.1f kg de 1RM). Não substituí nada.", melhor)
+            return
+        }
         context.insert(WorkoutSet(exercicioID: standardID,
                                   standardID: standardID,
                                   pesoKg: peso,

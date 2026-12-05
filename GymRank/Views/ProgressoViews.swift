@@ -34,8 +34,11 @@ struct BodyGraph: View {
 
 struct CalendarioTreinos: View {
     let dias: Set<Date>
+    var registos: [WorkoutSet] = []
+    var nome: (String) -> String = { $0 }
 
     @State private var mes = Calendar.current.startOfDay(for: Date())
+    @State private var diaEscolhido: Date?
 
     private var calendario: Calendar { Calendar.current }
 
@@ -157,7 +160,8 @@ struct CalendarioTreinos: View {
             LazyVGrid(columns: colunas, spacing: 4) {
                 ForEach(Array(celulas.enumerated()), id: \.offset) { _, data in
                     if let data {
-                        let treinou = dias.contains(calendario.startOfDay(for: data))
+                        let inicio = calendario.startOfDay(for: data)
+                        let treinou = dias.contains(inicio)
                         let hoje = calendario.isDateInToday(data)
                         Text("\(calendario.component(.day, from: data))")
                             .font(.system(size: 12, weight: treinou || hoje ? .heavy : .regular))
@@ -169,10 +173,81 @@ struct CalendarioTreinos: View {
                                     .fill(treinou ? Color.gymAccent : (hoje ? Color.gymCard2 : Color.clear))
                                     .frame(width: 30, height: 30)
                             )
+                            .contentShape(Circle())
+                            .onTapGesture {
+                                if treinou { diaEscolhido = inicio }
+                            }
                     } else {
                         Color.clear.frame(maxWidth: .infinity).frame(height: 30)
                     }
                 }
+            }
+        }
+        .sheet(isPresented: Binding(get: { diaEscolhido != nil },
+                                    set: { if !$0 { diaEscolhido = nil } })) {
+            if let dia = diaEscolhido {
+                TreinoDoDia(data: dia, registos: registos, nome: nome)
+                    .presentationDetents([.medium, .large])
+            }
+        }
+    }
+}
+
+struct TreinoDoDia: View {
+    let data: Date
+    let registos: [WorkoutSet]
+    let nome: (String) -> String
+
+    private var doDia: [WorkoutSet] {
+        let calendario = Calendar.current
+        return registos.filter { calendario.isDate($0.data, inSameDayAs: data) }
+            .sorted { $0.data < $1.data }
+    }
+
+    private var titulo: String {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "pt_PT")
+        f.dateFormat = "d 'de' MMMM 'de' yyyy"
+        return f.string(from: data)
+    }
+
+    var body: some View {
+        ZStack {
+            Color.gymBackground.ignoresSafeArea()
+            ScrollView {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text(titulo)
+                        .font(.system(size: 16, weight: .heavy, design: .rounded))
+                        .foregroundStyle(.white)
+                    if doDia.isEmpty {
+                        Text("Não há séries guardadas neste dia.")
+                            .font(.caption)
+                            .foregroundStyle(Color.gymMuted)
+                    } else {
+                        ForEach(doDia) { registo in
+                            HStack(spacing: 10) {
+                                Image(ImagemExercicio.nome(registo.standardID ?? registo.exercicioID))
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: 44, height: 44)
+                                    .background(RoundedRectangle(cornerRadius: 9).fill(Color.gymCard2))
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(nome(registo.standardID ?? registo.exercicioID))
+                                        .font(.system(size: 13, weight: .semibold))
+                                        .foregroundStyle(.white)
+                                    Text(String(format: "%.1f kg × %d reps", registo.pesoKg, registo.reps))
+                                        .font(.caption2)
+                                        .foregroundStyle(Color.gymMuted)
+                                }
+                                Spacer()
+                            }
+                            .padding(8)
+                            .background(RoundedRectangle(cornerRadius: 11).fill(Color.gymCard))
+                            .overlay(RoundedRectangle(cornerRadius: 11).stroke(Color.gymLine, lineWidth: 1))
+                        }
+                    }
+                }
+                .padding(16)
             }
         }
     }
@@ -215,13 +290,57 @@ struct GraficoEvolucao: View {
                     .foregroundStyle(Color.gymAccent.opacity(0.18))
             }
             .chartYScale(domain: 0...22)
-            .frame(height: 120)
+            .chartYAxis {
+                AxisMarks(values: [0, 5, 10, 15, 21]) { _ in
+                    AxisGridLine().foregroundStyle(Color.gymLine.opacity(0.35))
+                    AxisValueLabel().font(.system(size: 7))
+                }
+            }
+            .background(linhasDeRank)
+            .frame(height: 190)
             .accessibilityIdentifier("graficoEvolucao")
         } else {
             Text("Regista treinos em dias diferentes para veres a evolução.")
                 .font(.caption2)
                 .foregroundStyle(Color.gymMuted)
         }
+    }
+}
+
+extension GraficoEvolucao {
+    /// Abreviatura do nível: B1, P2, O3, PL1, D2, C1, T3, OL.
+    static func abreviatura(_ indice: Int) -> String {
+        let posicao = RankPosition.from(index: indice)
+        let letras: [Rank: String] = [.bronze: "B", .prata: "P", .ouro: "O", .platina: "PL",
+                                      .diamante: "D", .campeao: "C", .tita: "T", .olympia: "OL"]
+        guard let letra = letras[posicao.rank] else { return "\(indice)" }
+        return posicao.isOlympia ? letra : letra + "\(posicao.division)"
+    }
+
+    /// Vinte e duas linhas, uma por nível, com a etiqueta do rank à esquerda.
+    var linhasDeRank: some View {
+        GeometryReader { geo in
+            let altura = geo.size.height
+            let larguraEtiqueta: CGFloat = 22
+            ZStack(alignment: .topLeading) {
+                ForEach(0..<RankPosition.total, id: \.self) { indice in
+                    let y = altura - (CGFloat(indice) / 21.0) * altura
+                    let posicao = RankPosition.from(index: indice)
+                    HStack(spacing: 2) {
+                        Text(Self.abreviatura(indice))
+                            .font(.system(size: 6.5, weight: .semibold, design: .rounded))
+                            .foregroundStyle(posicao.rank.color.opacity(0.75))
+                            .frame(width: larguraEtiqueta, alignment: .trailing)
+                        Rectangle()
+                            .fill(posicao.rank.color.opacity(indice % 3 == 0 ? 0.22 : 0.10))
+                            .frame(height: 0.6)
+                    }
+                    .offset(x: 0, y: min(max(y - 3, 0), altura - 8))
+                }
+            }
+            .padding(.leading, 2)
+        }
+        .allowsHitTesting(false)
     }
 }
 
