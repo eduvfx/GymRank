@@ -287,36 +287,29 @@ struct StreakChip: View {
 struct GraficoEvolucao: View {
     let pontos: [EvolucaoDia]
 
-    var body: some View {
-        if pontos.count >= 2 {
-            Chart(pontos) { ponto in
-                LineMark(x: .value("dia", ponto.data), y: .value("rank", ponto.pontuacao))
-                    .interpolationMethod(.catmullRom)
-                    .foregroundStyle(Color.gymAccent)
-                AreaMark(x: .value("dia", ponto.data), y: .value("rank", ponto.pontuacao))
-                    .interpolationMethod(.catmullRom)
-                    .foregroundStyle(Color.gymAccent.opacity(0.18))
-            }
-            .chartYScale(domain: 0...22)
-            .chartYAxis {
-                AxisMarks(values: [0, 5, 10, 15, 21]) { _ in
-                    AxisGridLine().foregroundStyle(Color.gymLine.opacity(0.35))
-                    AxisValueLabel().font(.system(size: 7))
-                }
-            }
-            .background(linhasDeRank)
-            .frame(height: 190)
-            .accessibilityIdentifier("graficoEvolucao")
-        } else {
-            Text("Regista treinos em dias diferentes para veres a evolução.")
-                .font(.caption2)
-                .foregroundStyle(Color.gymMuted)
-        }
-    }
-}
+    @State private var periodo = "1M"
 
-extension GraficoEvolucao {
-    /// Abreviatura do nível: B1, P2, O3, PL1, D2, C1, T3, OL.
+    private let opcoes: [(String, String, TimeInterval)] = [
+        ("1S", "1 sem", 7 * 86_400),
+        ("1M", "1 mês", 30 * 86_400),
+        ("6M", "6 meses", 182 * 86_400),
+        ("1A", "1 ano", 365 * 86_400),
+    ]
+
+    private var filtrados: [EvolucaoDia] {
+        guard let dias = opcoes.first(where: { $0.0 == periodo })?.2 else { return pontos }
+        let corte = Date().addingTimeInterval(-dias)
+        let recorte = pontos.filter { $0.data >= corte }
+        return recorte.count >= 2 ? recorte : Array(pontos.suffix(2))
+    }
+
+    private var minimo: Double { max(-0.5, (filtrados.map(\.pontuacao).min() ?? 0) - 0.8) }
+    private var maximo: Double { min(21.2, (filtrados.map(\.pontuacao).max() ?? 21) + 0.8) }
+
+    private var niveisVisiveis: [Int] {
+        (0..<RankPosition.total).filter { Double($0) >= minimo && Double($0) <= maximo }
+    }
+
     static func abreviatura(_ indice: Int) -> String {
         let posicao = RankPosition.from(index: indice)
         let letras: [Rank: String] = [.bronze: "B", .prata: "P", .ouro: "O", .platina: "PL",
@@ -325,30 +318,57 @@ extension GraficoEvolucao {
         return posicao.isOlympia ? letra : letra + "\(posicao.division)"
     }
 
-    /// Vinte e duas linhas, uma por nível, com a etiqueta do rank à esquerda.
-    var linhasDeRank: some View {
-        GeometryReader { geo in
-            let altura = geo.size.height
-            let larguraEtiqueta: CGFloat = 22
-            ZStack(alignment: .topLeading) {
-                ForEach(0..<RankPosition.total, id: \.self) { indice in
-                    let y = altura - (CGFloat(indice) / 21.0) * altura
-                    let posicao = RankPosition.from(index: indice)
-                    HStack(spacing: 2) {
-                        Text(Self.abreviatura(indice))
-                            .font(.system(size: 6.5, weight: .semibold, design: .rounded))
-                            .foregroundStyle(posicao.rank.color.opacity(0.75))
-                            .frame(width: larguraEtiqueta, alignment: .trailing)
-                        Rectangle()
-                            .fill(posicao.rank.color.opacity(indice % 3 == 0 ? 0.22 : 0.10))
-                            .frame(height: 0.6)
+    var body: some View {
+        if pontos.count >= 2 {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 6) {
+                    ForEach(opcoes, id: \.0) { opcao in
+                        Button {
+                            periodo = opcao.0
+                        } label: {
+                            Text(opcao.1)
+                                .font(.system(size: 10, weight: periodo == opcao.0 ? .bold : .regular))
+                                .foregroundStyle(periodo == opcao.0 ? Color.white : Color.gymMuted)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 4)
+                                .background(Capsule().fill(periodo == opcao.0 ? Color.gymAccent.opacity(0.28) : Color.gymCard2))
+                        }
+                        .buttonStyle(.plain)
                     }
-                    .offset(x: 0, y: min(max(y - 3, 0), altura - 8))
+                    Spacer()
                 }
+
+                Chart {
+                    ForEach(niveisVisiveis, id: \.self) { nivel in
+                        RuleMark(y: .value("nível", Double(nivel)))
+                            .lineStyle(StrokeStyle(lineWidth: nivel % 3 == 0 ? 1 : 0.5))
+                            .foregroundStyle(Color.gymLine.opacity(nivel % 3 == 0 ? 0.9 : 0.45))
+                            .annotation(position: .leading, alignment: .trailing, spacing: 3) {
+                                Text(Self.abreviatura(nivel))
+                                    .font(.system(size: 6.5, weight: .semibold, design: .rounded))
+                                    .foregroundStyle(Color.gymMuted)
+                            }
+                    }
+                    ForEach(filtrados) { ponto in
+                        AreaMark(x: .value("dia", ponto.data), y: .value("rank", ponto.pontuacao))
+                            .interpolationMethod(.catmullRom)
+                            .foregroundStyle(Color.gymAccent.opacity(0.16))
+                        LineMark(x: .value("dia", ponto.data), y: .value("rank", ponto.pontuacao))
+                            .interpolationMethod(.catmullRom)
+                            .foregroundStyle(Color.gymAccent)
+                    }
+                }
+                .chartYScale(domain: minimo...maximo)
+                .chartXAxis(.hidden)
+                .chartYAxis(.hidden)
+                .frame(height: 170)
+                .accessibilityIdentifier("graficoEvolucao")
             }
-            .padding(.leading, 2)
+        } else {
+            Text("Regista treinos em dias diferentes para veres a evolução.")
+                .font(.caption2)
+                .foregroundStyle(Color.gymMuted)
         }
-        .allowsHitTesting(false)
     }
 }
 
