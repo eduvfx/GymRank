@@ -17,6 +17,7 @@ SOURCES = [
     'Engine/StandardsData.swift',
     'Engine/SessionEngine.swift',
     'Engine/MachineDetector.swift',
+    'Engine/Textos.swift',
     'Models/Models.swift',
     'Views/Theme.swift',
     'Views/RootView.swift',

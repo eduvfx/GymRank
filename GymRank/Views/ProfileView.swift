@@ -13,6 +13,7 @@ struct ProfileView: View {
 
     @Query private var exercises: [Exercise]
     @Query private var sets: [WorkoutSet]
+    @AppStorage("idioma") private var idioma = "pt"
 
     private func campo(_ titulo: String, _ valor: String) -> some View {
         VStack(alignment: .leading, spacing: 1) {
@@ -38,22 +39,22 @@ struct ProfileView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     GymCard {
                         VStack(alignment: .leading, spacing: 8) {
-                            SectionTitle(text: "Perfil")
+                            SectionTitle(text: Textos.t("Perfil", "Profile"))
                             HStack(spacing: 8) {
                                 campo("Nome", profile.nome.isEmpty ? "—" : profile.nome)
                                 campo("Sexo", profile.sexo.nome)
                             }
                             HStack(spacing: 8) {
-                                campo("Idade", "\(profile.idade) anos")
-                                campo("Peso", String(format: "%.1f kg", profile.pesoKg))
-                                campo("Altura", String(format: "%.0f cm", profile.alturaCm))
+                                campo(Textos.t("Idade", "Age"), "\(profile.idade) " + Textos.t("anos", "yrs"))
+                                campo(Textos.t("Peso", "Weight"), String(format: "%.1f kg", profile.pesoKg))
+                                campo(Textos.t("Altura", "Height"), String(format: "%.0f cm", profile.alturaCm))
                             }
                             HStack(spacing: 8) {
                                 VStack(alignment: .leading, spacing: 1) {
-                                    Text("Descanso entre exercícios")
+                                    Text(Textos.t("Descanso entre exercícios", "Rest between exercises"))
                                         .font(.system(size: 11))
                                         .foregroundStyle(Color.gymMuted)
-                                    Text("tempo de pausa entre séries")
+                                    Text(Textos.t("tempo de pausa entre séries", "pause between sets"))
                                         .font(.system(size: 8))
                                         .foregroundStyle(Color.gymMuted.opacity(0.7))
                                 }
@@ -68,13 +69,28 @@ struct ProfileView: View {
                                 }
                             }
                             .accessibilityIdentifier("descansoPerfil")
+
+                            HStack(spacing: 8) {
+                                Text(Textos.t("Idioma", "Language"))
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(Color.gymMuted)
+                                Spacer()
+                                Picker("", selection: $idioma) {
+                                    ForEach(Idioma.allCases) { opcao in
+                                        Text(opcao.nome).tag(opcao.rawValue)
+                                    }
+                                }
+                                .pickerStyle(.segmented)
+                                .frame(width: 170)
+                                .accessibilityIdentifier("seletorIdioma")
+                            }
                         }
                     }
 
                     NavigationLink {
                         OnboardingView(existing: profile)
                     } label: {
-                        Text("Editar perfil")
+                        Text(Textos.t("Editar perfil", "Edit profile"))
                             .font(.system(size: 15, weight: .semibold))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 12)
@@ -85,7 +101,7 @@ struct ProfileView: View {
 
                     GymCard {
                         VStack(alignment: .leading, spacing: 8) {
-                            SectionTitle(text: "Dias de treino")
+                            SectionTitle(text: Textos.t("Dias de treino", "Training days"))
                             CalendarioTreinos(dias: Progresso.diasComTreino(sets),
                                               registos: sets,
                                               nome: { id in
@@ -96,7 +112,7 @@ struct ProfileView: View {
 
                     GymCard {
                         VStack(alignment: .leading, spacing: 6) {
-                            SectionTitle(text: "Catálogo")
+                            SectionTitle(text: Textos.t("Catálogo", "Catalogue"))
                             Text("\(exercises.count) exercícios, todos com rank publicado.")
                                 .font(.system(size: 13, weight: .semibold))
                                 .foregroundStyle(.white)
@@ -116,7 +132,7 @@ struct ProfileView: View {
                 .padding(16)
             }
         }
-        .navigationTitle("Perfil")
+        .navigationTitle(Textos.t("Perfil", "Profile"))
         .navigationBarTitleDisplayMode(.inline)
     }
 

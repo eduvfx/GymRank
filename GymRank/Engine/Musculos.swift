@@ -12,26 +12,26 @@ enum Muscle: String, Codable, CaseIterable, Identifiable, Hashable {
 
     var nome: String {
         switch self {
-        case .upperChest: return "Peito superior"
-        case .lowerChest: return "Peito inferior"
-        case .traps: return "Trapézios"
-        case .lats: return "Dorsal"
-        case .upperBack: return "Costas superior"
-        case .lowerBack: return "Lombar"
-        case .rearDelt: return "Deltoide posterior"
-        case .frontDelt: return "Deltoide anterior"
-        case .sideDelt: return "Deltoide lateral"
-        case .biceps: return "Bíceps"
-        case .triceps: return "Tríceps"
-        case .forearm: return "Antebraço"
-        case .abs: return "Abdominais"
-        case .obliques: return "Oblíquos"
-        case .quads: return "Quadricípetes"
-        case .hamstrings: return "Isquiotibiais"
-        case .adductors: return "Adutores"
-        case .abductors: return "Abdutores"
-        case .calves: return "Gémeos"
-        case .glutes: return "Glúteos"
+        case .upperChest: return Textos.t("Peito superior", "Upper chest")
+        case .lowerChest: return Textos.t("Peito inferior", "Lower chest")
+        case .traps: return Textos.t("Trapézios", "Traps")
+        case .lats: return Textos.t("Dorsal", "Lats")
+        case .upperBack: return Textos.t("Costas superior", "Upper back")
+        case .lowerBack: return Textos.t("Lombar", "Lower back")
+        case .rearDelt: return Textos.t("Deltoide posterior", "Rear delts")
+        case .frontDelt: return Textos.t("Deltoide anterior", "Front delts")
+        case .sideDelt: return Textos.t("Deltoide lateral", "Side delts")
+        case .biceps: return Textos.t("Bíceps", "Biceps")
+        case .triceps: return Textos.t("Tríceps", "Triceps")
+        case .forearm: return Textos.t("Antebraço", "Forearms")
+        case .abs: return Textos.t("Abdominais", "Abs")
+        case .obliques: return Textos.t("Oblíquos", "Obliques")
+        case .quads: return Textos.t("Quadricípetes", "Quads")
+        case .hamstrings: return Textos.t("Isquiotibiais", "Hamstrings")
+        case .adductors: return Textos.t("Adutores", "Adductors")
+        case .abductors: return Textos.t("Abdutores", "Abductors")
+        case .calves: return Textos.t("Gémeos", "Calves")
+        case .glutes: return Textos.t("Glúteos", "Glutes")
         }
     }
 

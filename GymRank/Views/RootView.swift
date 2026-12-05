@@ -14,6 +14,7 @@ struct RootView: View {
     @Query private var profiles: [UserProfile]
     @Query private var exercises: [Exercise]
     @State private var jaCompleto = false
+    @AppStorage("idioma") private var idioma = "pt"
 
     var body: some View {
         Group {
@@ -27,6 +28,7 @@ struct RootView: View {
         .onChange(of: profiles.first?.isComplete ?? false) { _, novo in
             if novo { jaCompleto = true }
         }
+        .id(idioma)
         .preferredColorScheme(.dark)
         .tint(Color.gymAccent)
         .task { seedExercisesIfNeeded() }
@@ -62,27 +64,27 @@ struct MainTabView: View {
             NavigationStack {
                 DashboardView(profile: profile)
             }
-            .tabItem { Label("Painel", systemImage: "circle.hexagongrid.fill") }
+            .tabItem { Label(Textos.t("Painel", "Dashboard"), systemImage: "circle.hexagongrid.fill") }
 
             NavigationStack {
                 RoutinesView()
             }
-            .tabItem { Label("Rotinas", systemImage: "list.bullet.rectangle") }
+            .tabItem { Label(Textos.t("Rotinas", "Routines"), systemImage: "list.bullet.rectangle") }
 
             NavigationStack {
                 CalculadoraRankView(profile: profile, exercises: exercises, preselect: nil)
             }
-            .tabItem { Label("Calcular", systemImage: "function") }
+            .tabItem { Label(Textos.t("Calcular", "Calculate"), systemImage: "function") }
 
             NavigationStack {
                 CatalogoView(profile: profile)
             }
-            .tabItem { Label("Exercícios", systemImage: "list.bullet") }
+            .tabItem { Label(Textos.t("Exercícios", "Exercises"), systemImage: "list.bullet") }
 
             NavigationStack {
                 ProfileView(profile: profile)
             }
-            .tabItem { Label("Perfil", systemImage: "person.crop.circle") }
+            .tabItem { Label(Textos.t("Perfil", "Profile"), systemImage: "person.crop.circle") }
         }
     }
 }

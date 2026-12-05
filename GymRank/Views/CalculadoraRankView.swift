@@ -90,7 +90,7 @@ struct CalculadoraRankView: View {
                 .padding(16)
             }
         }
-        .navigationTitle("Calculadora de rank")
+        .navigationTitle(Textos.t("Calculadora de rank", "Rank calculator"))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear(perform: preparar)
         .sheet(isPresented: $aEscolher) {
@@ -106,7 +106,7 @@ struct CalculadoraRankView: View {
     private var campoExercicio: some View {
         GymCard(padding: 10) {
             VStack(alignment: .leading, spacing: 8) {
-                SectionTitle(text: "Exercício")
+                SectionTitle(text: Textos.t("Exercício", "Exercise"))
                 Button {
                     aEscolher = true
                 } label: {
@@ -149,7 +149,7 @@ struct CalculadoraRankView: View {
     private var campoPeso: some View {
         GymCard(padding: 10) {
             VStack(alignment: .leading, spacing: 8) {
-                SectionTitle(text: fracaoCorporal > 0 ? "Peso adicional" : "Peso levantado")
+                SectionTitle(text: fracaoCorporal > 0 ? Textos.t("Peso adicional", "Added weight") : Textos.t("Peso levantado", "Weight lifted"))
                 HStack(spacing: 10) {
                     TextField("0.0", text: $pesoTexto)
                         .keyboardType(.decimalPad)
@@ -179,7 +179,7 @@ struct CalculadoraRankView: View {
     private var campoReps: some View {
         GymCard(padding: 10) {
             VStack(alignment: .leading, spacing: 8) {
-                SectionTitle(text: "Repetições")
+                SectionTitle(text: Textos.t("Repetições", "Reps"))
                 HStack(spacing: 10) {
                     TextField("5", text: $repsTexto)
                         .keyboardType(.numberPad)
@@ -213,11 +213,11 @@ struct CalculadoraRankView: View {
                     guardarRank.toggle()
                 } label: {
                     HStack(spacing: 10) {
-                        Text("Guardar rank")
+                        Text(Textos.t("Guardar rank", "Save rank"))
                             .font(.system(size: 15, weight: .semibold))
                             .foregroundStyle(.white)
                         Spacer()
-                        Text(guardarRank ? "Ligado" : "Desligado")
+                        Text(guardarRank ? Textos.t("Ligado", "On") : Textos.t("Desligado", "Off"))
                             .font(.system(size: 11, weight: .bold))
                             .foregroundStyle(guardarRank ? Color.gymAccent : Color.gymMuted)
                         ZStack {
@@ -247,7 +247,7 @@ struct CalculadoraRankView: View {
 
     private var botaoCalcular: some View {
         Button(action: calcular) {
-            Text("Calcular")
+            Text(Textos.t("Calcular", "Calculate"))
                 .font(.system(size: 16, weight: .bold))
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 13)
@@ -271,13 +271,13 @@ struct CalculadoraRankView: View {
     @ViewBuilder
     private var historicoCalculos: some View {
         if !calculosLocais.isEmpty {
-            SectionTitle(text: "Cálculos desta sessão")
+            SectionTitle(text: Textos.t("Cálculos desta sessão", "This session"))
             ForEach(calculosLocais.prefix(10)) { calculo in
                 linhaLocal(calculo)
             }
         }
         if !registos.isEmpty {
-            SectionTitle(text: "Histórico dos cálculos")
+            SectionTitle(text: Textos.t("Histórico dos cálculos", "History"))
                 .accessibilityIdentifier("historicoCalculos")
             ForEach(registos.prefix(20)) { registo in
                 linhaHistorico(registo)
@@ -381,7 +381,7 @@ struct CalculadoraRankView: View {
     private var cartaoResultado: some View {
         GymCard {
             VStack(alignment: .leading, spacing: 8) {
-                SectionTitle(text: "Rank calculado")
+                SectionTitle(text: Textos.t("Rank calculado", "Calculated rank"))
                 linhaUmRM
                 textoDetalhe
             }

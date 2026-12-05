@@ -28,12 +28,12 @@ enum BodyPart: String, Codable, CaseIterable, Identifiable {
 
     var nome: String {
         switch self {
-        case .chest: return "Peito"
-        case .back: return "Costas"
-        case .shoulders: return "Ombros"
-        case .arms: return "Braços"
-        case .legs: return "Pernas"
-        case .core: return "Abdominais"
+        case .chest: return Textos.t("Peito", "Chest")
+        case .back: return Textos.t("Costas", "Back")
+        case .shoulders: return Textos.t("Ombros", "Shoulders")
+        case .arms: return Textos.t("Braços", "Arms")
+        case .legs: return Textos.t("Pernas", "Legs")
+        case .core: return Textos.t("Abdominais", "Core")
         }
     }
 }
