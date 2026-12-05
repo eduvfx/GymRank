@@ -5,6 +5,7 @@ Correr: python Tools/gen_standards_ambos.py
 """
 import json
 import os
+import statistics
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -38,6 +39,28 @@ def caixa(chave):
 d = json.load(open(DATA, encoding="utf-8"))
 itens = [(k, v) for k, v in d.items() if not k.startswith("_") and v.get("limiares_homem")]
 itens.sort(key=lambda kv: (ORDEM.index(kv[1].get("parte_corpo", "Legs")), kv[1]["nome"]))
+
+NIVEIS = ["beginner", "novice", "intermediate", "advanced", "elite"]
+
+razoes = {t: [] for t in NIVEIS}
+for _k, _v in itens:
+    for _t in NIVEIS:
+        _h = _v["limiares_homem"].get(_t) or 0
+        _f = (_v.get("limiares_mulher") or {}).get(_t) or 0
+        if _h > 0 and _f > 0:
+            razoes[_t].append(_f / _h)
+
+FATOR_MULHER = {t: (round(statistics.median(razoes[t]), 4) if razoes[t] else 0.571) for t in NIVEIS}
+print("diferenca homem/mulher por nivel:", FATOR_MULHER)
+
+estimados = []
+for _k, _v in itens:
+    _f = _v.get("limiares_mulher") or {}
+    if any((_f.get(_t) or 0) <= 0 for _t in NIVEIS):
+        _v["limiares_mulher"] = {t: round((_v["limiares_homem"].get(t) or 0) * FATOR_MULHER[t], 1) for t in NIVEIS}
+        _v["fonte"] = (_v.get("fonte") or "estimado") + " | mulher estimada pela diferenca media"
+        estimados.append(_k)
+print(f"mulher estimada em {len(estimados)} exercicios")
 
 swift = []
 swift.append("//")
