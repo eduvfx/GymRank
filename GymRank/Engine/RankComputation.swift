@@ -29,7 +29,7 @@ struct ExerciseRank: Identifiable {
 
     /// Pontuação contínua: 0...21 nos níveis normais, sem tecto no Olympia.
     var score: Double {
-        position.isOlympia ? 21 + Double(max(0, olympiaPoints - 1000)) / 1000
+        position.isOlympia ? 21 + Double(thresholds.olympiaLP(forUMRM: bestUMRM)) / 99
                            : Double(position.index) + progress
     }
 

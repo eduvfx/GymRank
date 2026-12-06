@@ -81,14 +81,6 @@ struct ExerciseDetailView: View {
                             .frame(width: 16, height: 16)
                         SectionTitle(text: musculo.nome)
                     }
-                    if ExerciciosEstimados.contem(exercise.standardID) {
-                        Text(Textos.t("estimado", "estimated"))
-                            .font(.system(size: 9, weight: .semibold))
-                            .foregroundStyle(Color(hex: "F0B429"))
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .background(Capsule().fill(Color(hex: "F0B429").opacity(0.14)))
-                    }
                     Spacer()
                     if meu != nil {
                         Button {
@@ -223,9 +215,7 @@ struct ExerciseDetailView: View {
 
     private func alvo(limite: Double, posicao: RankPosition) -> String {
         let paraDez = arredondar(limite / (1 + 10.0 / 30))
-        let kg = paraDez.truncatingRemainder(dividingBy: 1) == 0
-            ? String(format: "%.0f", paraDez)
-            : String(format: "%.1f", paraDez)
+        let kg = String(format: "%.0f", paraDez)
         if posicao.isOlympia {
             return limite > 0 ? "≥ \(kg) kg × 10" : "—"
         }
@@ -233,7 +223,7 @@ struct ExerciseDetailView: View {
     }
 
     private func arredondar(_ valor: Double) -> Double {
-        (valor / 2.5).rounded() * 2.5
+        valor.rounded()
     }
 
     private func fundo(atual: Bool, posicao: RankPosition) -> Color {

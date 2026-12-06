@@ -202,7 +202,7 @@ struct CalendarioTreinos: View {
                                     set: { if !$0 { diaEscolhido = nil } })) {
             if let dia = diaEscolhido {
                 TreinoDoDia(data: dia, registos: registos, nome: nome, perfil: perfil)
-                    .presentationDetents([.medium, .large])
+                    .presentationDetents([.fraction(0.75)])
             }
         }
     }
@@ -375,9 +375,8 @@ struct GraficoEvolucao: View {
                         LineMark(x: .value("dia", ponto.data), y: .value("rank", ponto.pontuacao))
                             .interpolationMethod(.catmullRom)
                             .foregroundStyle(Color.gymAccent)
-                        PointMark(x: .value("dia", ponto.data), y: .value("rank", ponto.pontuacao))
-                            .symbolSize(escolhido?.id == ponto.id ? 70 : 28)
-                            .foregroundStyle(Color.gymAccent)
+                            .symbol(.circle)
+                            .symbolSize(escolhido?.id == ponto.id ? 70 : 30)
                     }
                 }
                 .chartYScale(domain: minimo...maximo)
