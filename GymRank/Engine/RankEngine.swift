@@ -255,7 +255,7 @@ enum RankEngine {
         guard base.count == 5, base.allSatisfy({ $0 > 0 }) else { return nil }
         let nov = base[0], beg = base[1], inter = base[2], adv = base[3], eli = base[4]
         let raw = [0.0, nov, beg, (beg + inter) / 2, inter + (adv - inter) * 0.69, adv, (adv + eli) / 2, eli]
-        let factor = weightFactor(pesoKg: pesoKg, sexo: sexo, exp: entry.exp) * ageFactor(idade)
+        let factor = weightFactor(pesoKg: pesoKg, sexo: sexo, exp: entry.exp) * ageFactor(idade) * descontoRanks
         let acrescimo = pesoKg * entry.fracao
         return raw.map { ((($0 * factor) + acrescimo) * 10).rounded() / 10 }
     }
@@ -328,9 +328,9 @@ enum RankEngine {
         return scores.reduce(0, +) / Double(scores.count)
     }
 
-    /// Calibração do rank geral: a média das partes entra na escada com este factor,
-    /// para o rank geral não ficar sempre um nível abaixo do que a média mostra.
-    static let calibracaoGeral: Double = 1.15
+    /// Desconto aplicado aos limiares publicados, para os ranks subirem um pouco
+    /// em todos os exercícios. O rank geral continua a ser a média dos músculos.
+    static let descontoRanks: Double = 1 / 1.15
 
     static func position(forScore score: Double) -> RankPosition {
         if score >= 21 { return RankPosition(rank: .olympia, division: 1) }
