@@ -20,6 +20,8 @@ struct RoutinesView: View {
     @Environment(\.modelContext) private var context
     @Query(sort: \Routine.ordem) private var rotinas: [Routine]
     @Query(sort: \RoutineItem.ordem) private var itens: [RoutineItem]
+    @Query private var sets: [WorkoutSet]
+    @Query private var profiles: [UserProfile]
     @State private var criar = false
     @State private var editar: Routine?
     @State private var apagar: Routine?
@@ -38,6 +40,18 @@ struct RoutinesView: View {
                             }
                         }
                     }
+                    if !rotinas.isEmpty {
+                        Button { ordenar() } label: {
+                            Text(Textos.t("Ordenar exercícios por rank", "Sort exercises by rank"))
+                                .font(.system(size: 13, weight: .semibold))
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 11)
+                                .background(RoundedRectangle(cornerRadius: 12).fill(Color.gymCard))
+                                .foregroundStyle(.white)
+                        }
+                        .buttonStyle(.plain)
+                    }
+
                     ForEach(rotinas) { rotina in
                         HStack(spacing: 6) {
                             NavigationLink {
@@ -132,6 +146,24 @@ struct RoutinesView: View {
                 Image(systemName: "chevron.right").foregroundStyle(Color.gymMuted)
             }
         }
+    }
+
+    private func pontuacao(_ standardID: String) -> Double {
+        guard let perfil = profiles.first, let entry = StandardsData.porId(standardID) else { return 0 }
+        let lim = RankEngine.thresholds(entry: entry, sexo: perfil.sexo,
+                                        pesoKg: perfil.pesoKg, idade: perfil.idade)
+        guard let melhor = sets.filter({ $0.standardID == standardID }).map(\.umRM).max() else { return 0 }
+        let pos = lim.position(forUMRM: melhor)
+        return Double(pos.index)
+    }
+
+    private func ordenar() {
+        for rotina in rotinas {
+            let meus = itens.filter { $0.rotinaUID == rotina.uid }
+                .sorted { pontuacao($0.standardID) < pontuacao($1.standardID) }
+            for (indice, item) in meus.enumerated() { item.ordem = indice }
+        }
+        try? context.save()
     }
 
     private func remover(_ rotina: Routine) {
