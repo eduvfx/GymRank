@@ -55,7 +55,7 @@ struct RoutineDetailView: View {
                     }
 
                     Button { comecar() } label: {
-                        Text("Começar treino")
+                        Text(Textos.t("Começar treino", "Start workout"))
                             .font(.system(size: 15, weight: .semibold))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 13)

@@ -26,7 +26,7 @@ struct GaleriaRanksView: View {
                     SectionTitle(text: "Galeria (\(resumo.exercises.count))")
                     if resumo.exercises.isEmpty {
                         GymCard {
-                            Text("Ainda não tens exercícios classificados.")
+                            Text(Textos.t("Ainda não tens exercícios classificados.", "You have no ranked exercises yet."))
                                 .font(.caption).foregroundStyle(Color.gymMuted)
                         }
                     } else {

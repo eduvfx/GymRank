@@ -136,7 +136,7 @@ struct RoutineEditorView: View {
                         .accessibilityIdentifier("adicionarExercicioRotina")
                 }
             }
-            .navigationTitle(rotina == nil ? "Nova rotina" : "Editar rotina")
+            .navigationTitle(rotina == nil ? Textos.t("Nova rotina", "New routine") : Textos.t("Editar rotina", "Edit routine"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancelar") { dismiss() } }
