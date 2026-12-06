@@ -376,10 +376,11 @@ struct GraficoEvolucao: View {
                             .interpolationMethod(.catmullRom)
                             .foregroundStyle(Color.gymAccent)
                             .symbol(.circle)
-                            .symbolSize(escolhido?.id == ponto.id ? 70 : 30)
+                            .symbolSize(escolhido?.id == ponto.id ? 90 : 38)
                     }
                 }
                 .chartYScale(domain: minimo...maximo)
+                .onAppear { if escolhido == nil { escolhido = filtrados.last } }
                 .chartOverlay { proxy in
                     GeometryReader { geo in
                         Rectangle()
