@@ -201,7 +201,7 @@ struct CalendarioTreinos: View {
         .sheet(isPresented: Binding(get: { diaEscolhido != nil },
                                     set: { if !$0 { diaEscolhido = nil } })) {
             if let dia = diaEscolhido {
-                TreinoDoDia(data: dia, registos: registos, nome: nome)
+                TreinoDoDia(data: dia, registos: registos, nome: nome, perfil: perfil)
                     .presentationDetents([.medium, .large])
             }
         }
@@ -212,6 +212,7 @@ struct TreinoDoDia: View {
     let data: Date
     let registos: [WorkoutSet]
     let nome: (String) -> String
+    var perfil: UserProfile? = nil
 
     private var doDia: [WorkoutSet] {
         let calendario = Calendar.current
