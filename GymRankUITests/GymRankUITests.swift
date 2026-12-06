@@ -36,6 +36,7 @@ final class GymRankUITests: XCTestCase {
         }
         XCTAssertTrue(app.tabBars.buttons["Rotinas"].waitForExistence(timeout: 10),
                       "depois de guardar o perfil devia entrar no separador Rotinas")
+        app.tabBars.buttons["Ranks"].tap()
     }
 
     func test01_OnboardingCreatesProfileAndShowsDashboard() {
