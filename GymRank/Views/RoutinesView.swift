@@ -21,6 +21,8 @@ struct RoutinesView: View {
     @Query(sort: \Routine.ordem) private var rotinas: [Routine]
     @Query(sort: \RoutineItem.ordem) private var itens: [RoutineItem]
     @State private var criar = false
+    @State private var editar: Routine?
+    @State private var apagar: Routine?
 
     var body: some View {
         ZStack {
@@ -30,26 +32,50 @@ struct RoutinesView: View {
                     if rotinas.isEmpty {
                         GymCard {
                             VStack(alignment: .leading, spacing: 6) {
-                                SectionTitle(text: Textos.t("Ainda sem rotinas", "No routines yet"))
-                                Text(Textos.t("Uma rotina é um conjunto de exercícios com séries e repetições-alvo. Cria a primeira e treina a partir dela.", "A routine is a set of exercises with target sets and reps. Create the first one and train from it."))
+                                SectionTitle(text: Textos.t("Ainda sem workouts", "No workouts yet"))
+                                Text(Textos.t("Um workout é um conjunto de exercícios com séries e repetições-alvo. Cria o primeiro e treina a partir dele.", "A workout is a set of exercises with target sets and reps. Create the first one and train from it."))
                                     .font(.caption).foregroundStyle(Color.gymMuted)
                             }
                         }
                     }
                     ForEach(rotinas) { rotina in
-                        NavigationLink {
-                            RoutineDetailView(rotina: rotina)
-                        } label: {
-                            cartao(rotina)
+                        HStack(spacing: 6) {
+                            NavigationLink {
+                                RoutineDetailView(rotina: rotina)
+                            } label: {
+                                cartao(rotina)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("cartaoRotina")
+
+                            Menu {
+                                Button { editar = rotina } label: {
+                                    Label(Textos.t("Editar", "Edit"), systemImage: "pencil")
+                                }
+                                Button { duplicar(rotina) } label: {
+                                    Label(Textos.t("Duplicar", "Duplicate"), systemImage: "doc.on.doc")
+                                }
+                                Button { editar = rotina } label: {
+                                    Label(Textos.t("Reordenar exercícios", "Reorder exercises"), systemImage: "arrow.up.arrow.down")
+                                }
+                                Button(role: .destructive) { apagar = rotina } label: {
+                                    Label(Textos.t("Apagar", "Delete"), systemImage: "trash")
+                                }
+                            } label: {
+                                Image(systemName: "ellipsis")
+                                    .font(.system(size: 15, weight: .bold))
+                                    .foregroundStyle(Color.gymMuted)
+                                    .frame(width: 34, height: 34)
+                                    .background(Circle().fill(Color.gymCard))
+                            }
+                            .accessibilityIdentifier("menuRotina")
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("cartaoRotina")
                     }
                 }
                 .padding(16)
             }
         }
-        .navigationTitle(Textos.t("Rotinas", "Routines"))
+        .navigationTitle(Textos.t("Workouts", "Workouts"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -60,18 +86,44 @@ struct RoutinesView: View {
         .sheet(isPresented: $criar) {
             RoutineEditorView(rotina: nil)
         }
+        .sheet(item: $editar) { escolhida in
+            RoutineEditorView(rotina: escolhida)
+        }
+        .confirmationDialog(
+            Textos.t("Apagar este workout?", "Delete this workout?"),
+            isPresented: Binding(get: { apagar != nil }, set: { if !$0 { apagar = nil } }),
+            titleVisibility: .visible
+        ) {
+            Button(Textos.t("Apagar workout", "Delete workout"), role: .destructive) {
+                if let alvo = apagar { remover(alvo) }
+                apagar = nil
+            }
+            Button(Textos.t("Cancelar", "Cancel"), role: .cancel) { apagar = nil }
+        }
     }
 
     private func cartao(_ rotina: Routine) -> some View {
-        let meus = itens.filter { $0.rotinaUID == rotina.uid }
+        let meus = itens.filter { $0.rotinaUID == rotina.uid }.sorted { $0.ordem < $1.ordem }
         let series = meus.reduce(0) { $0 + $1.seriesAlvo }
+        let primeiros = meus.prefix(3).map(\.exercicioNome)
         return GymCard {
             HStack(spacing: 10) {
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: 5) {
                     Text(rotina.nome)
                         .font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
-                    Text(meus.isEmpty ? "sem exercícios" : (meus.count == 1 ? "\(meus.count) exercício · \(series) séries" : "\(meus.count) exercícios · \(series) séries"))
-                        .font(.caption).foregroundStyle(Color.gymMuted)
+                    if primeiros.isEmpty {
+                        Text(Textos.t("sem exercícios", "no exercises"))
+                            .font(.caption).foregroundStyle(Color.gymMuted)
+                    } else {
+                        Text(primeiros.joined(separator: " · "))
+                            .font(.caption).foregroundStyle(Color.gymMuted).lineLimit(2)
+                        if meus.count > 3 {
+                            Text(Textos.t("+", "+") + "\(meus.count - 3) " + Textos.t("exercícios", "exercises"))
+                                .font(.caption2).foregroundStyle(Color.gymMuted)
+                        }
+                        Text("\(meus.count) " + Textos.t("exercícios · ", "exercises · ") + "\(series) " + Textos.t("séries", "sets"))
+                            .font(.caption2).foregroundStyle(Color.gymMuted)
+                    }
                     if !rotina.notas.isEmpty {
                         Text(rotina.notas).font(.caption2).foregroundStyle(Color.gymMuted).lineLimit(1)
                     }
@@ -80,6 +132,24 @@ struct RoutinesView: View {
                 Image(systemName: "chevron.right").foregroundStyle(Color.gymMuted)
             }
         }
+    }
+
+    private func remover(_ rotina: Routine) {
+        for item in itens where item.rotinaUID == rotina.uid { context.delete(item) }
+        context.delete(rotina)
+        try? context.save()
+    }
+
+    private func duplicar(_ rotina: Routine) {
+        let copia = Routine(nome: rotina.nome + Textos.t(" (cópia)", " (copy)"), notas: rotina.notas,
+                            ordem: (rotinas.map(\.ordem).max() ?? 0) + 1)
+        context.insert(copia)
+        for item in itens.filter({ $0.rotinaUID == rotina.uid }).sorted(by: { $0.ordem < $1.ordem }) {
+            context.insert(RoutineItem(rotinaUID: copia.uid, standardID: item.standardID,
+                                       exercicioNome: item.exercicioNome, parte: item.parte,
+                                       ordem: item.ordem, seriesAlvo: item.seriesAlvo, repsAlvo: item.repsAlvo))
+        }
+        try? context.save()
     }
 }
 
@@ -136,10 +206,11 @@ struct RoutineEditorView: View {
                         .accessibilityIdentifier("adicionarExercicioRotina")
                 }
             }
-            .navigationTitle(rotina == nil ? Textos.t("Nova rotina", "New routine") : Textos.t("Editar rotina", "Edit routine"))
+            .navigationTitle(rotina == nil ? Textos.t("Novo workout", "New workout") : Textos.t("Editar workout", "Edit workout"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancelar") { dismiss() } }
+                ToolbarItem(placement: .navigationBarLeading) { EditButton() }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Guardar") { guardar() }
                         .disabled(nome.trimmingCharacters(in: .whitespaces).isEmpty || escolhas.isEmpty)

@@ -64,7 +64,7 @@ struct MainTabView: View {
             NavigationStack {
                 RoutinesView()
             }
-            .tabItem { Label(Textos.t("Rotinas", "Routines"), systemImage: "list.bullet.rectangle") }
+            .tabItem { Label(Textos.t("Workouts", "Workouts"), systemImage: "list.bullet.rectangle") }
 
             NavigationStack {
                 DashboardView(profile: profile)
