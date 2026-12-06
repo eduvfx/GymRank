@@ -29,7 +29,7 @@ struct RoutineDetailView: View {
                     GymCard {
                         VStack(alignment: .leading, spacing: 5) {
                             SectionTitle(text: rotina.nome)
-                            Text("\(itens.count) exercícios · \(totalSeries) séries · descanso \(SessionEngine.formato(descanso))")
+                            Text("\(itens.count) " + Textos.t("exercícios · ", "exercises · ") + "\(totalSeries) " + Textos.t("séries · descanso ", "sets · rest ") + "\(SessionEngine.formato(descanso))")
                                 .font(.caption).foregroundStyle(Color.gymMuted)
                             if !rotina.notas.isEmpty {
                                 Text(rotina.notas).font(.caption2).foregroundStyle(Color.gymMuted)

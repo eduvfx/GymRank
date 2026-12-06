@@ -40,7 +40,7 @@ struct ProgressTabView: View {
                         VStack(alignment: .leading, spacing: 10) {
                             SectionTitle(text: "1RM estimado por exercício")
                             if comDados.isEmpty {
-                                Text("Sem registos ainda. Regista um treino para veres a evolução.")
+                                Text(Textos.t("Sem registos ainda. Regista um treino para veres a evolução.", "No records yet. Log a workout to see the trend."))
                                     .font(.caption).foregroundStyle(Color.gymMuted)
                             } else {
                                 Picker("Exercício", selection: $selecionado) {
@@ -52,7 +52,7 @@ struct ProgressTabView: View {
                                 .accessibilityIdentifier("pickerProgresso")
 
                                 if pontos.isEmpty {
-                                    Text("Sem dados para este exercício.")
+                                    Text(Textos.t("Sem dados para este exercício.", "No data for this exercise."))
                                         .font(.caption).foregroundStyle(Color.gymMuted)
                                 } else {
                                     GraficoBarras(pontos: pontos)
@@ -92,7 +92,7 @@ struct ProgressTabView: View {
                                 Text("\(pts) pontos no Olympia").font(.caption2)
                                     .foregroundStyle(summary.overallPosition?.rank.color ?? Color.gymMuted)
                             }
-                            Text("Média das sete partes do corpo com registos.")
+                            Text(Textos.t("Média das sete partes do corpo com registos.", "Average of the body parts that have records."))
                                 .font(.caption2).foregroundStyle(Color.gymMuted)
                         }
                     }

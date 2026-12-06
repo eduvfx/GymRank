@@ -98,7 +98,7 @@ struct BodyPartView: View {
                 .font(.system(size: 12, weight: .bold))
                 .foregroundStyle(posicaoMostrada?.rank.gradiente ?? LinearGradient(colors: [cor, cor], startPoint: .top, endPoint: .bottom))
         } else if let progresso = (muscle == nil ? rankDaParte?.progress : rankDeMusculo?.progress) {
-            Text("\(Int(progresso * 100))% para o próximo")
+            Text("\(Int(progresso * 100))%" + Textos.t(" para o próximo", " to next"))
                 .font(.caption2)
                 .foregroundStyle(Color.gymMuted)
         }

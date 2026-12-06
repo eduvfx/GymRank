@@ -112,7 +112,7 @@ struct ActiveWorkoutView: View {
                         .font(.system(size: 22, weight: .heavy, design: .rounded))
                         .foregroundStyle(.white)
                     Spacer()
-                    Text("\(feitas)/\(series.count) séries")
+                    Text("\(feitas)/\(series.count) " + Textos.t("séries", "sets"))
                         .font(.caption).foregroundStyle(Color.gymMuted)
                 }
                 ProgressView(value: progresso)

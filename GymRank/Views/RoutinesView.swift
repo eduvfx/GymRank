@@ -31,7 +31,7 @@ struct RoutinesView: View {
                         GymCard {
                             VStack(alignment: .leading, spacing: 6) {
                                 SectionTitle(text: Textos.t("Ainda sem rotinas", "No routines yet"))
-                                Text("Uma rotina é um conjunto de exercícios com séries e repetições-alvo. Cria a primeira e treina a partir dela.")
+                                Text(Textos.t("Uma rotina é um conjunto de exercícios com séries e repetições-alvo. Cria a primeira e treina a partir dela.", "A routine is a set of exercises with target sets and reps. Create the first one and train from it."))
                                     .font(.caption).foregroundStyle(Color.gymMuted)
                             }
                         }

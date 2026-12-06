@@ -98,7 +98,7 @@ struct DashboardView: View {
                 VStack(alignment: .leading, spacing: 14) {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Olá, \(profile.nome.isEmpty ? "atleta" : profile.nome)")
+                            Text(Textos.t("Olá, ", "Hi, ") + "\(profile.nome.isEmpty ? Textos.t("atleta", "athlete") : profile.nome)")
                                 .font(.system(size: 22, weight: .heavy, design: .rounded))
                                 .foregroundStyle(.white)
                             Text("\(profile.idade) anos · \(String(format: "%.1f", profile.pesoKg)) kg")

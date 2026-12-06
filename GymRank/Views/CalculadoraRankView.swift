@@ -412,7 +412,7 @@ struct CalculadoraRankView: View {
                 .font(.caption2)
                 .foregroundStyle(Color.gymMuted)
         }
-        Text("1RM = peso × (1 + repetições/30).")
+        Text(Textos.t("1RM = peso × (1 + repetições/30).", "1RM = weight × (1 + reps/30)."))
             .font(.caption2)
             .foregroundStyle(Color.gymMuted)
     }

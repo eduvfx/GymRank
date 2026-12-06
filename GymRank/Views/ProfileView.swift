@@ -113,16 +113,16 @@ struct ProfileView: View {
                     GymCard {
                         VStack(alignment: .leading, spacing: 6) {
                             SectionTitle(text: Textos.t("Catálogo", "Catalogue"))
-                            Text("\(exercises.count) exercícios, todos com rank publicado.")
+                            Text("\(exercises.count) " + Textos.t("exercícios, todos com rank publicado.", "exercises, all with published ranks."))
                                 .font(.system(size: 13, weight: .semibold))
                                 .foregroundStyle(.white)
-                            Text("O catálogo vem incluído na app: sem API externa e sem rede. Só entram exercícios com limiares de força publicados, para que todos tenham rank.")
+                            Text(Textos.t("O catálogo vem incluído na app: sem API externa e sem rede. Só entram exercícios com limiares de força publicados, para que todos tenham rank.", "The catalogue ships inside the app: no external API, no network. Only exercises with published strength standards are included, so every one has a rank."))
                                 .font(.caption)
                                 .foregroundStyle(Color.gymMuted)
                         }
                     }
 
-                    Text("Ilustrações: RepDB (repdb.dev) · Ranks: Strength Level (2026) · 1RM: Epley")
+                    Text(Textos.t("Ilustrações: RepDB (repdb.dev) · Ranks: Strength Level (2026) · 1RM: Epley", "Illustrations: RepDB (repdb.dev) · Ranks: Strength Level (2026) · 1RM: Epley"))
                         .font(.system(size: 9))
                         .foregroundStyle(Color.gymMuted.opacity(0.75))
                         .frame(maxWidth: .infinity, alignment: .center)

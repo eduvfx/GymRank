@@ -32,8 +32,8 @@ struct HistoryView: View {
             Color.gymBackground.ignoresSafeArea()
             if sets.isEmpty {
                 VStack(spacing: 8) {
-                    Text("Ainda não há treinos").font(.headline).foregroundStyle(.white)
-                    Text("Regista a primeira série no separador Painel.")
+                    Text(Textos.t("Ainda não há treinos", "No workouts yet")).font(.headline).foregroundStyle(.white)
+                    Text(Textos.t("Regista a primeira série no separador Ranks.", "Log your first set in the Ranks tab."))
                         .font(.caption).foregroundStyle(Color.gymMuted)
                 }
             } else {

@@ -123,7 +123,7 @@ struct RankRing: View {
                     .font(.system(size: 19, weight: .heavy, design: .rounded))
                     .foregroundStyle(position?.rank.gradiente ?? LinearGradient(colors: [Color.gymMuted, Color.gymMuted], startPoint: .top, endPoint: .bottom))
                 if let position, !position.isOlympia {
-                    Text("divisão \(position.division)")
+                    Text(Textos.t("divisão ", "division ") + "\(position.division)")
                         .font(.system(size: 11, weight: .bold, design: .rounded))
                         .foregroundStyle(position.rank.color.opacity(0.85))
                 }

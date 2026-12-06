@@ -147,12 +147,12 @@ struct ExerciseDetailView: View {
                 .font(.caption)
                 .foregroundStyle(Color.gymMuted)
             VStack(spacing: 2) {
-                Text("Estás no top \(RankEngine.percentilTexto(RankEngine.percentil(for: meu.position, progress: meu.progress)))% deste exercício")
+                Text(Textos.t("Estás no top ", "You are in the top ") + "\(RankEngine.percentilTexto(RankEngine.percentil(for: meu.position, progress: meu.progress)))%" + Textos.t(" deste exercício", " of this exercise"))
             }
                 .font(.caption2)
                 .foregroundStyle(Color.gymMuted)
             if meu.position.isOlympia {
-                Text("\(meu.lp) LP · o Olympia não tem tecto")
+                Text("\(meu.lp) LP" + Textos.t(" · o Olympia não tem tecto", " · Olympia has no ceiling"))
                     .font(.system(size: 12, weight: .bold))
                     .foregroundStyle(meu.position.rank.color)
                 RankProgressBar(position: meu.position, progress: 1)

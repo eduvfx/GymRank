@@ -85,7 +85,7 @@ struct PhotoExerciseView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(sugestao.nome)
                         .font(.system(size: 14, weight: .semibold)).foregroundStyle(.white)
-                    Text("\(sugestao.parte.nome) · confiança \(Int(sugestao.confianca * 100))%")
+                    Text("\(sugestao.parte.nome) · " + Textos.t("confiança ", "confidence ") + "\(Int(sugestao.confianca * 100))%")
                         .font(.caption2).foregroundStyle(Color.gymMuted)
                 }
                 Spacer()
