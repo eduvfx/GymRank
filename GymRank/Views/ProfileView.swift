@@ -102,7 +102,7 @@ struct ProfileView: View {
                     GymCard {
                         VStack(alignment: .leading, spacing: 8) {
                             SectionTitle(text: Textos.t("Dias de treino", "Training days"))
-                            CalendarioTreinos(dias: Progresso.diasComTreino(sets), perfil: profiles.first,
+                            CalendarioTreinos(dias: Progresso.diasComTreino(sets), perfil: profile,
                                               registos: sets,
                                               nome: { id in
                                                   exercises.first { $0.standardID == id }?.nome ?? id
