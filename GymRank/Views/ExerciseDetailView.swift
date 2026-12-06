@@ -143,9 +143,11 @@ struct ExerciseDetailView: View {
     @ViewBuilder
     private var detalhe: some View {
         if let meu {
-            Text(linha1RM(meu))
-                .font(.caption)
-                .foregroundStyle(Color.gymMuted)
+            if !linha1RM(meu).isEmpty {
+                Text(linha1RM(meu))
+                    .font(.caption)
+                    .foregroundStyle(Color.gymMuted)
+            }
             VStack(spacing: 2) {
                 Text(Textos.t("Estás no top ", "You are in the top ") + "\(RankEngine.percentilTexto(RankEngine.percentil(for: meu.position, progress: meu.progress)))%" + Textos.t(" deste exercício", " of this exercise"))
             }
@@ -172,10 +174,8 @@ struct ExerciseDetailView: View {
     }
 
     private func linha1RM(_ posicao: ExerciseRank) -> String {
-        guard let serie = melhorSerie else {
-            return String(format: "1RM %.1f kg", posicao.bestUMRM)
-        }
-        let kg = String(format: "%.1f", serie.pesoKg)
+        guard let serie = melhorSerie else { return "" }
+        let kg = String(format: "%g", serie.pesoKg)
         return "\(kg) kg × \(serie.reps) reps"
     }
 
