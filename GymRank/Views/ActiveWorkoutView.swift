@@ -203,7 +203,13 @@ struct ActiveWorkoutView: View {
                                       reps: max(1, serie.reps),
                                       series: 1,
                                       data: sessao.inicio,
-                                      umRM: serie.umRM))
+                                      umRM: serie.umRM,
+                                      pontuacaoGuardada: perfis.first.flatMap { perfil in
+                                          StandardsData.porId(serie.standardID).flatMap { entry in
+                                              SnapshotRank.pontuacao(pesoKg: serie.pesoKg, reps: max(1, serie.reps),
+                                                                     entry: entry, perfil: perfil)
+                                          }
+                                      }))
         }
         sessao.fim = .now
         sessao.concluida = true

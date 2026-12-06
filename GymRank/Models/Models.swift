@@ -72,9 +72,11 @@ final class WorkoutSet {
     var data: Date
     /// 1RM estimado guardado no momento do registo (Epley).
     var umRM: Double
+    /// Pontuação de rank no momento do registo: mudar o perfil não reescreve o passado.
+    var pontuacaoGuardada: Double?
 
     init(exercicioID: String, standardID: String?, pesoKg: Double, reps: Int, series: Int,
-         data: Date = .now, umRM: Double? = nil) {
+         data: Date = .now, umRM: Double? = nil, pontuacaoGuardada: Double? = nil) {
         self.exercicioID = exercicioID
         self.standardID = standardID
         self.pesoKg = pesoKg
@@ -82,6 +84,7 @@ final class WorkoutSet {
         self.series = series
         self.data = data
         self.umRM = umRM ?? RankEngine.oneRepMax(pesoKg: pesoKg, reps: reps)
+        self.pontuacaoGuardada = pontuacaoGuardada
     }
 
     var volume: Double { pesoKg * Double(reps) * Double(series) }

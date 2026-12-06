@@ -28,9 +28,12 @@ struct ExerciseRank: Identifiable {
     }
 
     /// Pontuação contínua: 0...21 nos níveis normais, sem tecto no Olympia.
+    var pontuacaoFixa: Double? = nil
+
     var score: Double {
-        position.isOlympia ? 21 + Double(thresholds.olympiaLP(forUMRM: bestUMRM)) / 99
-                           : Double(position.index) + progress
+        if let pontuacaoFixa { return pontuacaoFixa }
+        return position.isOlympia ? 21 + Double(thresholds.olympiaLP(forUMRM: bestUMRM)) / 99
+                                  : Double(position.index) + progress
     }
 
     var next: (next: RankPosition, falta: Double)? { thresholds.kilosToNext(value: bestUMRM) }
@@ -72,6 +75,19 @@ struct BodyPartRank: Identifiable {
         return min(99, max(0, Int((RankEngine.progress(forScore: score) * 100).rounded())))
     }
     var hasData: Bool { score != nil }
+}
+
+enum SnapshotRank {
+    static func pontuacao(pesoKg: Double, reps: Int, entry: StandardEntry,
+                          perfil: UserProfile) -> Double? {
+        let lim = RankEngine.thresholds(entry: entry, sexo: perfil.sexo,
+                                        pesoKg: perfil.pesoKg, idade: perfil.idade)
+        guard !lim.isEmpty else { return nil }
+        let um = RankEngine.oneRepMax(pesoKg: pesoKg + perfil.pesoKg * entry.fracao, reps: reps)
+        let pos = lim.position(forUMRM: um)
+        return pos.isOlympia ? 21 + Double(lim.olympiaLP(forUMRM: um)) / 99
+                             : Double(pos.index) + lim.progress(forUMRM: um, position: pos)
+    }
 }
 
 struct RankSummary {
@@ -122,14 +138,20 @@ struct RankSummary {
                                                   pesoKg: profile.pesoKg,
                                                   idade: profile.idade)
             guard !thresholds.isEmpty else { continue }
-            let position = thresholds.position(forUMRM: best)
+            let guardada = mine.filter { $0.pontuacaoGuardada != nil }
+                .max(by: { $0.umRM < $1.umRM })?.pontuacaoGuardada
+            let position = guardada.map { RankEngine.position(forScore: $0) }
+                ?? thresholds.position(forUMRM: best)
+            let progress = guardada.map { RankEngine.progress(forScore: $0) }
+                ?? thresholds.progress(forUMRM: best, position: position)
             ranks.append(ExerciseRank(id: key,
                                       exercise: exercise,
                                       bestUMRM: best,
                                       position: position,
-                                      progress: thresholds.progress(forUMRM: best, position: position),
+                                      progress: progress,
                                       thresholds: thresholds,
-                                      lastDate: mine.map({ $0.data }).max()))
+                                      lastDate: mine.map({ $0.data }).max(),
+                                      pontuacaoFixa: guardada))
         }
 
         let muscles = Muscle.allCases.map { musculo -> MuscleRank in

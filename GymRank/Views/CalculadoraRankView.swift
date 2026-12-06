@@ -467,7 +467,10 @@ struct CalculadoraRankView: View {
                                   pesoKg: peso,
                                   reps: reps,
                                   series: 1,
-                                  umRM: umRM))
+                                  umRM: umRM,
+                                  pontuacaoGuardada: exercicio.standard.flatMap {
+                                      SnapshotRank.pontuacao(pesoKg: peso, reps: reps, entry: $0, perfil: profile)
+                                  }))
         try? context.save()
         mensagem = "Rank guardado. Já conta para o histórico e para o rank desta parte do corpo."
     }
