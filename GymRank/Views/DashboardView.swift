@@ -199,7 +199,7 @@ struct DashboardView: View {
                 .padding(16)
             }
         }
-        .navigationTitle("Painel")
+        .navigationTitle(Textos.t("Ranks", "Ranks"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }

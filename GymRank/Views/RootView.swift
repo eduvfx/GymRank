@@ -62,14 +62,14 @@ struct MainTabView: View {
     var body: some View {
         TabView {
             NavigationStack {
-                DashboardView(profile: profile)
-            }
-            .tabItem { Label(Textos.t("Painel", "Dashboard"), systemImage: "circle.hexagongrid.fill") }
-
-            NavigationStack {
                 RoutinesView()
             }
             .tabItem { Label(Textos.t("Rotinas", "Routines"), systemImage: "list.bullet.rectangle") }
+
+            NavigationStack {
+                DashboardView(profile: profile)
+            }
+            .tabItem { Label(Textos.t("Ranks", "Ranks"), systemImage: "star.circle.fill") }
 
             NavigationStack {
                 CalculadoraRankView(profile: profile, exercises: exercises, preselect: nil)

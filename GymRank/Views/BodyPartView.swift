@@ -94,9 +94,9 @@ struct BodyPartView: View {
     @ViewBuilder
     private var subtitulo: some View {
         if let pontos = (muscle == nil ? rankDaParte?.lp : rankDeMusculo?.lp) {
-            Text("\(pontos) pts")
+            Text("\(max(1, pontos)) LP")
                 .font(.system(size: 12, weight: .bold))
-                .foregroundStyle(cor)
+                .foregroundStyle(posicaoMostrada?.rank.gradiente ?? LinearGradient(colors: [cor, cor], startPoint: .top, endPoint: .bottom))
         } else if let progresso = (muscle == nil ? rankDaParte?.progress : rankDeMusculo?.progress) {
             Text("\(Int(progresso * 100))% para o próximo")
                 .font(.caption2)

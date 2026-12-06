@@ -8552,7 +8552,7 @@
   "machine-row": {
     "nome": "Machine Row",
     "parte_corpo": "Back",
-    "musculo": "lats",
+    "musculo": "upper_back",
     "unidade": "kg",
     "limiares_homem": {
       "beginner": 41,
@@ -10847,7 +10847,7 @@
     },
     "expoente_bw": 0.235,
     "fonte": "estimado a partir do incline dumbbell press (strengthlevel); foto do site incline hammer press",
-    "imagem": "site:incline-hammer-press"
+    "imagem": ""
   },
   "single-leg-extension": {
     "nome": "Single Leg Extension",

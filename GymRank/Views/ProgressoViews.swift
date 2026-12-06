@@ -294,6 +294,7 @@ struct GraficoEvolucao: View {
     let pontos: [EvolucaoDia]
 
     @State private var periodo = "1M"
+    @State private var escolhido: EvolucaoDia?
 
     private let opcoes: [(String, String, TimeInterval)] = [
         ("1S", "1 sem", 7 * 86_400),
@@ -365,10 +366,37 @@ struct GraficoEvolucao: View {
                     }
                 }
                 .chartYScale(domain: minimo...maximo)
+                .chartOverlay { proxy in
+                    GeometryReader { geo in
+                        Rectangle()
+                            .fill(Color.clear)
+                            .contentShape(Rectangle())
+                            .gesture(
+                                DragGesture(minimumDistance: 0)
+                                    .onChanged { valor in
+                                        guard let plot = proxy.plotFrame else { return }
+                                        let x = valor.location.x - geo[plot].origin.x
+                                        guard let data: Date = proxy.value(atX: x) else { return }
+                                        escolhido = filtrados.min {
+                                            abs($0.data.timeIntervalSince(data)) < abs($1.data.timeIntervalSince(data))
+                                        }
+                                    },
+                            )
+                    }
+                }
                 .chartXAxis(.hidden)
                 .chartYAxis(.hidden)
                 .frame(height: 170)
                 .accessibilityIdentifier("graficoEvolucao")
+
+                if let escolhido {
+                    let posicao = RankEngine.position(forScore: escolhido.pontuacao)
+                    let percentil = RankEngine.percentil(for: posicao,
+                                                         progress: escolhido.pontuacao - Double(posicao.index))
+                    Text("\(posicao.nome) · top \(RankEngine.percentilTexto(percentil))%")
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundStyle(posicao.rank.gradiente)
+                }
             }
         } else {
             Text("Regista treinos em dias diferentes para veres a evolução.")

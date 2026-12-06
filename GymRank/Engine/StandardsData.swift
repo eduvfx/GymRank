@@ -203,7 +203,7 @@ enum StandardsData {
         StandardEntry(id: "machine-back-extension", nome: "Machine Back Extension", parte: .back, musculo: .lowerBack, fracao: 0, exp: 0.917,
                       male: [41, 69, 105, 150, 199],
                       female: [28, 46, 71, 101, 134]),
-        StandardEntry(id: "machine-row", nome: "Machine Row", parte: .back, musculo: .lats, fracao: 0, exp: 0.994,
+        StandardEntry(id: "machine-row", nome: "Machine Row", parte: .back, musculo: .upperBack, fracao: 0, exp: 0.994,
                       male: [41, 67, 100, 141, 186],
                       female: [21, 35, 53, 75, 100]),
         StandardEntry(id: "machine-shrug", nome: "Machine Shrug", parte: .back, musculo: .traps, fracao: 0, exp: 0.917,
