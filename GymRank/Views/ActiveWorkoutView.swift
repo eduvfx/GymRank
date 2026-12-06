@@ -99,7 +99,7 @@ struct ActiveWorkoutView: View {
 
     private var aviso: some View {
         GymCard {
-            Text("Sem séries nesta sessão. Usa o + para acrescentar exercícios.")
+            Text(Textos.t("Sem séries nesta sessão. Usa o + para acrescentar exercícios.", "No sets in this session. Use + to add exercises."))
                 .font(.caption).foregroundStyle(Color.gymMuted)
         }
     }
@@ -159,7 +159,7 @@ struct ActiveWorkoutView: View {
 
     private var botaoSubmeter: some View {
         Button { submeter() } label: {
-            Text("Submeter treino")
+            Text(Textos.t("Submeter treino", "Submit workout"))
                 .font(.system(size: 15, weight: .semibold))
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 13)
@@ -333,7 +333,7 @@ struct CatalogoTreinoSheet: View {
         Button { foto = true } label: {
             HStack(spacing: 8) {
                 Image(systemName: "camera.fill")
-                Text("Adicionar por fotografia da máquina")
+                Text(Textos.t("Adicionar por fotografia da máquina", "Add from a photo of the machine"))
                     .font(.system(size: 14, weight: .semibold))
             }
             .frame(maxWidth: .infinity)

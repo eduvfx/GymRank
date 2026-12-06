@@ -234,7 +234,7 @@ struct TreinoDoDia: View {
                         .font(.system(size: 16, weight: .heavy, design: .rounded))
                         .foregroundStyle(.white)
                     if doDia.isEmpty {
-                        Text("Não há séries guardadas neste dia.")
+                        Text(Textos.t("Não há séries guardadas neste dia.", "No sets saved on this day."))
                             .font(.caption)
                             .foregroundStyle(Color.gymMuted)
                     } else {
@@ -399,7 +399,7 @@ struct GraficoEvolucao: View {
                 }
             }
         } else {
-            Text("Regista treinos em dias diferentes para veres a evolução.")
+            Text(Textos.t("Regista treinos em dias diferentes para veres a evolução.", "Log workouts on different days to see the trend."))
                 .font(.caption2)
                 .foregroundStyle(Color.gymMuted)
         }
@@ -413,7 +413,7 @@ struct GraficoRanks: View {
 
     var body: some View {
         if total == 0 {
-            Text("Classifica exercícios para veres a distribuição.")
+            Text(Textos.t("Classifica exercícios para veres a distribuição.", "Rank exercises to see the distribution."))
                 .font(.caption2)
                 .foregroundStyle(Color.gymMuted)
         } else {
@@ -429,7 +429,7 @@ struct GraficoRanks: View {
             .overlay {
                 VStack(spacing: 0) {
                     Text("\(total)").font(.system(size: 18, weight: .heavy, design: .rounded)).foregroundStyle(.white)
-                    Text("exercícios").font(.system(size: 8)).foregroundStyle(Color.gymMuted)
+                    Text(Textos.t("exercícios", "exercises")).font(.system(size: 8)).foregroundStyle(Color.gymMuted)
                 }
             }
         }
