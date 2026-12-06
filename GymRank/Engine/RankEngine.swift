@@ -369,18 +369,35 @@ enum ExerciciosEstimados {
 }
 
 
-enum SupinoMundo {
-    static let mundo: [(Double, Double)] = [
-        (1.0, 2345849), (1.1, 2207292), (1.2, 2026135), (1.3, 1800394),
-        (1.4, 1545741), (1.5, 1279403), (1.6, 1013397), (1.7, 775294),
-        (1.8, 573622), (1.9, 414262), (2.0, 296721), (2.1, 206606),
-        (2.2, 144919), (2.4, 70987),
+enum PostoMundial {
+    private static let tabelas: [String: (mundo: [(Double, Double)], pt: [(Double, Double)])] = [
+        "bench-press": (
+            [(1.0, 2345849), (1.1, 2207292), (1.2, 2026135), (1.3, 1800394),
+             (1.4, 1545741), (1.5, 1279403), (1.6, 1013397), (1.7, 775294),
+             (1.8, 573622), (1.9, 414262), (2.0, 296721), (2.1, 206606),
+             (2.2, 144919), (2.4, 70987)],
+            [(1.2, 1409), (1.4, 1084), (1.6, 705), (1.8, 399),
+             (2.0, 224), (2.2, 118), (2.4, 60), (2.6, 15), (2.8, 4)]
+        ),
+        "squat": (
+            [(1.0, 791655), (1.2, 779358), (1.4, 755057), (1.6, 710241),
+             (1.8, 635722), (2.0, 527424), (2.2, 393112), (2.4, 259919),
+             (2.6, 151388), (2.8, 77603), (3.0, 35151), (3.2, 14120)],
+            [(1.0, 1024), (1.2, 1017), (1.4, 1002), (1.6, 974),
+             (1.8, 921), (2.0, 807), (2.2, 642), (2.4, 440),
+             (2.6, 272), (2.8, 146), (3.0, 82), (3.2, 37)]
+        ),
+        "deadlift": (
+            [(1.0, 949375), (1.2, 943701), (1.4, 931798), (1.6, 908718),
+             (1.8, 866579), (2.0, 797324), (2.2, 693575), (2.4, 560083),
+             (2.6, 410668), (2.8, 272799), (3.0, 164098), (3.2, 88198)],
+            [(1.0, 1176), (1.2, 1172), (1.4, 1167), (1.6, 1159),
+             (1.8, 1145), (2.0, 1099), (2.2, 999), (2.4, 869),
+             (2.6, 686), (2.8, 487), (3.0, 300), (3.2, 183)]
+        ),
     ]
 
-    static let portugal: [(Double, Double)] = [
-        (1.2, 1409), (1.4, 1084), (1.6, 705), (1.8, 399),
-        (2.0, 224), (2.2, 118), (2.4, 60), (2.6, 15), (2.8, 4),
-    ]
+    static func tem(_ chave: String) -> Bool { tabelas[chave] != nil }
 
     private static func interpolar(_ tabela: [(Double, Double)], _ razao: Double) -> Double {
         if tabela.isEmpty { return 0 }
@@ -402,10 +419,10 @@ enum SupinoMundo {
         return tabela.last!.1
     }
 
-    static func posto(umRM: Double, pesoKg: Double) -> (pt: Int, mundo: Int)? {
-        guard pesoKg > 0, umRM > 0 else { return nil }
+    static func posto(exercicio: String, umRM: Double, pesoKg: Double) -> (pt: Int, mundo: Int)? {
+        guard pesoKg > 0, umRM > 0, let tabela = tabelas[exercicio] else { return nil }
         let razao = umRM / pesoKg
-        return (Int(interpolar(portugal, razao).rounded()),
-                Int(interpolar(mundo, razao).rounded()))
+        return (Int(interpolar(tabela.pt, razao).rounded()),
+                Int(interpolar(tabela.mundo, razao).rounded()))
     }
 }

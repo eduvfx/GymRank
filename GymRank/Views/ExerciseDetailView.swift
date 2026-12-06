@@ -145,8 +145,8 @@ struct ExerciseDetailView: View {
                     .foregroundStyle(Color.gymMuted)
             }
             VStack(spacing: 2) {
-                if meu.position.isOlympia, chave == "bench-press",
-                   let posto = SupinoMundo.posto(umRM: meu.bestUMRM, pesoKg: profile.pesoKg) {
+                if meu.position.isOlympia, PostoMundial.tem(chave),
+                   let posto = PostoMundial.posto(exercicio: chave, umRM: meu.bestUMRM, pesoKg: profile.pesoKg) {
                     Text("#\(posto.pt) " + Textos.t("em Portugal", "in Portugal") + " · #\(posto.mundo) " + Textos.t("no mundo", "in the world"))
                 } else {
                     Text(Textos.t("Estás no top ", "You are in the top ") + "\(RankEngine.percentilTexto(RankEngine.percentil(for: meu.position, progress: meu.progress)))%" + Textos.t(" deste exercício", " of this exercise"))
