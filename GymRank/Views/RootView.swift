@@ -13,6 +13,7 @@ struct RootView: View {
     @Environment(\.modelContext) private var context
     @Query private var profiles: [UserProfile]
     @Query private var exercises: [Exercise]
+    @Query private var registos: [WorkoutSet]
     @State private var jaCompleto = false
     @AppStorage("idioma") private var idioma = "pt"
 
@@ -31,10 +32,26 @@ struct RootView: View {
         .id(idioma)
         .preferredColorScheme(.dark)
         .tint(Color.gymAccent)
-        .task { seedExercisesIfNeeded() }
+        .task {
+            seedExercisesIfNeeded()
+            migrarPontuacoes()
+        }
     }
 
     /// Semeia o catálogo com os exercícios que têm rank publicado (pacote incluído, offline).
+    private func migrarPontuacoes() {
+        guard let perfil = profiles.first else { return }
+        let pendentes = registos.filter { $0.pontuacaoGuardada == nil }
+        guard !pendentes.isEmpty else { return }
+        for registo in pendentes {
+            guard let id = registo.standardID, let entry = StandardsData.porId(id) else { continue }
+            registo.pontuacaoGuardada = SnapshotRank.pontuacao(pesoKg: registo.pesoKg,
+                                                              reps: max(1, registo.reps),
+                                                              entry: entry, perfil: perfil)
+        }
+        try? context.save()
+    }
+
     private func seedExercisesIfNeeded() {
         let catalogo = Set(StandardsData.all.map { $0.id })
         var mudou = false
