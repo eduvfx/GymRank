@@ -330,7 +330,7 @@ enum RankEngine {
 
     /// Desconto aplicado aos limiares publicados, para os ranks subirem um pouco
     /// em todos os exercícios. O rank geral continua a ser a média dos músculos.
-    static let descontoRanks: Double = 0.908
+    static let descontoRanks: Double = 0.925
 
     static func position(forScore score: Double) -> RankPosition {
         if score >= 21 { return RankPosition(rank: .olympia, division: 1) }

@@ -59,11 +59,11 @@ final class RankEngineTests: XCTestCase {
         // factor = (80/72)^0,222 × 0,95 ≈ 0,9725
         XCTAssertEqual(cuts[0], 0, accuracy: 0.01)
         XCTAssertEqual(cuts.first ?? -1, 0, accuracy: 0.01)
-        XCTAssertEqual(cuts[3], 43.1, accuracy: 0.6)     // Prata 1  (= Beginner, com desconto)
-        XCTAssertEqual(cuts[6], 61.6, accuracy: 0.6)     // Ouro 1   (= Novice, com desconto)
-        XCTAssertEqual(cuts[12], 103.3, accuracy: 0.8)    // Diamante 1 (com desconto)
-        XCTAssertEqual(cuts[18], 126.3, accuracy: 0.7)   // Titã 1   (com desconto)
-        XCTAssertEqual(cuts[21], 140.8, accuracy: 0.8)   // Olympia  (= Elite, com desconto)
+        XCTAssertEqual(cuts[3], 44.1, accuracy: 0.6)     // Prata 1  (= Beginner, com desconto)
+        XCTAssertEqual(cuts[6], 63.0, accuracy: 0.6)     // Ouro 1   (= Novice, com desconto)
+        XCTAssertEqual(cuts[12], 105.6, accuracy: 0.8)    // Diamante 1 (com desconto)
+        XCTAssertEqual(cuts[18], 129.1, accuracy: 0.7)   // Titã 1   (com desconto)
+        XCTAssertEqual(cuts[21], 143.9, accuracy: 0.8)   // Olympia  (= Elite, com desconto)
     }
 
     func testBenchPressPositionsAt80kg() {
@@ -75,7 +75,7 @@ final class RankEngineTests: XCTestCase {
         XCTAssertEqual(t.position(forUMRM: 70).nome, "Ouro 3")
         XCTAssertEqual(t.position(forUMRM: 75).nome, "Platina 1")
         XCTAssertEqual(t.position(forUMRM: 100).nome, "Platina 3")
-        XCTAssertEqual(t.position(forUMRM: 110).nome, "Diamante 3")
+        XCTAssertEqual(t.position(forUMRM: 110).nome, "Diamante 2")
         XCTAssertEqual(t.position(forUMRM: 130).nome, "Titã 1")
         XCTAssertEqual(t.position(forUMRM: 140).nome, "Titã 3")
         XCTAssertEqual(t.position(forUMRM: 156).nome, "Olympia")
@@ -97,8 +97,8 @@ final class RankEngineTests: XCTestCase {
     func testKilosToNextLevel() {
         let t = RankEngine.thresholds(entry: bench, sexo: .masculino, pesoKg: 80, idade: 24)
         let next = t.kilosToNext(value: 100)
-        XCTAssertEqual(next?.next.nome, "Diamante 1")
-        XCTAssertEqual(next?.falta ?? 0, 3.3, accuracy: 0.6)
+        XCTAssertEqual(next?.next.nome, "Diamante 2")
+        XCTAssertEqual(next?.falta ?? 0, 8.5, accuracy: 0.8)
         XCTAssertNil(t.kilosToNext(value: 200), "no Olympia não há próximo nível por kg")
     }
 
