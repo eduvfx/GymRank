@@ -367,3 +367,45 @@ enum ExerciciosEstimados {
 
     static func contem(_ slug: String) -> Bool { slugs.contains(slug) }
 }
+
+
+enum SupinoMundo {
+    static let mundo: [(Double, Double)] = [
+        (1.0, 2345849), (1.1, 2207292), (1.2, 2026135), (1.3, 1800394),
+        (1.4, 1545741), (1.5, 1279403), (1.6, 1013397), (1.7, 775294),
+        (1.8, 573622), (1.9, 414262), (2.0, 296721), (2.1, 206606),
+        (2.2, 144919), (2.4, 70987),
+    ]
+
+    static let portugal: [(Double, Double)] = [
+        (1.2, 1409), (1.4, 1084), (1.6, 705), (1.8, 399),
+        (2.0, 224), (2.2, 118), (2.4, 60), (2.6, 15), (2.8, 4),
+    ]
+
+    private static func interpolar(_ tabela: [(Double, Double)], _ razao: Double) -> Double {
+        if tabela.isEmpty { return 0 }
+        if razao <= tabela.first!.0 { return tabela.first!.1 }
+        if razao >= tabela.last!.0 {
+            let (rx, ry) = tabela.last!
+            let (px, py) = tabela[tabela.count - 2]
+            let declive = (log(ry) - log(py)) / (rx - px)
+            return max(1, exp(log(ry) + declive * (razao - rx)))
+        }
+        for i in 0..<(tabela.count - 1) {
+            let (x0, y0) = tabela[i]
+            let (x1, y1) = tabela[i + 1]
+            if razao >= x0 && razao <= x1 {
+                let t = (razao - x0) / (x1 - x0)
+                return exp(log(y0) + t * (log(y1) - log(y0)))
+            }
+        }
+        return tabela.last!.1
+    }
+
+    static func posto(umRM: Double, pesoKg: Double) -> (pt: Int, mundo: Int)? {
+        guard pesoKg > 0, umRM > 0 else { return nil }
+        let razao = umRM / pesoKg
+        return (Int(interpolar(portugal, razao).rounded()),
+                Int(interpolar(mundo, razao).rounded()))
+    }
+}

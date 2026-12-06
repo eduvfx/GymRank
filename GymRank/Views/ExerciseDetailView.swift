@@ -145,7 +145,12 @@ struct ExerciseDetailView: View {
                     .foregroundStyle(Color.gymMuted)
             }
             VStack(spacing: 2) {
-                Text(Textos.t("Estás no top ", "You are in the top ") + "\(RankEngine.percentilTexto(RankEngine.percentil(for: meu.position, progress: meu.progress)))%" + Textos.t(" deste exercício", " of this exercise"))
+                if meu.position.isOlympia, chave == "bench-press",
+                   let posto = SupinoMundo.posto(umRM: meu.bestUMRM, pesoKg: profile.pesoKg) {
+                    Text("#\(posto.pt) " + Textos.t("em Portugal", "in Portugal") + " · #\(posto.mundo) " + Textos.t("no mundo", "in the world"))
+                } else {
+                    Text(Textos.t("Estás no top ", "You are in the top ") + "\(RankEngine.percentilTexto(RankEngine.percentil(for: meu.position, progress: meu.progress)))%" + Textos.t(" deste exercício", " of this exercise"))
+                }
             }
                 .font(.caption2)
                 .foregroundStyle(Color.gymMuted)
