@@ -34,7 +34,7 @@ struct OnboardingView: View {
                         Text("GymRank")
                             .font(.system(size: 30, weight: .heavy, design: .rounded))
                             .foregroundStyle(.white)
-                        Text("Regista os teus treinos e sobe de rank. Do Bronze ao Olympia — como num videojogo.")
+                        Text(Textos.t("Regista os teus treinos e sobe de rank. Do Bronze ao Olympia — como num videojogo.", "Log your workouts and climb ranks. From Bronze to Olympia — like a video game."))
                             .font(.subheadline)
                             .foregroundStyle(Color.gymMuted)
                     }
@@ -44,7 +44,7 @@ struct OnboardingView: View {
 
                     GymCard {
                         VStack(alignment: .leading, spacing: 10) {
-                            Text("Nome (opcional)")
+                            Text(Textos.t("Nome (opcional)", "Name (optional)"))
                                 .font(.system(size: 10, weight: .semibold)).kerning(0.8)
                                 .foregroundStyle(Color.gymMuted)
                             TextField("O teu nome", text: $nome)
@@ -56,7 +56,7 @@ struct OnboardingView: View {
 
                     GymCard {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("Idade").font(.system(size: 10, weight: .semibold)).kerning(0.8).foregroundStyle(Color.gymMuted)
+                            Text(Textos.t("Idade", "Age")).font(.system(size: 10, weight: .semibold)).kerning(0.8).foregroundStyle(Color.gymMuted)
                             Stepper(value: $idade, in: 14...99) {
                                 Text("\(idade) anos")
                                     .font(.system(size: 18, weight: .bold))
@@ -68,7 +68,7 @@ struct OnboardingView: View {
 
                     GymCard {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("Peso corporal").font(.system(size: 10, weight: .semibold)).kerning(0.8).foregroundStyle(Color.gymMuted)
+                            Text(Textos.t("Peso corporal", "Body weight")).font(.system(size: 10, weight: .semibold)).kerning(0.8).foregroundStyle(Color.gymMuted)
                             Stepper(value: $peso, in: 30...250, step: 0.5) {
                                 Text(String(format: "%.1f kg", peso))
                                     .font(.system(size: 18, weight: .bold))
@@ -80,7 +80,7 @@ struct OnboardingView: View {
 
                     GymCard {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("Altura").font(.system(size: 10, weight: .semibold)).kerning(0.8).foregroundStyle(Color.gymMuted)
+                            Text(Textos.t("Altura", "Height")).font(.system(size: 10, weight: .semibold)).kerning(0.8).foregroundStyle(Color.gymMuted)
                             Stepper(value: $altura, in: 120...230, step: 1) {
                                 Text(String(format: "%.0f cm", altura))
                                     .font(.system(size: 18, weight: .bold))
@@ -91,7 +91,7 @@ struct OnboardingView: View {
 
                     GymCard {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("Sexo (muda as tabelas de referência)")
+                            Text(Textos.t("Sexo (muda as tabelas de referência)", "Sex (changes the reference tables)"))
                                 .font(.system(size: 10, weight: .semibold)).kerning(0.8)
                                 .foregroundStyle(Color.gymMuted)
                             Picker("Sexo", selection: $sexo) {
@@ -102,14 +102,14 @@ struct OnboardingView: View {
                         }
                     }
 
-                    Text("A idade e o peso definem contra que população te comparas: os limites de cada rank são relativos ao teu peso corporal e ajustados à tua faixa de idade.")
+                    Text(Textos.t("A idade e o peso definem contra que população te comparas: os limites de cada rank são relativos ao teu peso corporal e ajustados à tua faixa de idade.", "Age and weight define who you are compared against: each rank's limits are relative to your body weight and adjusted for your age range."))
                         .font(.caption)
                         .foregroundStyle(Color.gymMuted)
 
                     Button {
                         guardar()
                     } label: {
-                        Text("Guardar perfil")
+                        Text(Textos.t("Guardar perfil", "Save profile"))
                             .font(.system(size: 16, weight: .bold))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 14)
@@ -121,7 +121,7 @@ struct OnboardingView: View {
                     .padding(.top, 4)
 
                     if guardado {
-                        Text("Perfil actualizado com sucesso.")
+                        Text(Textos.t("Perfil actualizado com sucesso.", "Profile updated."))
                             .font(.caption)
                             .foregroundStyle(Color.gymAccent)
                             .accessibilityIdentifier("avisoPerfilGuardado")

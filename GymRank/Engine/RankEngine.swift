@@ -354,3 +354,16 @@ enum RankEngine {
         thresholds.kilosToNext(value: value)
     }
 }
+
+
+enum ExerciciosEstimados {
+    static let slugs: Set<String> = [
+        "incline-iso-lateral-press",
+        "single-leg-extension",
+        "single-leg-lying-curl",
+        "single-leg-seated-curl",
+        "cable-wrist-curl",
+    ]
+
+    static func contem(_ slug: String) -> Bool { slugs.contains(slug) }
+}

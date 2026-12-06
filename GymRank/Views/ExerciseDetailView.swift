@@ -62,7 +62,7 @@ struct ExerciseDetailView: View {
             Button("Apagar", role: .destructive) { apagarRegistos() }
             Button("Cancelar", role: .cancel) {}
         } message: {
-            Text("Todos os registos deste exercício são apagados e o rank volta a vazio.")
+            Text(Textos.t("Todos os registos deste exercício são apagados e o rank volta a vazio.", "Every record for this exercise is deleted and the rank resets to empty."))
         }
         .navigationTitle(exercise.nome)
         .navigationBarTitleDisplayMode(.inline)
@@ -80,6 +80,14 @@ struct ExerciseDetailView: View {
                             .scaledToFit()
                             .frame(width: 16, height: 16)
                         SectionTitle(text: musculo.nome)
+                    }
+                    if ExerciciosEstimados.contem(exercise.standardID) {
+                        Text(Textos.t("estimado", "estimated"))
+                            .font(.system(size: 9, weight: .semibold))
+                            .foregroundStyle(Color(hex: "F0B429"))
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 2)
+                            .background(Capsule().fill(Color(hex: "F0B429").opacity(0.14)))
                     }
                     Spacer()
                     if meu != nil {
@@ -181,7 +189,7 @@ struct ExerciseDetailView: View {
             }
         } else {
             GymCard {
-                Text("Este exercício é de peso corporal: o rank será calculado por repetições (versão seguinte).")
+                Text(Textos.t("Este exercício é de peso corporal: o rank será calculado por repetições (versão seguinte).", "This is a bodyweight exercise: the rank will be computed from reps (next version)."))
                     .font(.caption)
                     .foregroundStyle(Color.gymMuted)
             }
