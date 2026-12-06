@@ -47,6 +47,12 @@ extension Rank {
     }
 }
 
+extension Rank {
+    var estilo: AnyShapeStyle {
+        self == .olympia ? AnyShapeStyle(gradiente) : AnyShapeStyle(color)
+    }
+}
+
 struct RankIcone: View {
     let rank: Rank
     var size: CGFloat = 24

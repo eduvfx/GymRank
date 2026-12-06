@@ -64,7 +64,7 @@ struct GaleriaRanksView: View {
                 Spacer()
                 Text("\(item.lp)")
                     .font(.system(size: 10, weight: .heavy, design: .rounded))
-                    .foregroundStyle(item.position.rank.color)
+                    .foregroundStyle(item.position.rank.estilo)
             }
             Text("LP")
                 .font(.system(size: 8))
@@ -173,7 +173,7 @@ struct CatalogoView: View {
                     RankBadge(position: item.position, compact: true)
                     Text("\(item.lp) LP")
                         .font(.system(size: 9, weight: .bold, design: .rounded))
-                        .foregroundStyle(item.position.rank.color)
+                        .foregroundStyle(item.position.rank.estilo)
                 }
             }
         }

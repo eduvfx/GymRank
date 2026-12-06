@@ -74,7 +74,7 @@ struct BodyPartView: View {
                 HStack(spacing: 8) {
                     Text(posicaoMostrada?.nome ?? "Sem dados")
                         .font(.system(size: 24, weight: .heavy, design: .rounded))
-                        .foregroundStyle(cor)
+                        .foregroundStyle(estilo)
                     Text("\((muscle == nil ? rankDaParte?.lpMedio : rankDeMusculo?.lpMedio) ?? Progresso.lp(progresso: progressoMostrado)) LP")
                         .font(.system(size: 12, weight: .bold))
                         .foregroundStyle(cor.opacity(0.9))
@@ -89,6 +89,10 @@ struct BodyPartView: View {
 
     private var cor: Color {
         posicaoMostrada?.rank.color ?? Color.gymMuted
+    }
+
+    private var estilo: AnyShapeStyle {
+        posicaoMostrada?.rank.estilo ?? AnyShapeStyle(Color.gymMuted)
     }
 
     @ViewBuilder
@@ -127,7 +131,7 @@ struct BodyPartView: View {
                     Text(posicao.position.isOlympia ? "\(posicao.lp ?? 0) LP"
                                                     : "\(Progresso.lp(progresso: posicao.progress)) LP")
                         .font(.system(size: 9, weight: .bold, design: .rounded))
-                        .foregroundStyle(posicao.position.rank.color)
+                        .foregroundStyle(posicao.position.rank.estilo)
                 }
             } else {
                 Text("—").foregroundStyle(Color.gymMuted)

@@ -45,7 +45,7 @@ struct DashboardView: View {
                     RankBadge(position: p, compact: true)
                     Text("\(Progresso.lp(progresso: part.progress ?? 0)) LP")
                         .font(.system(size: 10, weight: .bold, design: .rounded))
-                        .foregroundStyle(p.rank.color)
+                        .foregroundStyle(p.rank.estilo)
                         .contentTransition(.numericText())
                 }
             } else {
@@ -77,7 +77,7 @@ struct DashboardView: View {
                 RankBadge(position: p, compact: true)
                 Text("\(Progresso.lp(progresso: item?.progress ?? 0)) LP")
                     .font(.system(size: 9, weight: .bold, design: .rounded))
-                    .foregroundStyle(p.rank.color)
+                    .foregroundStyle(p.rank.estilo)
                     .contentTransition(.numericText())
             } else {
                 Text(Textos.t("sem registos", "no records"))

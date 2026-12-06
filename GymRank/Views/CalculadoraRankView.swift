@@ -548,7 +548,7 @@ struct SeletorExercicio: View {
                                     RankBadge(position: item.position, compact: true)
                                     Text("\(Progresso.lp(progresso: item.progress)) LP")
                                         .font(.system(size: 9, weight: .bold, design: .rounded))
-                                        .foregroundStyle(item.position.rank.color)
+                                        .foregroundStyle(item.position.rank.estilo)
                                 }
                             }
                             if ex.standardID == selecionado {

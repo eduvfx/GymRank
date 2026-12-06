@@ -102,7 +102,7 @@ struct ExerciseDetailView: View {
                     }
                     Text(meu?.position.nome ?? "Sem registos")
                         .font(.system(size: 26, weight: .heavy, design: .rounded))
-                        .foregroundStyle(corPosicao)
+                        .foregroundStyle(estiloPosicao)
                     if let lp = meu?.lp {
                         Text("\(lp) LP")
                             .font(.system(size: 13, weight: .heavy, design: .rounded))
@@ -132,6 +132,10 @@ struct ExerciseDetailView: View {
         meu?.position.rank.color ?? Color.gymMuted
     }
 
+    private var estiloPosicao: AnyShapeStyle {
+        meu?.position.rank.estilo ?? AnyShapeStyle(Color.gymMuted)
+    }
+
     @ViewBuilder
     private var detalhe: some View {
         if let meu {
@@ -148,7 +152,7 @@ struct ExerciseDetailView: View {
             if meu.position.isOlympia {
                 Text("\(meu.lp) LP" + Textos.t(" · o Olympia não tem tecto", " · Olympia has no ceiling"))
                     .font(.system(size: 12, weight: .bold))
-                    .foregroundStyle(meu.position.rank.color)
+                    .foregroundStyle(meu.position.rank.estilo)
                 RankProgressBar(position: meu.position, progress: 1)
             } else {
                 RankProgressBar(position: meu.position, progress: meu.progress)
@@ -204,7 +208,7 @@ struct ExerciseDetailView: View {
             if atual {
                 Text("←")
                     .font(.system(size: 10, weight: .bold))
-                    .foregroundStyle(posicao.rank.color)
+                    .foregroundStyle(posicao.rank.estilo)
             }
         }
         .padding(.horizontal, 10)

@@ -262,7 +262,7 @@ struct TreinoDoDia: View {
                                         let pos = lim.position(forUMRM: registo.umRM)
                                         Text(pos.nome)
                                             .font(.system(size: 9, weight: .bold))
-                                            .foregroundStyle(pos.rank.color)
+                                            .foregroundStyle(pos.rank.estilo)
                                     }
                                 }
                                 Spacer()
@@ -436,7 +436,7 @@ struct GraficoRanks: View {
                 SectorMark(angle: .value("exercícios", item.quantidade),
                            innerRadius: .ratio(0.45),
                            angularInset: 2)
-                    .foregroundStyle(item.rank.color)
+                    .foregroundStyle(item.rank.estilo)
                     .cornerRadius(3)
             }
             .frame(height: 170)
