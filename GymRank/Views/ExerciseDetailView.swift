@@ -223,10 +223,13 @@ struct ExerciseDetailView: View {
 
     private func alvo(limite: Double, posicao: RankPosition) -> String {
         let paraDez = arredondar(limite / (1 + 10.0 / 30))
+        let kg = paraDez.truncatingRemainder(dividingBy: 1) == 0
+            ? String(format: "%.0f", paraDez)
+            : String(format: "%.1f", paraDez)
         if posicao.isOlympia {
-            return limite > 0 ? "≥ \(String(format: "%.1f", paraDez)) kg × 10" : "—"
+            return limite > 0 ? "≥ \(kg) kg × 10" : "—"
         }
-        return "\(String(format: "%.1f", paraDez)) kg × 10"
+        return "\(kg) kg × 10"
     }
 
     private func arredondar(_ valor: Double) -> Double {
