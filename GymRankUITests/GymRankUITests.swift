@@ -34,13 +34,14 @@ final class GymRankUITests: XCTestCase {
                           "o assistente devia pedir a idade")
             guardar.tap()
         }
-        XCTAssertTrue(app.tabBars.buttons["Painel"].waitForExistence(timeout: 10),
-                      "depois de guardar o perfil devia entrar no separador Painel")
+        XCTAssertTrue(app.tabBars.buttons["Rotinas"].waitForExistence(timeout: 10),
+                      "depois de guardar o perfil devia entrar no separador Rotinas")
     }
 
     func test01_OnboardingCreatesProfileAndShowsDashboard() {
         garantirPerfil()
-        XCTAssertTrue(app.staticTexts["Painel"].exists || app.navigationBars["Painel"].exists)
+        app.tabBars.buttons["Ranks"].tap()
+        XCTAssertTrue(app.tabBars.buttons["Ranks"].exists)
         XCTAssertTrue(app.staticTexts["Grupos musculares"].exists
                       || app.staticTexts["GRUPOS MUSCULARES"].exists,
                       "o painel devia listar os grupos musculares")
@@ -78,7 +79,7 @@ final class GymRankUITests: XCTestCase {
         _ = app.navigationBars["Calculadora de rank"].waitForExistence(timeout: 8)
         app.buttons["botaoCalcular"].tap()
 
-        app.tabBars.buttons["Painel"].tap()
+        app.tabBars.buttons["Ranks"].tap()
         let peito = app.buttons["parte-chest"].firstMatch
         XCTAssertTrue(peito.waitForExistence(timeout: 8))
         peito.tap()
