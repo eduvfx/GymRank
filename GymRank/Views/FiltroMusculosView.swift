@@ -182,7 +182,7 @@ struct EscolherMusculoView: View {
             .padding(.horizontal, 10)
             .padding(.vertical, 8)
             .frame(maxWidth: .infinity, minHeight: 62)
-            .background(RoundedRectangle(cornerRadius: 14).fill(Color.gymCard))
+            .background(RoundedRectangle(cornerRadius: 14).fill(ativo ? Color.gymAccent.opacity(0.28) : Color.gymCard))
             .overlay(
                 RoundedRectangle(cornerRadius: 14)
                     .stroke(ativo ? Color.gymAccent : Color.gymLine, lineWidth: ativo ? 2 : 1)
