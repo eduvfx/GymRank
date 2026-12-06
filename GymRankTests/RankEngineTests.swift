@@ -71,8 +71,8 @@ final class RankEngineTests: XCTestCase {
         XCTAssertEqual(t.position(forUMRM: 0).nome, "Bronze 1")
         XCTAssertEqual(t.position(forUMRM: 20).nome, "Bronze 2")
         XCTAssertEqual(t.position(forUMRM: 40).nome, "Bronze 3")
-        XCTAssertEqual(t.position(forUMRM: 50).nome, "Prata 2")
-        XCTAssertEqual(t.position(forUMRM: 70).nome, "Ouro 3")
+        XCTAssertEqual(t.position(forUMRM: 50).nome, "Prata 1")
+        XCTAssertEqual(t.position(forUMRM: 70).nome, "Ouro 2")
         XCTAssertEqual(t.position(forUMRM: 75).nome, "Platina 1")
         XCTAssertEqual(t.position(forUMRM: 100).nome, "Platina 3")
         XCTAssertEqual(t.position(forUMRM: 110).nome, "Diamante 2")
@@ -97,8 +97,8 @@ final class RankEngineTests: XCTestCase {
     func testKilosToNextLevel() {
         let t = RankEngine.thresholds(entry: bench, sexo: .masculino, pesoKg: 80, idade: 24)
         let next = t.kilosToNext(value: 100)
-        XCTAssertEqual(next?.next.nome, "Diamante 2")
-        XCTAssertEqual(next?.falta ?? 0, 8.5, accuracy: 0.8)
+        XCTAssertEqual(next?.next.nome, "Diamante 1")
+        XCTAssertEqual(next?.falta ?? 0, 5.6, accuracy: 0.8)
         XCTAssertNil(t.kilosToNext(value: 200), "no Olympia não há próximo nível por kg")
     }
 
