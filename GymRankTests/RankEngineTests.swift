@@ -156,6 +156,11 @@ final class RankEngineTests: XCTestCase {
         XCTAssertEqual(RankEngine.position(forScore: 21.5).nome, "Olympia")
         XCTAssertTrue(RankEngine.position(forScore: 99).isOlympia)
         XCTAssertGreaterThan(RankEngine.aggregatePoints(forScore: 23), 1000)
+
+        let partes = 11.24
+        let calibrado = partes * RankEngine.calibracaoGeral
+        XCTAssertEqual(RankEngine.position(forScore: calibrado).nome, "Diamante 1")
+        XCTAssertEqual(Int((RankEngine.progress(forScore: calibrado) * 100).rounded()), 93)
     }
 
 

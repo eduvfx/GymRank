@@ -328,6 +328,10 @@ enum RankEngine {
         return scores.reduce(0, +) / Double(scores.count)
     }
 
+    /// Calibração do rank geral: a média das partes entra na escada com este factor,
+    /// para o rank geral não ficar sempre um nível abaixo do que a média mostra.
+    static let calibracaoGeral: Double = 1.15
+
     static func position(forScore score: Double) -> RankPosition {
         if score >= 21 { return RankPosition(rank: .olympia, division: 1) }
         return RankPosition.from(index: Int(floor(max(0, score))))

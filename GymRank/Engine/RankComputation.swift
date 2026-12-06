@@ -142,7 +142,8 @@ struct RankSummary {
             return BodyPartRank(part: part, score: RankEngine.averageScore(scores))
         }
 
-        let overall = RankEngine.averageScore(parts.compactMap { $0.score })
+        let bruto = RankEngine.averageScore(parts.compactMap { $0.score })
+        let overall = bruto.map { min(30, $0 * RankEngine.calibracaoGeral) }
         return RankSummary(profile: profile, exercises: ranks, muscles: muscles, parts: parts, overall: overall)
     }
 }
