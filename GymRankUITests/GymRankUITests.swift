@@ -34,7 +34,7 @@ final class GymRankUITests: XCTestCase {
                           "o assistente devia pedir a idade")
             guardar.tap()
         }
-        XCTAssertTrue(app.tabBars.buttons["Rotinas"].waitForExistence(timeout: 10),
+        XCTAssertTrue(app.tabBars.buttons["Workouts"].waitForExistence(timeout: 10),
                       "depois de guardar o perfil devia entrar no separador Rotinas")
         app.tabBars.buttons["Ranks"].tap()
     }
@@ -103,8 +103,8 @@ final class GymRankUITests: XCTestCase {
 
     func test05_RoutineWorkoutFlowWithRestTimerAndPhoto() {
         garantirPerfil()
-        app.tabBars.buttons["Rotinas"].tap()
-        XCTAssertTrue(app.navigationBars["Rotinas"].waitForExistence(timeout: 8))
+        app.tabBars.buttons["Workouts"].tap()
+        XCTAssertTrue(app.navigationBars["Workouts"].waitForExistence(timeout: 8))
 
         app.buttons["novaRotina"].tap()
         let nome = app.textFields["nomeRotina"]
