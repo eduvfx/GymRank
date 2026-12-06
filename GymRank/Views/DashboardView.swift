@@ -80,7 +80,7 @@ struct DashboardView: View {
                     .foregroundStyle(p.rank.color)
                     .contentTransition(.numericText())
             } else {
-                Text("sem registos")
+                Text(Textos.t("sem registos", "no records"))
                     .font(.system(size: 9))
                     .foregroundStyle(Color.gymMuted)
             }
@@ -119,7 +119,7 @@ struct DashboardView: View {
                                          ? summary.overallLP
                                          : Progresso.lp(progresso: summary.overallProgress))
                             if let p = summary.overallPosition {
-                                Text("Top \(RankEngine.percentilTexto(RankEngine.percentil(for: p, progress: summary.overallProgress)))% dos utilizadores")
+                                Text(Textos.t("Top ", "Top ") + "\(RankEngine.percentilTexto(RankEngine.percentil(for: p, progress: summary.overallProgress)))%" + Textos.t(" dos utilizadores", " of users"))
                                     .font(.system(size: 11, weight: .semibold))
                                     .foregroundStyle(Color.gymMuted)
                                     .accessibilityIdentifier("topPercentual")
@@ -130,12 +130,12 @@ struct DashboardView: View {
                                     .multilineTextAlignment(.center)
                                     .foregroundStyle(Color.gymMuted)
                             } else if summary.overallPosition?.isOlympia == true {
-                                Text("Estás no Olympia: os pontos continuam a subir sem tecto.")
+                                Text(Textos.t("Estás no Olympia: os pontos continuam a subir sem tecto.", "You are in Olympia: LP keeps climbing with no ceiling."))
                                     .font(.caption)
                                     .multilineTextAlignment(.center)
                                     .foregroundStyle(Color.gymMuted)
                             } else {
-                                Text("Regista um treino para começares a subir de rank")
+                                Text(Textos.t("Regista um treino para começares a subir de rank", "Log a workout to start climbing ranks"))
                                     .font(.caption)
                                     .multilineTextAlignment(.center)
                                     .foregroundStyle(Color.gymMuted)
@@ -146,19 +146,19 @@ struct DashboardView: View {
 
                     GymCard {
                         VStack(alignment: .leading, spacing: 8) {
-                            SectionTitle(text: "Corpo por rank")
+                            SectionTitle(text: Textos.t("Corpo por rank", "Body by rank"))
                             BodyGraph(musculos: summary.muscles)
                         }
                     }
 
                     GymCard {
                         VStack(alignment: .leading, spacing: 8) {
-                            SectionTitle(text: "Evolução do rank geral")
+                            SectionTitle(text: Textos.t("Evolução do rank geral", "Overall rank trend"))
                             GraficoEvolucao(pontos: Progresso.evolucao(profile: profile, sets: sets, exercises: exercises))
                         }
                     }
 
-                    SectionTitle(text: "Grupos musculares")
+                    SectionTitle(text: Textos.t("Grupos musculares", "Muscle groups"))
 
                     ForEach(summary.parts) { part in
                         VStack(spacing: 6) {
@@ -186,7 +186,7 @@ struct DashboardView: View {
                     NavigationLink {
                         CalculadoraRankView(profile: profile, exercises: exercises, preselect: nil)
                     } label: {
-                        Text("＋  Calculadora de rank")
+                        Text(Textos.t("＋  Calculadora de rank", "＋  Rank calculator"))
                             .font(.system(size: 16, weight: .bold))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 13)

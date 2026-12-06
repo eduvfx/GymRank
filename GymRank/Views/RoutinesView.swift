@@ -30,7 +30,7 @@ struct RoutinesView: View {
                     if rotinas.isEmpty {
                         GymCard {
                             VStack(alignment: .leading, spacing: 6) {
-                                SectionTitle(text: "Ainda sem rotinas")
+                                SectionTitle(text: Textos.t("Ainda sem rotinas", "No routines yet"))
                                 Text("Uma rotina é um conjunto de exercícios com séries e repetições-alvo. Cria a primeira e treina a partir dela.")
                                     .font(.caption).foregroundStyle(Color.gymMuted)
                             }
@@ -49,7 +49,7 @@ struct RoutinesView: View {
                 .padding(16)
             }
         }
-        .navigationTitle("Rotinas")
+        .navigationTitle(Textos.t("Rotinas", "Routines"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -152,7 +152,7 @@ struct RoutineEditorView: View {
                         escolhas.append(Escolha(nome: exercicio.nome, standardID: exercicio.standardID, parte: exercicio.parte))
                         escolherExercicio = false
                     }
-                    .navigationTitle("Exercícios")
+                    .navigationTitle(Textos.t("Exercícios", "Exercises"))
                     .navigationBarTitleDisplayMode(.inline)
                 }
             }
