@@ -69,7 +69,7 @@ struct MainTabView: View {
             NavigationStack {
                 DashboardView(profile: profile)
             }
-            .tabItem { Label(Textos.t("Ranks", "Ranks"), systemImage: "star.circle.fill") }
+            .tabItem { Label(Textos.t("Ranks", "Ranks"), systemImage: "star.fill") }
 
             NavigationStack {
                 CalculadoraRankView(profile: profile, exercises: exercises, preselect: nil)
