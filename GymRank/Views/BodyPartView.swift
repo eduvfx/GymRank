@@ -75,7 +75,7 @@ struct BodyPartView: View {
                     Text(posicaoMostrada?.nome ?? "Sem dados")
                         .font(.system(size: 24, weight: .heavy, design: .rounded))
                         .foregroundStyle(cor)
-                    Text(Progresso.lp(progresso: progressoMostrado).description + " LP")
+                    Text("\((muscle == nil ? rankDaParte?.lpMedio : rankDeMusculo?.lpMedio) ?? Progresso.lp(progresso: progressoMostrado)) LP")
                         .font(.system(size: 12, weight: .bold))
                         .foregroundStyle(cor.opacity(0.9))
                     Spacer()
@@ -93,7 +93,7 @@ struct BodyPartView: View {
 
     @ViewBuilder
     private var subtitulo: some View {
-        if let pontos = (muscle == nil ? rankDaParte?.lp : rankDeMusculo?.lp) {
+        if let pontos = (muscle == nil ? rankDaParte?.lpMedio : rankDeMusculo?.lpMedio) {
             Text("\(max(1, pontos)) LP")
                 .font(.system(size: 12, weight: .bold))
                 .foregroundStyle(posicaoMostrada?.rank.gradiente ?? LinearGradient(colors: [cor, cor], startPoint: .top, endPoint: .bottom))

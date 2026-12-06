@@ -42,6 +42,7 @@ struct ExerciseRank: Identifiable {
 struct MuscleRank: Identifiable {
     let muscle: Muscle
     let score: Double?
+    var lpMedio: Int? = nil
 
     var id: String { muscle.rawValue }
     var position: RankPosition? { score.map { RankEngine.position(forScore: $0) } }
@@ -61,6 +62,7 @@ struct MuscleRank: Identifiable {
 struct BodyPartRank: Identifiable {
     let part: BodyPart
     let score: Double?
+    var lpMedio: Int? = nil
 
     var id: String { part.rawValue }
     var position: RankPosition? { score.map { RankEngine.position(forScore: $0) } }
@@ -155,13 +157,19 @@ struct RankSummary {
         }
 
         let muscles = Muscle.allCases.map { musculo -> MuscleRank in
-            let scores = ranks.filter { $0.exercise.standard?.musculo == musculo }.map { $0.score }
-            return MuscleRank(muscle: musculo, score: RankEngine.averageScore(scores))
+            let meus = ranks.filter { $0.exercise.standard?.musculo == musculo }
+            var rank = MuscleRank(muscle: musculo, score: RankEngine.averageScore(meus.map { $0.score }))
+            let lps = meus.compactMap { $0.lp }
+            rank.lpMedio = lps.isEmpty ? nil : Int((Double(lps.reduce(0, +)) / Double(lps.count)).rounded())
+            return rank
         }
 
         let parts = BodyPart.allCases.map { part -> BodyPartRank in
-            let scores = muscles.filter { $0.muscle.grupo == part }.compactMap { $0.score }
-            return BodyPartRank(part: part, score: RankEngine.averageScore(scores))
+            let meus = muscles.filter { $0.muscle.grupo == part }
+            var rank = BodyPartRank(part: part, score: RankEngine.averageScore(meus.compactMap { $0.score }))
+            let lps = meus.compactMap { $0.lpMedio }
+            rank.lpMedio = lps.isEmpty ? nil : Int((Double(lps.reduce(0, +)) / Double(lps.count)).rounded())
+            return rank
         }
 
         let overall = RankEngine.averageScore(parts.compactMap { $0.score })
