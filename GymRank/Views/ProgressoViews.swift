@@ -50,6 +50,7 @@ struct CalendarioTreinos: View {
     let dias: Set<Date>
     var registos: [WorkoutSet] = []
     var nome: (String) -> String = { $0 }
+    var perfil: UserProfile? = nil
 
     @State private var mes = Calendar.current.startOfDay(for: Date())
     @State private var diaEscolhido: Date?
@@ -252,6 +253,16 @@ struct TreinoDoDia: View {
                                     Text(String(format: "%.1f kg × %d reps", registo.pesoKg, registo.reps))
                                         .font(.caption2)
                                         .foregroundStyle(Color.gymMuted)
+                                    if let id = registo.standardID,
+                                       let entry = StandardsData.porId(id),
+                                       let perfil {
+                                        let lim = RankEngine.thresholds(entry: entry, sexo: perfil.sexo,
+                                                                        pesoKg: perfil.pesoKg, idade: perfil.idade)
+                                        let pos = lim.position(forUMRM: registo.umRM)
+                                        Text(pos.nome)
+                                            .font(.system(size: 9, weight: .bold))
+                                            .foregroundStyle(pos.rank.color)
+                                    }
                                 }
                                 Spacer()
                             }
@@ -362,6 +373,9 @@ struct GraficoEvolucao: View {
                             .foregroundStyle(Color.gymAccent.opacity(0.16))
                         LineMark(x: .value("dia", ponto.data), y: .value("rank", ponto.pontuacao))
                             .interpolationMethod(.catmullRom)
+                            .foregroundStyle(Color.gymAccent)
+                        PointMark(x: .value("dia", ponto.data), y: .value("rank", ponto.pontuacao))
+                            .symbolSize(escolhido?.id == ponto.id ? 70 : 28)
                             .foregroundStyle(Color.gymAccent)
                     }
                 }
