@@ -119,43 +119,41 @@ struct RoutinesView: View {
     private func cartao(_ rotina: Routine) -> some View {
         let meus = itens.filter { $0.rotinaUID == rotina.uid }.sorted { $0.ordem < $1.ordem }
         let series = meus.reduce(0) { $0 + $1.seriesAlvo }
-        let primeiros = meus.prefix(3).map(\.exercicioNome)
-        return GymCard {
-            HStack(spacing: 10) {
-                VStack(alignment: .leading, spacing: 5) {
+        let imagens = meus.prefix(3).map(\.standardID)
+        return VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .top, spacing: 8) {
+                VStack(alignment: .leading, spacing: 4) {
                     Text(rotina.nome)
-                        .font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
-                    if primeiros.isEmpty {
-                        Text(Textos.t("sem exercícios", "no exercises"))
-                            .font(.caption).foregroundStyle(Color.gymMuted)
-                    } else {
-                        Text(primeiros.joined(separator: " · "))
-                            .font(.caption).foregroundStyle(Color.gymMuted).lineLimit(2)
-                        if meus.count > 3 {
-                            Text(Textos.t("+", "+") + "\(meus.count - 3) " + Textos.t("exercícios", "exercises"))
-                                .font(.caption2).foregroundStyle(Color.gymMuted)
-                        }
-                        Text("\(meus.count) " + Textos.t("exercícios · ", "exercises · ") + "\(series) " + Textos.t("séries", "sets"))
-                            .font(.caption2).foregroundStyle(Color.gymMuted)
-                    }
-                    if !rotina.notas.isEmpty {
-                        Text(rotina.notas).font(.caption2).foregroundStyle(Color.gymMuted).lineLimit(1)
+                        .font(.system(size: 20, weight: .bold))
+                        .foregroundStyle(.white)
+                    Text("\(meus.count) " + Textos.t("exercícios", "exercises") + " · \(series) " + Textos.t("séries", "sets"))
+                        .font(.system(size: 14))
+                        .foregroundStyle(Color.gymMuted)
+                }
+                Spacer(minLength: 4)
+                HStack(spacing: -14) {
+                    ForEach(Array(imagens.enumerated()), id: \.offset) { _, id in
+                        Image(ImagemExercicio.nome(id))
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: 46, height: 46)
+                            .clipShape(Circle())
+                            .overlay(Circle().stroke(Color.gymCard, lineWidth: 2))
                     }
                 }
-                Spacer()
-                Image(systemName: "chevron.right").foregroundStyle(Color.gymMuted)
             }
+            Text(Textos.t("COMEÇAR", "START") + "  ▶")
+                .font(.system(size: 16, weight: .black))
+                .tracking(1)
+                .foregroundStyle(Color(hex: "0B0E14"))
+                .frame(maxWidth: .infinity)
+                .frame(height: 50)
+                .background(RoundedRectangle(cornerRadius: 26).fill(Color.gymAccent))
         }
+        .padding(16)
+        .background(RoundedRectangle(cornerRadius: 18).fill(Color.gymCard))
     }
-
-    private func pontuacao(_ standardID: String) -> Double {
-        guard let perfil = profiles.first, let entry = StandardsData.porId(standardID) else { return 0 }
-        let lim = RankEngine.thresholds(entry: entry, sexo: perfil.sexo,
-                                        pesoKg: perfil.pesoKg, idade: perfil.idade)
-        guard let melhor = sets.filter({ $0.standardID == standardID }).map(\.umRM).max() else { return 0 }
-        let pos = lim.position(forUMRM: melhor)
-        return Double(pos.index)
-    }
+  }
 
     private func ordenar() {
         for rotina in rotinas {
