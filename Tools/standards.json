@@ -5855,8 +5855,8 @@
  },
  "cable-kickback": {
   "nome": "Cable Kickback",
-  "parte_corpo": "Arms",
-  "musculo": "triceps",
+  "parte_corpo": "Legs",
+  "musculo": "glutes",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 5,
@@ -6178,7 +6178,7 @@
  "zottman-curl": {
   "nome": "Zottman Curl",
   "parte_corpo": "Arms",
-  "musculo": "forearm",
+  "musculo": "biceps",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 4,
@@ -9717,29 +9717,6 @@
   "fonte": "strength-calculator.com",
   "imagem": "site:cable-hip-abduction"
  },
- "cable-overhead-ext": {
-  "nome": "Cable Overhead Ext",
-  "parte_corpo": "Arms",
-  "musculo": "triceps",
-  "unidade": "kg",
-  "limiares_homem": {
-   "beginner": 7.2,
-   "novice": 12.2,
-   "intermediate": 19.4,
-   "advanced": 28.8,
-   "elite": 39.6
-  },
-  "limiares_mulher": {
-   "beginner": 3.4,
-   "novice": 6.8,
-   "intermediate": 11.6,
-   "advanced": 19.0,
-   "elite": 25.2
-  },
-  "expoente_bw": 1.0,
-  "fonte": "strength-calculator.com",
-  "imagem": "site:cable-overhead-ext"
- },
  "cable-woodchop": {
   "nome": "Cable Woodchop",
   "parte_corpo": "Core",
@@ -9831,29 +9808,6 @@
   "expoente_bw": 1.0,
   "fonte": "strength-calculator.com",
   "imagem": "site:dumbbell-step-up"
- },
- "dumbbell-tricep-ext": {
-  "nome": "Dumbbell Tricep Ext",
-  "parte_corpo": "Arms",
-  "musculo": "triceps",
-  "unidade": "kg",
-  "limiares_homem": {
-   "beginner": 5.8,
-   "novice": 9.4,
-   "intermediate": 14.4,
-   "advanced": 21.6,
-   "elite": 28.8
-  },
-  "limiares_mulher": {
-   "beginner": 2.7,
-   "novice": 5.4,
-   "intermediate": 8.8,
-   "advanced": 13.6,
-   "elite": 18.4
-  },
-  "expoente_bw": 1.0,
-  "fonte": "strength-calculator.com",
-  "imagem": "site:dumbbell-tricep-ext"
  },
  "glute-ham-raise": {
   "nome": "Glute Ham Raise",
