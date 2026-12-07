@@ -7488,8 +7488,8 @@
  },
  "push-jerk": {
   "nome": "Push Jerk",
-  "parte_corpo": "Shoulders",
-  "musculo": "front_delt",
+  "parte_corpo": "Legs",
+  "musculo": "quads",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 45,
@@ -7511,8 +7511,8 @@
  },
  "split-jerk": {
   "nome": "Split Jerk",
-  "parte_corpo": "Shoulders",
-  "musculo": "front_delt",
+  "parte_corpo": "Legs",
+  "musculo": "quads",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 48,
@@ -9489,8 +9489,8 @@
  },
  "dumbbell-thruster": {
   "nome": "Dumbbell Thruster",
-  "parte_corpo": "Shoulders",
-  "musculo": "front_delt",
+  "parte_corpo": "Legs",
+  "musculo": "quads",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 5,
