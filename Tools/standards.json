@@ -10511,8 +10511,8 @@
  },
  "trap-bar-deadlift": {
   "nome": "Trap Bar Deadlift",
-  "parte_corpo": "Back",
-  "musculo": "traps",
+  "parte_corpo": "Legs",
+  "musculo": "quads",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 75.6,
