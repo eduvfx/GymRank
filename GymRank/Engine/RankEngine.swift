@@ -22,7 +22,7 @@ enum Sex: String, Codable, CaseIterable, Identifiable {
 }
 
 enum BodyPart: String, Codable, CaseIterable, Identifiable {
-    case chest, back, shoulders, arms, legs, core
+    case chest, back, shoulders, arms, legs, core, outros
 
     var id: String { rawValue }
 
@@ -34,6 +34,7 @@ enum BodyPart: String, Codable, CaseIterable, Identifiable {
         case .arms: return Textos.t("Braços", "Arms")
         case .legs: return Textos.t("Pernas", "Legs")
         case .core: return Textos.t("Abdominais", "Core")
+        case .outros: return Textos.t("Outros", "Other")
         }
     }
 }

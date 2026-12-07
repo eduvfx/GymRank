@@ -164,7 +164,7 @@ struct RankSummary {
             return rank
         }
 
-        let parts = BodyPart.allCases.map { part -> BodyPartRank in
+        let parts = BodyPart.allCases.filter { $0 != .outros }.map { part -> BodyPartRank in
             let meus = muscles.filter { $0.muscle.grupo == part }
             var rank = BodyPartRank(part: part, score: RankEngine.averageScore(meus.compactMap { $0.score }))
             let lps = meus.compactMap { $0.lpMedio }

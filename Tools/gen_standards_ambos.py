@@ -15,11 +15,11 @@ KOTLIN = os.path.expanduser(
     "~/AndroidStudioProjects/GymRankAndroid/app/src/main/java/pt/ipleiria/gymrank/engine/StandardsData.kt"
 )
 
-ORDEM = ["Chest", "Back", "Shoulders", "Arms", "Legs", "Core"]
+ORDEM = ["Chest", "Back", "Shoulders", "Arms", "Legs", "Core", "Outros"]
 PARTE_SWIFT = {"Chest": "chest", "Back": "back", "Shoulders": "shoulders",
-               "Arms": "arms", "Legs": "legs", "Core": "core"}
+               "Arms": "arms", "Legs": "legs", "Core": "core", "Outros": "outros"}
 PARTE_KOTLIN = {"Chest": "CHEST", "Back": "BACK", "Shoulders": "SHOULDERS",
-                "Arms": "ARMS", "Legs": "LEGS", "Core": "CORE"}
+                "Arms": "ARMS", "Legs": "LEGS", "Core": "CORE", "Outros": "OUTROS"}
 
 
 def fmt(v):

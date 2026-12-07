@@ -233,9 +233,6 @@ enum StandardsData {
         StandardEntry(id: "behind-the-neck-press", nome: "Behind The Neck Press", parte: .shoulders, musculo: .frontDelt, fracao: 0, exp: 0.224,
                       male: [27, 43, 63, 87, 113],
                       female: [14, 23, 35, 49, 65]),
-        StandardEntry(id: "cable-external-rotation", nome: "Cable External Rotation", parte: .shoulders, musculo: .rearDelt, fracao: 0, exp: 0.219,
-                      male: [1, 7, 21, 43, 71],
-                      female: [2, 7, 15, 27, 41]),
         StandardEntry(id: "cable-lateral-raise", nome: "Cable Lateral Raise", parte: .shoulders, musculo: .sideDelt, fracao: 0, exp: 0.219,
                       male: [3, 8, 15, 26, 39],
                       female: [2, 6, 11, 18, 26]),
@@ -251,9 +248,6 @@ enum StandardsData {
         StandardEntry(id: "dumbbell-clean-and-press", nome: "Dumbbell Clean And Press", parte: .shoulders, musculo: .frontDelt, fracao: 0, exp: 0.224,
                       male: [9, 18, 31, 46, 65],
                       female: [7, 11, 18, 25, 34]),
-        StandardEntry(id: "dumbbell-external-rotation", nome: "Dumbbell External Rotation", parte: .shoulders, musculo: .rearDelt, fracao: 0, exp: 0.219,
-                      male: [2, 7, 17, 32, 51],
-                      female: [2, 5, 12, 20, 31]),
         StandardEntry(id: "dumbbell-face-pull", nome: "Dumbbell Face Pull", parte: .shoulders, musculo: .rearDelt, fracao: 0, exp: 0.219,
                       male: [4, 11, 21, 36, 53],
                       female: [3, 7, 13, 21, 31]),
@@ -800,6 +794,12 @@ enum StandardsData {
         StandardEntry(id: "russian-twist", nome: "Russian Twist", parte: .core, musculo: .obliques, fracao: 0, exp: 0.198,
                       male: [4, 8, 13, 19, 25],
                       female: [2, 4, 7, 11, 15]),
+        StandardEntry(id: "cable-external-rotation", nome: "Cable External Rotation", parte: .outros, musculo: .outros, fracao: 0, exp: 0.219,
+                      male: [1, 7, 21, 43, 71],
+                      female: [2, 7, 15, 27, 41]),
+        StandardEntry(id: "dumbbell-external-rotation", nome: "Dumbbell External Rotation", parte: .outros, musculo: .outros, fracao: 0, exp: 0.219,
+                      male: [2, 7, 17, 32, 51],
+                      female: [2, 5, 12, 20, 31]),
     ]
 
     static func porId(_ id: String) -> StandardEntry? { all.first { $0.id == id } }

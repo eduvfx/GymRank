@@ -190,7 +190,7 @@ struct FiltroMusculos: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 7) {
                 chip("Todos", ativo: parte == nil) { parte = nil }
-                ForEach(BodyPart.allCases, id: \.self) { item in
+                ForEach(BodyPart.allCases.filter { $0 != .outros }, id: \.self) { item in
                     chip(item.nome, ativo: parte == item) { parte = item }
                 }
             }

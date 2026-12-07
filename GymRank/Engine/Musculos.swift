@@ -7,6 +7,7 @@ enum Muscle: String, Codable, CaseIterable, Identifiable, Hashable {
     case biceps, triceps, forearm
     case abs, obliques
     case quads, hamstrings, adductors, abductors, calves, glutes
+    case outros
 
     var id: String { rawValue }
 
@@ -32,6 +33,7 @@ enum Muscle: String, Codable, CaseIterable, Identifiable, Hashable {
         case .abductors: return Textos.t("Abdutores", "Abductors")
         case .calves: return Textos.t("Gémeos", "Calves")
         case .glutes: return Textos.t("Glúteos", "Glutes")
+        case .outros: return Textos.t("Outros", "Other")
         }
     }
 
@@ -42,6 +44,7 @@ enum Muscle: String, Codable, CaseIterable, Identifiable, Hashable {
         case .rearDelt, .frontDelt, .sideDelt: return .shoulders
         case .biceps, .triceps, .forearm: return .arms
         case .abs, .obliques: return .core
+        case .outros: return .outros
         default: return .legs
         }
     }
