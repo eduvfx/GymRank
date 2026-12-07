@@ -153,7 +153,6 @@ struct RoutinesView: View {
         .padding(16)
         .background(RoundedRectangle(cornerRadius: 18).fill(Color.gymCard))
     }
-  }
 
     private func ordenar() {
         for rotina in rotinas {
