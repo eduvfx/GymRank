@@ -123,6 +123,10 @@ final class GymRankUITests: XCTestCase {
         XCTAssertTrue(bench.waitForExistence(timeout: 8), "nao abriu a lista de exercicios")
         bench.tap()
 
+        let concluir = app.buttons["Concluir"]
+        XCTAssertTrue(concluir.waitForExistence(timeout: 6), "nao encontrei o Concluir do seletor")
+        concluir.tap()
+
         XCTAssertTrue(app.staticTexts["Bench Press"].waitForExistence(timeout: 6),
                       "o exercicio nao entrou na rotina")
 
