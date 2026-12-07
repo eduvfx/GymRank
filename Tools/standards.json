@@ -4802,8 +4802,8 @@
  },
  "chin-ups": {
   "nome": "Chin Up",
-  "parte_corpo": "Arms",
-  "musculo": "biceps",
+  "parte_corpo": "Back",
+  "musculo": "lats",
   "unidade": "kg",
   "fracao_corporal": 1.0,
   "limiares_homem": {
@@ -8038,29 +8038,6 @@
   "fonte": "strengthlevel.com",
   "imagem": "site:clean-and-press"
  },
- "cable-bicep-curl": {
-  "nome": "Cable Bicep Curl",
-  "parte_corpo": "Arms",
-  "musculo": "biceps",
-  "unidade": "kg",
-  "limiares_homem": {
-   "beginner": 17,
-   "novice": 31,
-   "intermediate": 49,
-   "advanced": 71,
-   "elite": 97
-  },
-  "limiares_mulher": {
-   "beginner": 8,
-   "novice": 15,
-   "intermediate": 25,
-   "advanced": 38,
-   "elite": 53
-  },
-  "expoente_bw": 0.202,
-  "fonte": "strengthlevel.com",
-  "imagem": "site:cable-bicep-curl"
- },
  "vertical-leg-press": {
   "nome": "Vertical Leg Press",
   "parte_corpo": "Legs",
@@ -8156,7 +8133,7 @@
  "reverse-barbell-curl": {
   "nome": "Reverse Barbell Curl",
   "parte_corpo": "Arms",
-  "musculo": "biceps",
+  "musculo": "forearm",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 13,
