@@ -154,6 +154,15 @@ struct RoutinesView: View {
         .background(RoundedRectangle(cornerRadius: 18).fill(Color.gymCard))
     }
 
+    private func pontuacao(_ standardID: String) -> Double {
+        guard let perfil = profiles.first, let entry = StandardsData.porId(standardID) else { return 0 }
+        let lim = RankEngine.thresholds(entry: entry, sexo: perfil.sexo,
+                                        pesoKg: perfil.pesoKg, idade: perfil.idade)
+        guard let melhor = sets.filter({ $0.standardID == standardID }).map(\.umRM).max() else { return 0 }
+        let pos = lim.position(forUMRM: melhor)
+        return Double(pos.index)
+    }
+
     private func ordenar() {
         for rotina in rotinas {
             let meus = itens.filter { $0.rotinaUID == rotina.uid }
