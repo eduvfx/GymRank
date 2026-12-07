@@ -14,6 +14,8 @@ struct Escolha: Identifiable, Hashable {
     let nome: String
     let standardID: String
     let parte: BodyPart
+    var series: Int = 3
+    var reps: Int = 8
 }
 
 struct RoutinesView: View {
@@ -229,24 +231,39 @@ struct RoutineEditorView: View {
                 }
 
                 Section("Séries e repetições-alvo") {
-                    Stepper("Séries: \(series)", value: $series, in: 1...8)
-                    Stepper("Repetições: \(reps)", value: $reps, in: 1...30)
+                    Stepper(Textos.t("Séries: ", "Sets: ") + "\(series)", value: $series, in: 1...10)
+                    Stepper(Textos.t("Repetições: ", "Reps: ") + "\(reps)", value: $reps, in: 1...30)
                     LabeledContent("Descanso", value: SessionEngine.formato(descanso))
                 }
 
                 Section("Exercícios (\(escolhas.count))") {
                     ForEach(escolhas) { escolha in
-                        HStack(spacing: 12) {
-                            Image(ImagemExercicio.nome(escolha.standardID))
-                                .resizable()
-                                .scaledToFill()
-                                .frame(width: 52, height: 52)
-                                .clipShape(RoundedRectangle(cornerRadius: 10))
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(escolha.nome).font(.system(size: 14, weight: .semibold))
-                                Text(escolha.parte.nome).font(.caption2).foregroundStyle(.secondary)
+                        VStack(alignment: .leading, spacing: 8) {
+                            HStack(spacing: 12) {
+                                Image(ImagemExercicio.nome(escolha.standardID))
+                                    .resizable()
+                                    .scaledToFill()
+                                    .frame(width: 48, height: 48)
+                                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(escolha.nome).font(.system(size: 14, weight: .semibold))
+                                    Text(escolha.parte.nome).font(.caption2).foregroundStyle(.secondary)
+                                }
+                                Spacer()
                             }
-                            Spacer()
+                            HStack(spacing: 14) {
+                                contador(Textos.t("Séries", "Sets"), valor: escolha.series, minimo: 1, maximo: 10) { novo in
+                                    if let indice = escolhas.firstIndex(where: { $0.id == escolha.id }) {
+                                        escolhas[indice].series = novo
+                                    }
+                                }
+                                contador("Reps", valor: escolha.reps, minimo: 1, maximo: 30) { novo in
+                                    if let indice = escolhas.firstIndex(where: { $0.id == escolha.id }) {
+                                        escolhas[indice].reps = novo
+                                    }
+                                }
+                                Spacer()
+                            }
                         }
                     }
                     .onDelete { indices in escolhas.remove(atOffsets: indices) }
@@ -292,7 +309,8 @@ struct RoutineEditorView: View {
         nome = rotina.nome
         notas = rotina.notas
         let meus = todosItens.filter { $0.rotinaUID == rotina.uid }
-        escolhas = meus.map { Escolha(nome: $0.exercicioNome, standardID: $0.standardID, parte: $0.parte) }
+        escolhas = meus.map { Escolha(nome: $0.exercicioNome, standardID: $0.standardID, parte: $0.parte,
+                                      series: $0.seriesAlvo, reps: $0.repsAlvo) }
         if let primeiro = meus.first {
             series = primeiro.seriesAlvo
             reps = primeiro.repsAlvo
@@ -313,7 +331,7 @@ struct RoutineEditorView: View {
         for (indice, escolha) in escolhas.enumerated() {
             let item = RoutineItem(rotinaUID: alvo.uid, standardID: escolha.standardID,
                                    exercicioNome: escolha.nome, parte: escolha.parte,
-                                   ordem: indice, seriesAlvo: series, repsAlvo: reps)
+                                   ordem: indice, seriesAlvo: escolha.series, repsAlvo: escolha.reps)
             context.insert(item)
         }
         try? context.save()
@@ -420,3 +438,25 @@ struct ExercicioPickerList: View {
         }
     }
 }
+
+    private func contador(_ rotulo: String, valor: Int, minimo: Int, maximo: Int, mudar: @escaping (Int) -> Void) -> some View {
+        HStack(spacing: 6) {
+            Text(rotulo)
+                .font(.system(size: 10))
+                .foregroundStyle(Color.gymMuted)
+            Button { mudar(max(minimo, valor - 1)) } label: {
+                Text("−").font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(valor > minimo ? Color.gymAccent : Color.gymMuted)
+            }
+            .buttonStyle(.plain)
+            Text("\(valor)").font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
+            Button { mudar(min(maximo, valor + 1)) } label: {
+                Text("+").font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(valor < maximo ? Color.gymAccent : Color.gymMuted)
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .background(RoundedRectangle(cornerRadius: 9).fill(Color(hex: "0F1420")))
+    }
