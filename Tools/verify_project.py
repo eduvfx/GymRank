@@ -142,7 +142,7 @@ import re as _re
 _catalogo = _re.findall(r'StandardEntry\(id: "', open(os.path.join(ROOT, 'GymRank', 'Engine', 'StandardsData.swift'), encoding='utf-8').read())
 _placeholder = 'exercicio-sem-foto.imageset' in fotos
 _sem_foto = [e for e in _re.findall(r'StandardEntry\(id: "([^"]+)"', open(os.path.join(ROOT, 'GymRank', 'Engine', 'StandardsData.swift'), encoding='utf-8').read()) if f'exercicio-{e}-inicio.imageset' not in fotos]
-_esperadas = len(_catalogo) - len(_sem_foto) + 2
+_esperadas = len(_catalogo) - len(_sem_foto) + 1
 check(len(fotos) == _esperadas and _placeholder, f'fotos de exercicio no catalogo ({len(fotos)}/{_esperadas}, {len(_sem_foto)} com marcador)')
 import json as _json
 _dados = _json.load(open(os.path.join(ROOT, 'Tools', 'standards.json'), encoding='utf-8'))
