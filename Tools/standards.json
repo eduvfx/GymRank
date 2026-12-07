@@ -952,7 +952,7 @@
  },
  "deadlift": {
   "nome": "Deadlift",
-  "parte_corpo": "Back",
+  "parte_corpo": "Legs",
   "unidade": "kg",
   "media_homem": 154,
   "media_mulher": 91,
@@ -1129,7 +1129,7 @@
   "tipo": "carga",
   "tem_limiares_kg": true,
   "limiares_mulher_estimado": false,
-  "musculo": "lower_back"
+  "musculo": "glutes"
  },
  "bent-over-row": {
   "nome": "Bent Over Row",
@@ -5280,8 +5280,8 @@
  },
  "hex-bar-deadlift": {
   "nome": "Hex Bar Deadlift",
-  "parte_corpo": "Back",
-  "musculo": "lower_back",
+  "parte_corpo": "Legs",
+  "musculo": "quads",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 91,
@@ -6338,8 +6338,8 @@
  },
  "deficit-deadlift": {
   "nome": "Deficit Deadlift",
-  "parte_corpo": "Back",
-  "musculo": "lower_back",
+  "parte_corpo": "Legs",
+  "musculo": "glutes",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 90,
@@ -6611,29 +6611,6 @@
   "expoente_bw": 0.219,
   "fonte": "strengthlevel.com",
   "imagem": "repdb:machine-reverse-fly"
- },
- "rear-delt-fly": {
-  "nome": "Rear Delt Fly",
-  "parte_corpo": "Shoulders",
-  "musculo": "rear_delt",
-  "unidade": "kg",
-  "limiares_homem": {
-   "beginner": 3,
-   "novice": 8,
-   "intermediate": 17,
-   "advanced": 28,
-   "elite": 42
-  },
-  "limiares_mulher": {
-   "beginner": 3,
-   "novice": 6,
-   "intermediate": 10,
-   "advanced": 15,
-   "elite": 22
-  },
-  "expoente_bw": 0.219,
-  "fonte": "strengthlevel.com",
-  "imagem": "repdb:rear-delt-fly"
  },
  "cheat-curl": {
   "nome": "Cheat Curl",
@@ -7350,8 +7327,8 @@
  },
  "dumbbell-deadlift": {
   "nome": "Dumbbell Deadlift",
-  "parte_corpo": "Back",
-  "musculo": "lower_back",
+  "parte_corpo": "Legs",
+  "musculo": "glutes",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 13,
@@ -8362,8 +8339,8 @@
  },
  "snatch-deadlift": {
   "nome": "Snatch Deadlift",
-  "parte_corpo": "Back",
-  "musculo": "lower_back",
+  "parte_corpo": "Legs",
+  "musculo": "glutes",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 67,
@@ -8500,8 +8477,8 @@
  },
  "pause-deadlift": {
   "nome": "Pause Deadlift",
-  "parte_corpo": "Back",
-  "musculo": "lower_back",
+  "parte_corpo": "Legs",
+  "musculo": "glutes",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 96,
@@ -8569,8 +8546,8 @@
  },
  "jefferson-deadlift": {
   "nome": "Jefferson Deadlift",
-  "parte_corpo": "Back",
-  "musculo": "lower_back",
+  "parte_corpo": "Legs",
+  "musculo": "quads",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 68,
@@ -8937,8 +8914,8 @@
  },
  "behind-the-back-deadlift": {
   "nome": "Behind The Back Deadlift",
-  "parte_corpo": "Back",
-  "musculo": "lower_back",
+  "parte_corpo": "Legs",
+  "musculo": "quads",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 69,
@@ -9121,8 +9098,8 @@
  },
  "zercher-deadlift": {
   "nome": "Zercher Deadlift",
-  "parte_corpo": "Back",
-  "musculo": "lower_back",
+  "parte_corpo": "Legs",
+  "musculo": "quads",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 58,
@@ -10176,29 +10153,6 @@
   "expoente_bw": 1.0,
   "fonte": "strength-calculator.com",
   "imagem": "site:tempo-squat"
- },
- "trap-bar-deadlift": {
-  "nome": "Trap Bar Deadlift",
-  "parte_corpo": "Legs",
-  "musculo": "quads",
-  "unidade": "kg",
-  "limiares_homem": {
-   "beginner": 75.6,
-   "novice": 93.6,
-   "intermediate": 129.6,
-   "advanced": 169.2,
-   "elite": 219.6
-  },
-  "limiares_mulher": {
-   "beginner": 37.4,
-   "novice": 54.4,
-   "intermediate": 88.4,
-   "advanced": 122.4,
-   "elite": 156.4
-  },
-  "expoente_bw": 1.0,
-  "fonte": "strength-calculator.com",
-  "imagem": "site:trap-bar-deadlift"
  },
  "high-cable-curl": {
   "nome": "High Cable Curl",
