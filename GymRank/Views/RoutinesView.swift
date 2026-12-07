@@ -195,6 +195,13 @@ struct RoutineEditorView: View {
     @Query private var todasRotinas: [Routine]
     @Query(sort: \RoutineItem.ordem) private var todosItens: [RoutineItem]
     @Query private var profiles: [UserProfile]
+    @Query private var series: [WorkoutSet]
+    @Query private var catalogo: [Exercise]
+
+    private var resumo: RankSummary? {
+        guard let perfil = profiles.first else { return nil }
+        return RankSummary.compute(profile: perfil, sets: series, exercises: catalogo)
+    }
 
     @State private var nome = ""
     @State private var notas = ""
@@ -264,7 +271,8 @@ struct RoutineEditorView: View {
                             escolhas.append(Escolha(nome: exercicio.nome, standardID: exercicio.standardID, parte: exercicio.parte))
                         }
                     },
-                    onConcluir: { escolherExercicio = false }
+                    onConcluir: { escolherExercicio = false },
+                    resumo: resumo
                 )
             }
             .onAppear(perform: carregar)
@@ -313,6 +321,7 @@ struct ExercicioPickerList: View {
     let escolhidos: [String]
     let onAlternar: (Exercise) -> Void
     let onConcluir: () -> Void
+    var resumo: RankSummary? = nil
 
     @Query(sort: \Exercise.nome) private var exercicios: [Exercise]
     @State private var busca = ""
@@ -374,6 +383,14 @@ struct ExercicioPickerList: View {
                                     }
                                 }
                                 Spacer()
+                                if let item = resumo?.rank(for: ex.standardID) {
+                                    HStack(spacing: 5) {
+                                        RankBadge(position: item.position, compact: true)
+                                        Text("\(Progresso.lp(progresso: item.progress)) LP")
+                                            .font(.system(size: 9, weight: .bold, design: .rounded))
+                                            .foregroundStyle(item.position.rank.estilo)
+                                    }
+                                }
                                 if escolhidos.contains(ex.standardID) {
                                     Image(systemName: "checkmark").foregroundStyle(Color.gymAccent)
                                 }
