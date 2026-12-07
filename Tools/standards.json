@@ -8625,8 +8625,8 @@
  },
  "close-grip-dumbbell-bench-press": {
   "nome": "Close Grip Dumbbell Bench Press",
-  "parte_corpo": "Chest",
-  "musculo": "lower_chest",
+  "parte_corpo": "Arms",
+  "musculo": "triceps",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 11,
@@ -9430,8 +9430,8 @@
  },
  "close-grip-incline-bench-press": {
   "nome": "Close Grip Incline Bench Press",
-  "parte_corpo": "Chest",
-  "musculo": "upper_chest",
+  "parte_corpo": "Arms",
+  "musculo": "triceps",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 43,
@@ -10281,8 +10281,8 @@
  },
  "pallof-press": {
   "nome": "Pallof Press",
-  "parte_corpo": "Chest",
-  "musculo": "lower_chest",
+  "parte_corpo": "Core",
+  "musculo": "obliques",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 7.2,
@@ -10442,8 +10442,8 @@
  },
  "sots-press": {
   "nome": "Sots Press",
-  "parte_corpo": "Chest",
-  "musculo": "lower_chest",
+  "parte_corpo": "Shoulders",
+  "musculo": "front_delt",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 13.0,
