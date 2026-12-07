@@ -236,12 +236,12 @@ struct RoutineEditorView: View {
 
                 Section("Exercícios (\(escolhas.count))") {
                     ForEach(escolhas) { escolha in
-                        HStack(spacing: 10) {
+                        HStack(spacing: 12) {
                             Image(ImagemExercicio.nome(escolha.standardID))
                                 .resizable()
-                                .scaledToFit()
-                                .frame(width: 46, height: 46)
-                                .background(RoundedRectangle(cornerRadius: 8).fill(Color.gymCard2))
+                                .scaledToFill()
+                                .frame(width: 52, height: 52)
+                                .clipShape(RoundedRectangle(cornerRadius: 10))
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(escolha.nome).font(.system(size: 14, weight: .semibold))
                                 Text(escolha.parte.nome).font(.caption2).foregroundStyle(.secondary)
