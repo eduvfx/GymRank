@@ -36,8 +36,10 @@ struct RoutineDetailView: View {
     @Query(sort: \RoutineItem.ordem) private var todosItens: [RoutineItem]
     @Query private var profiles: [UserProfile]
     @Query(sort: \WorkoutSet.data) private var todasSeries: [WorkoutSet]
+    @Environment(\.dismiss) private var dismiss
     @State private var sessaoAtiva: TrainingSession?
     @State private var editar = false
+    @State private var confirmarApagar = false
 
     private var itens: [RoutineItem] { todosItens.filter { $0.rotinaUID == rotina.uid } }
     private var descanso: Int { profiles.first?.descansoSegundos ?? 90 }
@@ -152,6 +154,9 @@ struct RoutineDetailView: View {
                     Button { editar = true } label: {
                         Label(Textos.t("Editar", "Edit"), systemImage: "pencil")
                     }
+                    Button(role: .destructive) { confirmarApagar = true } label: {
+                        Label(Textos.t("Apagar", "Delete"), systemImage: "trash")
+                    }
                 } label: {
                     Image(systemName: "ellipsis")
                 }
@@ -162,6 +167,21 @@ struct RoutineDetailView: View {
         .fullScreenCover(item: $sessaoAtiva) { sessao in
             ActiveWorkoutView(sessao: sessao)
         }
+        .confirmationDialog(
+            Textos.t("Apagar este workout?", "Delete this workout?"),
+            isPresented: $confirmarApagar,
+            titleVisibility: .visible
+        ) {
+            Button(Textos.t("Apagar workout", "Delete workout"), role: .destructive) { apagar() }
+            Button(Textos.t("Cancelar", "Cancel"), role: .cancel) {}
+        }
+    }
+
+    private func apagar() {
+        for item in itens { context.delete(item) }
+        context.delete(rotina)
+        try? context.save()
+        dismiss()
     }
 
     private func campo(_ texto: String) -> some View {
