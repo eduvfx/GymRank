@@ -307,16 +307,22 @@ struct CatalogoTreinoSheet: View {
         _series = Query(filter: #Predicate<SerieSessao> { $0.sessaoUID == uid })
     }
 
+    @State private var adicionados: [String] = []
+
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
                 botaoFoto
-                ExercicioPickerList { exercicio in
-                    adicionar(nome: exercicio.nome,
-                              standardID: exercicio.standardID,
-                              parte: exercicio.parte)
-                    dismiss()
-                }
+                ExercicioPickerList(
+                    escolhidos: adicionados,
+                    onAlternar: { exercicio in
+                        adicionar(nome: exercicio.nome,
+                                  standardID: exercicio.standardID,
+                                  parte: exercicio.parte)
+                        adicionados.append(exercicio.standardID)
+                    },
+                    onConcluir: { dismiss() }
+                )
             }
             .navigationTitle("Acrescentar exercício")
             .navigationBarTitleDisplayMode(.inline)
