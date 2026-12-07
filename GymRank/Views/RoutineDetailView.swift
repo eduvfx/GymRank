@@ -124,32 +124,40 @@ struct RoutineDetailView: View {
                         }
                     }
 
-                    Button { comecar() } label: {
-                        Text(Textos.t("COMEÇAR TREINO", "START ROUTINE") + "  ▶")
-                            .font(.system(size: 16, weight: .black))
-                            .tracking(1)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 52)
-                            .background(RoundedRectangle(cornerRadius: 26).fill(Color.gymAccent))
-                            .foregroundStyle(Color(hex: "0B0E14"))
-                    }
-                    .disabled(itens.isEmpty)
-                    .accessibilityIdentifier("comecarTreino")
-
-                    Button { editar = true } label: {
-                        Text(Textos.t("Editar workout", "Edit workout"))
-                            .font(.system(size: 14, weight: .semibold))
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 11)
-                            .background(RoundedRectangle(cornerRadius: 12).fill(Color.gymCard))
-                            .foregroundStyle(.white)
-                    }
                 }
                 .padding(16)
             }
         }
+        .safeAreaInset(edge: .bottom) {
+            Button { comecar() } label: {
+                Text(Textos.t("COMEÇAR TREINO", "START ROUTINE") + "  ▶")
+                    .font(.system(size: 16, weight: .black))
+                    .tracking(1)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 52)
+                    .background(RoundedRectangle(cornerRadius: 26).fill(Color.gymAccent))
+                    .foregroundStyle(Color(hex: "0B0E14"))
+            }
+            .disabled(itens.isEmpty)
+            .accessibilityIdentifier("comecarTreino")
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .background(Color.gymBackground)
+        }
         .navigationTitle(Textos.t("Rotina", "Routine"))
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    Button { editar = true } label: {
+                        Label(Textos.t("Editar", "Edit"), systemImage: "pencil")
+                    }
+                } label: {
+                    Image(systemName: "ellipsis")
+                }
+                .accessibilityIdentifier("menuDetalheRotina")
+            }
+        }
         .sheet(isPresented: $editar) { RoutineEditorView(rotina: rotina) }
         .fullScreenCover(item: $sessaoAtiva) { sessao in
             ActiveWorkoutView(sessao: sessao)
