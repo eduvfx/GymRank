@@ -6063,7 +6063,7 @@
  "reverse-lunge": {
   "nome": "Reverse Lunge",
   "parte_corpo": "Legs",
-  "musculo": "glutes",
+  "musculo": "quads",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 7,
@@ -7397,7 +7397,7 @@
  "hang-clean": {
   "nome": "Hang Clean",
   "parte_corpo": "Legs",
-  "musculo": "quads",
+  "musculo": "glutes",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 47,
@@ -7420,7 +7420,7 @@
  "hang-power-clean": {
   "nome": "Hang Power Clean",
   "parte_corpo": "Legs",
-  "musculo": "quads",
+  "musculo": "glutes",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 46,
@@ -7443,7 +7443,7 @@
  "hang-snatch": {
   "nome": "Hang Snatch",
   "parte_corpo": "Legs",
-  "musculo": "quads",
+  "musculo": "glutes",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 33,
@@ -7465,8 +7465,8 @@
  },
  "muscle-snatch": {
   "nome": "Muscle Snatch",
-  "parte_corpo": "Legs",
-  "musculo": "quads",
+  "parte_corpo": "Shoulders",
+  "musculo": "side_delt",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 31,
@@ -7811,7 +7811,7 @@
  "power-clean": {
   "nome": "Power Clean",
   "parte_corpo": "Legs",
-  "musculo": "quads",
+  "musculo": "glutes",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 46,
@@ -8179,7 +8179,7 @@
  "power-snatch": {
   "nome": "Power Snatch",
   "parte_corpo": "Legs",
-  "musculo": "quads",
+  "musculo": "glutes",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 33,
@@ -8915,7 +8915,7 @@
  "clean-pull": {
   "nome": "Clean Pull",
   "parte_corpo": "Legs",
-  "musculo": "quads",
+  "musculo": "glutes",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 48,
@@ -9122,7 +9122,7 @@
  "snatch-pull": {
   "nome": "Snatch Pull",
   "parte_corpo": "Legs",
-  "musculo": "quads",
+  "musculo": "glutes",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 43,
@@ -9559,7 +9559,7 @@
  "dumbbell-hang-clean": {
   "nome": "Dumbbell Hang Clean",
   "parte_corpo": "Legs",
-  "musculo": "quads",
+  "musculo": "glutes",
   "unidade": "kg",
   "limiares_homem": {
    "beginner": 9,
@@ -9716,29 +9716,6 @@
   "expoente_bw": 1.0,
   "fonte": "strength-calculator.com",
   "imagem": "site:cable-hip-abduction"
- },
- "cable-woodchop": {
-  "nome": "Cable Woodchop",
-  "parte_corpo": "Core",
-  "musculo": "abs",
-  "unidade": "kg",
-  "limiares_homem": {
-   "beginner": 7.2,
-   "novice": 12.2,
-   "intermediate": 19.4,
-   "advanced": 28.8,
-   "elite": 39.6
-  },
-  "limiares_mulher": {
-   "beginner": 3.4,
-   "novice": 6.8,
-   "intermediate": 11.6,
-   "advanced": 18.4,
-   "elite": 25.2
-  },
-  "expoente_bw": 1.0,
-  "fonte": "strength-calculator.com",
-  "imagem": "site:cable-woodchop"
  },
  "dumbbell-pullover-incline": {
   "nome": "Dumbbell Pullover Incline",
