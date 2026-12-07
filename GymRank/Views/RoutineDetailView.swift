@@ -8,65 +8,136 @@
 import SwiftUI
 import SwiftData
 
+struct CorpoDoWorkout: View {
+    let musculos: [Muscle]
+
+    var body: some View {
+        ZStack {
+            Image("corpo2-base")
+                .resizable()
+                .scaledToFit()
+            ForEach(musculos, id: \.self) { musculo in
+                Image("corpo2-\(musculo.rawValue)")
+                    .renderingMode(.template)
+                    .resizable()
+                    .scaledToFit()
+                    .foregroundStyle(Color.gymAccent)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: 210)
+    }
+}
+
 struct RoutineDetailView: View {
     let rotina: Routine
 
     @Environment(\.modelContext) private var context
     @Query(sort: \RoutineItem.ordem) private var todosItens: [RoutineItem]
     @Query private var profiles: [UserProfile]
+    @Query(sort: \WorkoutSet.data) private var todasSeries: [WorkoutSet]
     @State private var sessaoAtiva: TrainingSession?
     @State private var editar = false
 
     private var itens: [RoutineItem] { todosItens.filter { $0.rotinaUID == rotina.uid } }
     private var descanso: Int { profiles.first?.descansoSegundos ?? 90 }
     private var totalSeries: Int { itens.reduce(0) { $0 + $1.seriesAlvo } }
+    private var musculos: [Muscle] {
+        Array(Set(itens.compactMap { StandardsData.porId($0.standardID)?.musculo })).sorted { $0.rawValue < $1.rawValue }
+    }
+
+    private func anterior(_ standardID: String) -> WorkoutSet? {
+        todasSeries.last { $0.exercicioID == standardID }
+    }
 
     var body: some View {
         ZStack {
             Color.gymBackground.ignoresSafeArea()
             ScrollView {
-                VStack(alignment: .leading, spacing: 12) {
-                    GymCard {
-                        VStack(alignment: .leading, spacing: 5) {
-                            SectionTitle(text: rotina.nome)
-                            Text("\(itens.count) " + Textos.t("exercícios · ", "exercises · ") + "\(totalSeries) " + Textos.t("séries · descanso ", "sets · rest ") + "\(SessionEngine.formato(descanso))")
-                                .font(.caption).foregroundStyle(Color.gymMuted)
-                            if !rotina.notas.isEmpty {
-                                Text(rotina.notas).font(.caption2).foregroundStyle(Color.gymMuted)
-                            }
-                        }
+                VStack(alignment: .leading, spacing: 14) {
+                    Text(rotina.nome)
+                        .font(.system(size: 22, weight: .bold))
+                        .foregroundStyle(.white)
+                    Text("\(itens.count) " + Textos.t("exercícios", "exercises") + " · \(totalSeries) " + Textos.t("séries", "sets") + " · " + Textos.t("descanso ", "rest ") + SessionEngine.formato(descanso))
+                        .font(.system(size: 14))
+                        .foregroundStyle(Color.gymMuted)
+
+                    Text(Textos.t("Visão geral", "Overview"))
+                        .font(.system(size: 18, weight: .bold))
+                        .foregroundStyle(.white)
+                    if musculos.isEmpty {
+                        Text(Textos.t("Adiciona exercícios para ver os músculos.", "Add exercises to see the muscles."))
+                            .font(.caption)
+                            .foregroundStyle(Color.gymMuted)
+                    } else {
+                        CorpoDoWorkout(musculos: musculos)
                     }
 
-                    ForEach(Array(itens.enumerated()), id: \.element.id) { indice, item in
+                    Text(Textos.t("Conteúdo do workout", "Workout content"))
+                        .font(.system(size: 18, weight: .bold))
+                        .foregroundStyle(.white)
+
+                    ForEach(itens) { item in
                         GymCard {
-                            HStack(spacing: 10) {
-                                Text("\(indice + 1)")
-                                    .font(.caption.bold()).foregroundStyle(Color.gymMuted)
-                                    .frame(width: 18)
-                                VStack(alignment: .leading, spacing: 3) {
-                                    Text(item.exercicioNome)
-                                        .font(.system(size: 15, weight: .semibold)).foregroundStyle(.white)
-                                    Text("\(item.parte.nome) · \(item.seriesAlvo) × \(item.repsAlvo)")
-                                        .font(.caption2).foregroundStyle(Color.gymMuted)
+                            VStack(alignment: .leading, spacing: 10) {
+                                HStack(spacing: 12) {
+                                    Image(ImagemExercicio.nome(item.standardID))
+                                        .resizable()
+                                        .scaledToFill()
+                                        .frame(width: 48, height: 48)
+                                        .clipShape(RoundedRectangle(cornerRadius: 8))
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(item.exercicioNome)
+                                            .font(.system(size: 15, weight: .semibold))
+                                            .foregroundStyle(.white)
+                                        Text("\(item.seriesAlvo) " + Textos.t("séries", "sets"))
+                                            .font(.caption2)
+                                            .foregroundStyle(Color.gymMuted)
+                                    }
+                                    Spacer()
                                 }
-                                Spacer()
+
+                                HStack(spacing: 6) {
+                                    Text(Textos.t("SÉRIE", "SET")).frame(width: 44, alignment: .leading)
+                                    Text(Textos.t("ANTERIOR", "PREV")).frame(maxWidth: .infinity, alignment: .leading)
+                                    Text("KG").frame(width: 62)
+                                    Text("REPS").frame(width: 62)
+                                }
+                                .font(.system(size: 9, weight: .semibold))
+                                .foregroundStyle(Color.gymMuted)
+
+                                ForEach(1...max(1, item.seriesAlvo), id: \.self) { numero in
+                                    HStack(spacing: 6) {
+                                        Text("\(numero)")
+                                            .font(.system(size: 13))
+                                            .foregroundStyle(.white)
+                                            .frame(width: 44, alignment: .leading)
+                                        Text(numero == 1 ? anteriorTexto(item.standardID) : "—")
+                                            .font(.system(size: 12))
+                                            .foregroundStyle(Color.gymMuted)
+                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                        campo("-").frame(width: 62)
+                                        campo("-").frame(width: 62)
+                                    }
+                                }
                             }
                         }
                     }
 
                     Button { comecar() } label: {
-                        Text(Textos.t("Começar treino", "Start workout"))
-                            .font(.system(size: 15, weight: .semibold))
+                        Text(Textos.t("COMEÇAR TREINO", "START ROUTINE") + "  ▶")
+                            .font(.system(size: 16, weight: .black))
+                            .tracking(1)
                             .frame(maxWidth: .infinity)
-                            .padding(.vertical, 13)
-                            .background(RoundedRectangle(cornerRadius: 13).fill(Color.gymAccent))
-                            .foregroundStyle(.white)
+                            .frame(height: 52)
+                            .background(RoundedRectangle(cornerRadius: 26).fill(Color.gymAccent))
+                            .foregroundStyle(Color(hex: "0B0E14"))
                     }
                     .disabled(itens.isEmpty)
                     .accessibilityIdentifier("comecarTreino")
 
                     Button { editar = true } label: {
-                        Text("Editar rotina")
+                        Text(Textos.t("Editar workout", "Edit workout"))
                             .font(.system(size: 14, weight: .semibold))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 11)
@@ -77,12 +148,27 @@ struct RoutineDetailView: View {
                 .padding(16)
             }
         }
-        .navigationTitle("Rotina")
+        .navigationTitle(Textos.t("Rotina", "Routine"))
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $editar) { RoutineEditorView(rotina: rotina) }
         .fullScreenCover(item: $sessaoAtiva) { sessao in
             ActiveWorkoutView(sessao: sessao)
         }
+    }
+
+    private func campo(_ texto: String) -> some View {
+        Text(texto)
+            .font(.system(size: 12))
+            .foregroundStyle(Color.gymMuted)
+            .frame(maxWidth: .infinity)
+            .frame(height: 32)
+            .background(RoundedRectangle(cornerRadius: 8).fill(Color(hex: "0F1420")))
+            .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color(hex: "2A3345"), lineWidth: 1))
+    }
+
+    private func anteriorTexto(_ standardID: String) -> String {
+        guard let serie = anterior(standardID) else { return "—" }
+        return "\(String(format: "%.1f", serie.pesoKg).replacingOccurrences(of: ".0", with: "")) × \(serie.reps)"
     }
 
     /// Cria a sessão e uma linha por série-alvo, para o registo em tempo real.
