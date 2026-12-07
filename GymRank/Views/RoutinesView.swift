@@ -195,12 +195,12 @@ struct RoutineEditorView: View {
     @Query private var todasRotinas: [Routine]
     @Query(sort: \RoutineItem.ordem) private var todosItens: [RoutineItem]
     @Query private var profiles: [UserProfile]
-    @Query private var series: [WorkoutSet]
+    @Query private var todasSeries: [WorkoutSet]
     @Query private var catalogo: [Exercise]
 
     private var resumo: RankSummary? {
         guard let perfil = profiles.first else { return nil }
-        return RankSummary.compute(profile: perfil, sets: series, exercises: catalogo)
+        return RankSummary.compute(profile: perfil, sets: todasSeries, exercises: catalogo)
     }
 
     @State private var nome = ""
