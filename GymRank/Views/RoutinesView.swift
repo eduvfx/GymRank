@@ -14,7 +14,7 @@ struct Escolha: Identifiable, Hashable {
     let nome: String
     let standardID: String
     let parte: BodyPart
-    var series: Int = 3
+    var series: Int = 2
     var reps: Int = 8
     var kgPorSerie: [String] = []
     var repsPorSerie: [String] = []
@@ -220,7 +220,7 @@ struct RoutineEditorView: View {
 
     @State private var nome = ""
     @State private var notas = ""
-    @State private var series = 3
+    @State private var series = 2
     @State private var reps = 8
     @State private var escolhas: [Escolha] = []
     @State private var escolherExercicio = false

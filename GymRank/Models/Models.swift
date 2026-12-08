@@ -127,7 +127,7 @@ final class RoutineItem {
     var repsPorSerie: String = ""
 
     init(rotinaUID: UUID, standardID: String, exercicioNome: String, parte: BodyPart,
-         ordem: Int, seriesAlvo: Int = 3, repsAlvo: Int = 8,
+         ordem: Int, seriesAlvo: Int = 2, repsAlvo: Int = 8,
          kgPorSerie: String = "", repsPorSerie: String = "") {
         self.rotinaUID = rotinaUID
         self.standardID = standardID
