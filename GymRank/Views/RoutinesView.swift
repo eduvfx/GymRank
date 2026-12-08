@@ -247,28 +247,16 @@ struct RoutineEditorView: View {
                 Section("Exercícios (\(escolhas.count))") {
                     ForEach(escolhas) { escolha in
                         VStack(alignment: .leading, spacing: 8) {
-                            HStack(spacing: 12) {
-                                Image(ImagemExercicio.nome(escolha.standardID))
-                                    .resizable()
-                                    .scaledToFill()
-                                    .frame(width: 48, height: 48)
-                                    .clipShape(RoundedRectangle(cornerRadius: 10))
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(escolha.nome).font(.system(size: 14, weight: .semibold))
-                                    Text(escolha.parte.nome).font(.caption2).foregroundStyle(.secondary)
-                                    if let (texto, rank, lp) = recorde(escolha.standardID) {
-                                        HStack(spacing: 4) {
-                                            RankBadge(position: rank, compact: true)
-                                            Text(texto)
-                                                .font(.system(size: 10, weight: .semibold))
-                                                .foregroundStyle(estilo(rank))
-                                            Text(rank.nome + " · " + lp + " LP")
-                                                .font(.system(size: 10, weight: .semibold))
-                                                .foregroundStyle(estilo(rank))
-                                        }
-                                    }
+                            if let perfil = profiles.first,
+                               let exercicio = catalogo.first(where: { $0.standardID == escolha.standardID }) {
+                                NavigationLink {
+                                    ExerciseDetailView(profile: perfil, exercise: exercicio)
+                                } label: {
+                                    cabecalhoEscolha(escolha)
                                 }
-                                Spacer()
+                                .buttonStyle(.plain)
+                            } else {
+                                cabecalhoEscolha(escolha)
                             }
                             HStack(spacing: 6) {
                                 Text(Textos.t("SÉRIE", "SET"))
@@ -388,6 +376,33 @@ struct RoutineEditorView: View {
                 )
             }
             .onAppear(perform: carregar)
+        }
+    }
+
+
+    private func cabecalhoEscolha(_ escolha: Escolha) -> some View {
+        HStack(spacing: 12) {
+            Image(ImagemExercicio.nome(escolha.standardID))
+                .resizable()
+                .scaledToFill()
+                .frame(width: 48, height: 48)
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(escolha.nome).font(.system(size: 14, weight: .semibold))
+                Text(escolha.parte.nome).font(.caption2).foregroundStyle(.secondary)
+                if let (texto, rank, lp) = recorde(escolha.standardID) {
+                    HStack(spacing: 4) {
+                        RankBadge(position: rank, compact: true)
+                        Text(texto)
+                            .font(.system(size: 10, weight: .semibold))
+                            .foregroundStyle(estilo(rank))
+                        Text(rank.nome + " · " + lp + " LP")
+                            .font(.system(size: 10, weight: .semibold))
+                            .foregroundStyle(estilo(rank))
+                    }
+                }
+            }
+            Spacer()
         }
     }
 

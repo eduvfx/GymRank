@@ -105,31 +105,16 @@ struct RoutineDetailView: View {
                     ForEach(itens) { item in
                         GymCard {
                             VStack(alignment: .leading, spacing: 10) {
-                                HStack(spacing: 12) {
-                                    Image(ImagemExercicio.nome(item.standardID))
-                                        .resizable()
-                                        .scaledToFill()
-                                        .frame(width: 48, height: 48)
-                                        .clipShape(RoundedRectangle(cornerRadius: 8))
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(item.exercicioNome)
-                                            .font(.system(size: 15, weight: .semibold))
-                                            .foregroundStyle(.white)
-                                        Text("\(item.seriesAlvo) " + Textos.t("séries", "sets"))
-                                            .font(.caption2)
-                                            .foregroundStyle(Color.gymMuted)
-                                        if let (texto, posicao, lp) = recorde(item.standardID) {
-                                            HStack(spacing: 4) {
-                                                RankBadge(position: posicao, compact: true)
-                                                Text(texto)
-                                                    .font(.system(size: 10, weight: .semibold))
-                                                Text(posicao.nome + " · " + lp + " LP")
-                                                    .font(.system(size: 10, weight: .semibold))
-                                            }
-                                            .foregroundStyle(posicao.rank == .olympia ? AnyShapeStyle(posicao.rank.gradiente) : AnyShapeStyle(posicao.rank.color))
-                                        }
+                                if let perfil = profiles.first,
+                                   let exercicio = catalogo.first(where: { $0.standardID == item.standardID }) {
+                                    NavigationLink {
+                                        ExerciseDetailView(profile: perfil, exercise: exercicio)
+                                    } label: {
+                                        cabecalho(item)
                                     }
-                                    Spacer()
+                                    .buttonStyle(.plain)
+                                } else {
+                                    cabecalho(item)
                                 }
 
                                 HStack(spacing: 6) {
@@ -215,6 +200,36 @@ struct RoutineDetailView: View {
         context.delete(rotina)
         try? context.save()
         dismiss()
+    }
+
+
+    private func cabecalho(_ item: RoutineItem) -> some View {
+        HStack(spacing: 12) {
+            Image(ImagemExercicio.nome(item.standardID))
+                .resizable()
+                .scaledToFill()
+                .frame(width: 48, height: 48)
+                .clipShape(RoundedRectangle(cornerRadius: 8))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(item.exercicioNome)
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(.white)
+                Text("\(item.seriesAlvo) " + Textos.t("séries", "sets"))
+                    .font(.caption2)
+                    .foregroundStyle(Color.gymMuted)
+                if let (texto, posicao, lp) = recorde(item.standardID) {
+                    HStack(spacing: 4) {
+                        RankBadge(position: posicao, compact: true)
+                        Text(texto)
+                            .font(.system(size: 10, weight: .semibold))
+                        Text(posicao.nome + " · " + lp + " LP")
+                            .font(.system(size: 10, weight: .semibold))
+                    }
+                    .foregroundStyle(posicao.rank == .olympia ? AnyShapeStyle(posicao.rank.gradiente) : AnyShapeStyle(posicao.rank.color))
+                }
+            }
+            Spacer()
+        }
     }
 
     private func campo(_ texto: String) -> some View {
