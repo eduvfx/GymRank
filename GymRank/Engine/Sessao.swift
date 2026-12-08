@@ -72,8 +72,8 @@ enum Sessao {
         centro.removeDeliveredNotifications(withIdentifiers: [identificador])
 
         let conteudo = UNMutableNotificationContent()
-        conteudo.title = nome
-        conteudo.body = "Descanso de \(segundos) s"
+        conteudo.title = Textos.t("Descanso terminado", "Rest finished")
+        conteudo.body = Textos.t("Podes voltar à barra. \(nome)", "Back to the bar. \(nome)")
         conteudo.sound = .default
         conteudo.interruptionLevel = .timeSensitive
 
