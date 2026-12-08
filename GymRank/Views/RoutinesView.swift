@@ -16,6 +16,13 @@ struct Escolha: Identifiable, Hashable {
     let parte: BodyPart
     var series: Int = 3
     var reps: Int = 8
+    var kgPorSerie: [String] = []
+    var repsPorSerie: [String] = []
+
+    func kg(_ indice: Int) -> String { indice < kgPorSerie.count ? kgPorSerie[indice] : "" }
+    func repsDaSerie(_ indice: Int) -> String {
+        indice < repsPorSerie.count && !repsPorSerie[indice].isEmpty ? repsPorSerie[indice] : "\(reps)"
+    }
 }
 
 struct RoutinesView: View {
@@ -252,17 +259,66 @@ struct RoutineEditorView: View {
                                 }
                                 Spacer()
                             }
+                            HStack(spacing: 6) {
+                                Text(Textos.t("SÉRIE", "SET"))
+                                    .frame(width: 34, alignment: .leading)
+                                Text("KG").frame(maxWidth: .infinity, alignment: .leading)
+                                Text("REPS").frame(maxWidth: .infinity, alignment: .leading)
+                                Spacer().frame(width: 28)
+                            }
+                            .font(.system(size: 9, weight: .semibold))
+                            .foregroundStyle(Color.gymMuted)
+
+                            ForEach(0..<max(1, escolha.series), id: \.self) { numero in
+                                HStack(spacing: 6) {
+                                    Text("\(numero + 1)")
+                                        .font(.system(size: 13))
+                                        .foregroundStyle(.white)
+                                        .frame(width: 34, height: 34)
+                                        .background(RoundedRectangle(cornerRadius: 8).fill(Color(hex: "0F1420")))
+                                    campoNumero(escolha.kg(numero), dica: "—") { texto in
+                                        mudar(escolha.id) { alvo in
+                                            var lista = alvo.kgPorSerie
+                                            while lista.count <= numero { lista.append("") }
+                                            lista[numero] = texto
+                                            alvo.kgPorSerie = lista
+                                        }
+                                    }
+                                    campoNumero(escolha.repsDaSerie(numero), dica: "\(escolha.reps)") { texto in
+                                        mudar(escolha.id) { alvo in
+                                            var lista = alvo.repsPorSerie
+                                            while lista.count <= numero { lista.append("") }
+                                            lista[numero] = texto
+                                            alvo.repsPorSerie = lista
+                                        }
+                                    }
+                                    Button {
+                                        mudar(escolha.id) { alvo in
+                                            alvo.series = max(1, alvo.series - 1)
+                                        }
+                                    } label: {
+                                        Image(systemName: "minus")
+                                            .font(.system(size: 13, weight: .bold))
+                                            .foregroundStyle(.white)
+                                            .frame(width: 28, height: 28)
+                                            .background(Circle().fill(Color(hex: "E5484D")))
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+                            }
+
+                            Button {
+                                mudar(escolha.id) { alvo in
+                                    alvo.series = min(10, alvo.series + 1)
+                                }
+                            } label: {
+                                Text("＋ " + Textos.t("ADICIONAR SÉRIE", "ADD SET"))
+                                    .font(.system(size: 12, weight: .bold))
+                                    .foregroundStyle(Color.gymAccent)
+                            }
+                            .buttonStyle(.plain)
+
                             HStack(spacing: 14) {
-                                contador(Textos.t("Séries", "Sets"), valor: escolha.series, minimo: 1, maximo: 10) { novo in
-                                    if let indice = escolhas.firstIndex(where: { $0.id == escolha.id }) {
-                                        escolhas[indice].series = novo
-                                    }
-                                }
-                                contador("Reps", valor: escolha.reps, minimo: 1, maximo: 30) { novo in
-                                    if let indice = escolhas.firstIndex(where: { $0.id == escolha.id }) {
-                                        escolhas[indice].reps = novo
-                                    }
-                                }
                                 Spacer()
                                 Menu {
                                     Button { aReordenar = true } label: {
@@ -326,8 +382,12 @@ struct RoutineEditorView: View {
         nome = rotina.nome
         notas = rotina.notas
         let meus = todosItens.filter { $0.rotinaUID == rotina.uid }
-        escolhas = meus.map { Escolha(nome: $0.exercicioNome, standardID: $0.standardID, parte: $0.parte,
-                                      series: $0.seriesAlvo, reps: $0.repsAlvo) }
+        escolhas = meus.map { item in
+            Escolha(nome: item.exercicioNome, standardID: item.standardID, parte: item.parte,
+                    series: item.seriesAlvo, reps: item.repsAlvo,
+                    kgPorSerie: item.kgPorSerie.isEmpty ? [] : item.kgPorSerie.components(separatedBy: ","),
+                    repsPorSerie: item.repsPorSerie.isEmpty ? [] : item.repsPorSerie.components(separatedBy: ","))
+        }
         if let primeiro = meus.first {
             series = primeiro.seriesAlvo
             reps = primeiro.repsAlvo
@@ -348,7 +408,9 @@ struct RoutineEditorView: View {
         for (indice, escolha) in escolhas.enumerated() {
             let item = RoutineItem(rotinaUID: alvo.uid, standardID: escolha.standardID,
                                    exercicioNome: escolha.nome, parte: escolha.parte,
-                                   ordem: indice, seriesAlvo: escolha.series, repsAlvo: escolha.reps)
+                                   ordem: indice, seriesAlvo: escolha.series, repsAlvo: escolha.reps,
+                                   kgPorSerie: escolha.kgPorSerie.joined(separator: ","),
+                                   repsPorSerie: escolha.repsPorSerie.joined(separator: ","))
             context.insert(item)
         }
         try? context.save()
@@ -455,6 +517,31 @@ struct ExercicioPickerList: View {
         }
     }
 }
+
+    private func mudar(_ id: UUID, _ alterar: (inout Escolha) -> Void) {
+        guard let indice = escolhas.firstIndex(where: { $0.id == id }) else { return }
+        alterar(&escolhas[indice])
+    }
+
+    private func campoNumero(_ valor: String, dica: String, mudar: @escaping (String) -> Void) -> some View {
+        TextField("", text: Binding(get: { valor }, set: { mudar($0) }))
+            .keyboardType(.decimalPad)
+            .multilineTextAlignment(.center)
+            .font(.system(size: 13))
+            .foregroundStyle(.white)
+            .frame(maxWidth: .infinity)
+            .frame(height: 34)
+            .background(RoundedRectangle(cornerRadius: 8).fill(Color(hex: "0F1420")))
+            .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color(hex: "2A3345"), lineWidth: 1))
+            .overlay(alignment: .leading) {
+                if valor.isEmpty {
+                    Text(dica)
+                        .font(.system(size: 13))
+                        .foregroundStyle(Color.gymMuted)
+                        .padding(.leading, 10)
+                }
+            }
+    }
 
     private func contador(_ rotulo: String, valor: Int, minimo: Int, maximo: Int, mudar: @escaping (Int) -> Void) -> some View {
         HStack(spacing: 6) {
