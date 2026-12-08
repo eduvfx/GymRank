@@ -256,10 +256,13 @@ struct RoutineEditorView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(escolha.nome).font(.system(size: 14, weight: .semibold))
                                     Text(escolha.parte.nome).font(.caption2).foregroundStyle(.secondary)
-                                    if let recorde = recorde(escolha.standardID) {
-                                        Text("PR " + recorde)
+                                    if let (texto, rank) = recorde(escolha.standardID) {
+                                        Text(texto)
                                             .font(.system(size: 10, weight: .semibold))
-                                            .foregroundStyle(Color(hex: "F0B429"))
+                                            .foregroundStyle(estilo(rank))
+                                        Text(rank.nome)
+                                            .font(.system(size: 10, weight: .semibold))
+                                            .foregroundStyle(estilo(rank))
                                     }
                                 }
                                 Spacer()
@@ -396,15 +399,19 @@ struct RoutineEditorView: View {
             .frame(height: 34)
     }
 
-    private func recorde(_ standardID: String) -> String? {
+    private func recorde(_ standardID: String) -> (String, RankPosition)? {
         let minhas = todasSeries.filter { $0.exercicioID == standardID }
         guard let melhor = minhas.max(by: {
             RankEngine.oneRepMax(pesoKg: $0.pesoKg, reps: $0.reps) < RankEngine.oneRepMax(pesoKg: $1.pesoKg, reps: $1.reps)
-        }) else { return nil }
+        }), let posicao = resumo?.rank(for: standardID)?.position else { return nil }
         let peso = String(format: "%.1f", melhor.pesoKg).replacingOccurrences(of: ".0", with: "")
         let um = String(format: "%.1f", RankEngine.oneRepMax(pesoKg: melhor.pesoKg, reps: melhor.reps))
             .replacingOccurrences(of: ".0", with: "")
-        return "\(peso) × \(melhor.reps)  ·  \(um) kg"
+        return ("\(peso) × \(melhor.reps)  ·  \(um) kg", posicao)
+    }
+
+    private func estilo(_ posicao: RankPosition) -> AnyShapeStyle {
+        posicao.rank == .olympia ? AnyShapeStyle(posicao.rank.gradiente) : AnyShapeStyle(posicao.rank.color)
     }
 
 
@@ -608,8 +615,6 @@ struct CampoNumerico: UIViewRepresentable {
         )
         campo.text = valor
         campo.addTarget(context.coordinator, action: #selector(Coordenador.mudou(_:)), for: .editingChanged)
-        let toque = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordenador.tocou(_:)))
-        campo.addGestureRecognizer(toque)
         return campo
     }
 
@@ -625,10 +630,9 @@ struct CampoNumerico: UIViewRepresentable {
             pai.mudar(campo.text ?? "")
         }
 
-        @objc func tocou(_ gesto: UITapGestureRecognizer) {
-            guard let campo = gesto.view as? UITextField else { return }
-            if !campo.isFirstResponder { campo.becomeFirstResponder() }
-            DispatchQueue.main.async { campo.selectAll(nil) }
+        func textFieldDidBeginEditing(_ campo: UITextField) {
+            let fim = campo.endOfDocument
+            campo.selectedTextRange = campo.textRange(from: fim, to: fim)
         }
     }
 }

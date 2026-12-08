@@ -37,6 +37,13 @@ struct RoutineDetailView: View {
     @Query private var profiles: [UserProfile]
     @Query(sort: \WorkoutSet.data) private var todasSeries: [WorkoutSet]
     @Environment(\.dismiss) private var dismiss
+    @Query private var catalogo: [Exercise]
+
+    private var resumo: RankSummary? {
+        guard let perfil = profiles.first else { return nil }
+        return RankSummary.compute(profile: perfil, sets: todasSeries, exercises: catalogo)
+    }
+
     @State private var sessaoAtiva: TrainingSession?
     @State private var editar = false
     @State private var confirmarApagar = false
@@ -59,12 +66,13 @@ struct RoutineDetailView: View {
         return Array(dia.suffix(max(1, total)))
     }
 
-    private func recorde(_ standardID: String) -> String? {
+    private func recorde(_ standardID: String) -> (String, RankPosition)? {
         let minhas = todasSeries.filter { $0.exercicioID == standardID }
-        guard let melhor = minhas.max(by: { RankEngine.oneRepMax(pesoKg: $0.pesoKg, reps: $0.reps) < RankEngine.oneRepMax(pesoKg: $1.pesoKg, reps: $1.reps) }) else { return nil }
+        guard let melhor = minhas.max(by: { RankEngine.oneRepMax(pesoKg: $0.pesoKg, reps: $0.reps) < RankEngine.oneRepMax(pesoKg: $1.pesoKg, reps: $1.reps) }),
+              let posicao = resumo?.rank(for: standardID)?.position else { return nil }
         let peso = String(format: "%.1f", melhor.pesoKg).replacingOccurrences(of: ".0", with: "")
         let um = String(format: "%.1f", RankEngine.oneRepMax(pesoKg: melhor.pesoKg, reps: melhor.reps)).replacingOccurrences(of: ".0", with: "")
-        return "\(peso) × \(melhor.reps)  ·  \(um) kg"
+        return ("\(peso) × \(melhor.reps)  ·  \(um) kg", posicao)
     }
 
     var body: some View {
@@ -110,10 +118,10 @@ struct RoutineDetailView: View {
                                         Text("\(item.seriesAlvo) " + Textos.t("séries", "sets"))
                                             .font(.caption2)
                                             .foregroundStyle(Color.gymMuted)
-                                        if let recorde = recorde(item.standardID) {
-                                            Text("PR " + recorde)
+                                        if let (texto, posicao) = recorde(item.standardID) {
+                                            Text(texto + "   " + posicao.nome)
                                                 .font(.system(size: 10, weight: .semibold))
-                                                .foregroundStyle(Color(hex: "F0B429"))
+                                                .foregroundStyle(posicao.rank == .olympia ? AnyShapeStyle(posicao.rank.gradiente) : AnyShapeStyle(posicao.rank.color))
                                         }
                                     }
                                     Spacer()
