@@ -375,6 +375,31 @@ struct RoutineEditorView: View {
         }
     }
 
+    private func mudar(_ id: UUID, _ alterar: (inout Escolha) -> Void) {
+        guard let indice = escolhas.firstIndex(where: { $0.id == id }) else { return }
+        alterar(&escolhas[indice])
+    }
+
+    private func campoNumero(_ valor: String, dica: String, mudar: @escaping (String) -> Void) -> some View {
+        TextField("", text: Binding(get: { valor }, set: { mudar($0) }))
+            .keyboardType(.decimalPad)
+            .multilineTextAlignment(.center)
+            .font(.system(size: 13))
+            .foregroundStyle(.white)
+            .frame(maxWidth: .infinity)
+            .frame(height: 34)
+            .background(RoundedRectangle(cornerRadius: 8).fill(Color(hex: "0F1420")))
+            .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color(hex: "2A3345"), lineWidth: 1))
+            .overlay(alignment: .leading) {
+                if valor.isEmpty {
+                    Text(dica)
+                        .font(.system(size: 13))
+                        .foregroundStyle(Color.gymMuted)
+                        .padding(.leading, 10)
+                }
+            }
+    }
+
     private func carregar() {
         guard !carregado else { return }
         carregado = true
@@ -517,31 +542,6 @@ struct ExercicioPickerList: View {
         }
     }
 }
-
-    private func mudar(_ id: UUID, _ alterar: (inout Escolha) -> Void) {
-        guard let indice = escolhas.firstIndex(where: { $0.id == id }) else { return }
-        alterar(&escolhas[indice])
-    }
-
-    private func campoNumero(_ valor: String, dica: String, mudar: @escaping (String) -> Void) -> some View {
-        TextField("", text: Binding(get: { valor }, set: { mudar($0) }))
-            .keyboardType(.decimalPad)
-            .multilineTextAlignment(.center)
-            .font(.system(size: 13))
-            .foregroundStyle(.white)
-            .frame(maxWidth: .infinity)
-            .frame(height: 34)
-            .background(RoundedRectangle(cornerRadius: 8).fill(Color(hex: "0F1420")))
-            .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color(hex: "2A3345"), lineWidth: 1))
-            .overlay(alignment: .leading) {
-                if valor.isEmpty {
-                    Text(dica)
-                        .font(.system(size: 13))
-                        .foregroundStyle(Color.gymMuted)
-                        .padding(.leading, 10)
-                }
-            }
-    }
 
     private func contador(_ rotulo: String, valor: Int, minimo: Int, maximo: Int, mudar: @escaping (Int) -> Void) -> some View {
         HStack(spacing: 6) {
