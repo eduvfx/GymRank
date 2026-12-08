@@ -33,7 +33,7 @@ def read(path, limit=None):
 APP_SOURCES = [
     'GymRankApp.swift',
     'Engine/RankEngine.swift', 'Engine/RankComputation.swift', 'Engine/StandardsData.swift',
-    'Engine/SessionEngine.swift',
+    'Engine/SessionEngine.swift', 'Engine/Sessao.swift',
     'Models/Models.swift',
     'Views/Theme.swift', 'Views/RootView.swift', 'Views/OnboardingView.swift',
     'Views/DashboardView.swift', 'Views/BodyPartView.swift', 'Views/ExerciseDetailView.swift',

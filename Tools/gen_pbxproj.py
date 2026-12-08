@@ -16,6 +16,7 @@ SOURCES = [
     'Engine/RankComputation.swift',
     'Engine/StandardsData.swift',
     'Engine/SessionEngine.swift',
+    'Engine/Sessao.swift',
     'Engine/Textos.swift',
     'Models/Models.swift',
     'Views/Theme.swift',

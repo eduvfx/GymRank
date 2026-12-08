@@ -137,7 +137,12 @@ struct ActiveWorkoutView: View {
                     }
                 }
                 ForEach(grupo.series) { serie in
-                    SerieLinha(serie: serie) { descanso.iniciar(segundos: descansoPadrao) }
+                    SerieLinha(serie: serie) {
+                        descanso.iniciar(segundos: descansoPadrao)
+                        if var activa = Sessao.carregar() {
+                            activa = Sessao.iniciarDescanso(activa, segundos: descansoPadrao)
+                        }
+                    }
                 }
             }
         }
@@ -196,6 +201,7 @@ struct ActiveWorkoutView: View {
 
     private func submeter() {
         descanso.parar()
+        Sessao.limpar()
         for serie in series where serie.concluida {
             context.insert(WorkoutSet(exercicioID: serie.standardID,
                                       standardID: serie.standardID,

@@ -248,6 +248,8 @@ struct RoutineDetailView: View {
 
     /// Cria a sessão e uma linha por série-alvo, para o registo em tempo real.
     private func comecar() {
+        Sessao.pedirPermissao()
+        _ = Sessao.iniciar(uid: rotina.uid.uuidString, nome: rotina.nome, descanso: descanso)
         let sessao = TrainingSession(rotinaNome: rotina.nome, rotinaUID: rotina.uid.uuidString)
         context.insert(sessao)
         var ordem = 0

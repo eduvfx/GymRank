@@ -15,17 +15,34 @@ struct RootView: View {
     @Query private var exercises: [Exercise]
     @Query private var registos: [WorkoutSet]
     @State private var jaCompleto = false
+    @State private var sessao = Sessao.carregar()
+    @State private var treinoAberto = false
+    @Query private var sessoesTreino: [TrainingSession]
     @AppStorage("idioma") private var idioma = "pt"
 
     var body: some View {
         Group {
             if let profile = profiles.first, profile.isComplete || jaCompleto {
                 MainTabView(profile: profile)
+                    .safeAreaInset(edge: .bottom) {
+                        if let activa = sessao {
+                            barraSessao(activa)
+                        }
+                    }
+                    .fullScreenCover(isPresented: $treinoAberto) {
+                        if let activa = sessao,
+                           let guardada = sessoesTreino.last(where: { $0.rotinaUID == activa.uid }) {
+                            ActiveWorkoutView(sessao: guardada)
+                        }
+                    }
             } else {
                 OnboardingView(existing: profiles.first)
             }
         }
-        .onAppear { if profiles.first?.isComplete == true { jaCompleto = true } }
+        .onAppear {
+            if profiles.first?.isComplete == true { jaCompleto = true }
+            sessao = Sessao.carregar()
+        }
         .onChange(of: profiles.first?.isComplete ?? false) { _, novo in
             if novo { jaCompleto = true }
         }
@@ -105,3 +122,42 @@ struct MainTabView: View {
         }
     }
 }
+
+    @ViewBuilder
+    private func barraSessao(_ activa: SessaoGuardada) -> some View {
+        TimelineView(.periodic(from: .now, by: 1)) { contexto in
+            let decorrido = max(0, Int(contexto.date.timeIntervalSince(activa.inicio)))
+            let restante = activa.descansoFim.map { max(0, Int($0.timeIntervalSince(contexto.date).rounded())) } ?? 0
+            HStack(spacing: 10) {
+                Text(Textos.t("Sessão em curso", "Current session"))
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(.white)
+                Text(String(format: "%02d:%02d", decorrido / 60, decorrido % 60))
+                    .font(.system(size: 13, weight: .bold))
+                    .foregroundStyle(Color.gymAccent)
+                if restante > 0 {
+                    Text("⏱ \(restante)s")
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundStyle(Color(hex: "F0B429"))
+                }
+                Spacer()
+                Button {
+                    Sessao.limpar()
+                    sessao = nil
+                    treinoAberto = false
+                } label: {
+                    Text("✓")
+                        .font(.system(size: 15, weight: .black))
+                        .foregroundStyle(Color(hex: "0B0E14"))
+                        .frame(width: 30, height: 30)
+                        .background(Circle().fill(Color.gymAccent))
+                }
+                .buttonStyle(.plain)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 9)
+            .background(Color(hex: "1D2432"))
+            .contentShape(Rectangle())
+            .onTapGesture { treinoAberto = true }
+        }
+    }
