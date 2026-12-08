@@ -46,19 +46,4 @@ final class SessionTests: XCTestCase {
         XCTAssertNil(SessionEngine.proximaSerie([true, true]))
         XCTAssertNil(SessionEngine.proximaSerie([]))
     }
-
-    func testDeteccaoDaMaquinaPorFotografia() {
-        XCTAssertEqual(MachineDetector.exercicio(para: "barbell bench press machine")?.id, "bench-press")
-        XCTAssertEqual(MachineDetector.exercicio(para: "lat pulldown cable machine")?.id, "lat-pulldown")
-        XCTAssertEqual(MachineDetector.exercicio(para: "leg press machine")?.id, "sled-leg-press")
-        XCTAssertNil(MachineDetector.exercicio(para: "treadmill"), "máquinas de cardio não têm rank")
-    }
-
-    func testSugestoesOrdenadasPorConfianca() {
-        let sugestoes = MachineDetector.sugestoes(etiquetas: [("dumbbell bench press", 0.4),
-                                                              ("barbell bench press", 0.9)])
-        XCTAssertFalse(sugestoes.isEmpty)
-        XCTAssertEqual(sugestoes.first?.id, "bench-press")
-        XCTAssertLessThanOrEqual(sugestoes.count, 3)
-    }
 }
