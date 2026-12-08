@@ -339,4 +339,16 @@ struct CatalogoTreinoSheet: View {
         }
     }
 
+    private func adicionar(nome: String, standardID: String, parte: BodyPart) {
+        let base = series.count
+        for numero in 1...2 {
+            context.insert(SerieSessao(sessaoUID: sessao.uid,
+                                       standardID: standardID,
+                                       exercicioNome: nome,
+                                       parte: parte,
+                                       ordem: base + numero,
+                                       numero: numero))
+        }
+        try? context.save()
+    }
 }
