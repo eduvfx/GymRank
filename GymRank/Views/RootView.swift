@@ -86,41 +86,6 @@ struct RootView: View {
 
         if mudou { try? context.save() }
     }
-}
-
-struct MainTabView: View {
-    let profile: UserProfile
-
-    @Query(sort: \Exercise.nome) private var exercises: [Exercise]
-
-    var body: some View {
-        TabView {
-            NavigationStack {
-                RoutinesView()
-            }
-            .tabItem { Label(Textos.t("Workouts", "Workouts"), systemImage: "list.bullet.rectangle") }
-
-            NavigationStack {
-                DashboardView(profile: profile)
-            }
-            .tabItem { Label(Textos.t("Ranks", "Ranks"), systemImage: "star.fill") }
-
-            NavigationStack {
-                CalculadoraRankView(profile: profile, exercises: exercises, preselect: nil)
-            }
-            .tabItem { Label(Textos.t("Calcular", "Calculate"), systemImage: "function") }
-
-            NavigationStack {
-                CatalogoView(profile: profile)
-            }
-            .tabItem { Label(Textos.t("Exercícios", "Exercises"), systemImage: "list.bullet") }
-
-            NavigationStack {
-                ProfileView(profile: profile)
-            }
-            .tabItem { Label(Textos.t("Perfil", "Profile"), systemImage: "person.crop.circle") }
-        }
-    }
     @ViewBuilder
     private func barraSessao(_ activa: SessaoGuardada) -> some View {
         TimelineView(.periodic(from: .now, by: 1)) { contexto in
@@ -157,6 +122,42 @@ struct MainTabView: View {
             .background(Color(hex: "1D2432"))
             .contentShape(Rectangle())
             .onTapGesture { treinoAberto = true }
+        }
+    }
+
+}
+
+struct MainTabView: View {
+    let profile: UserProfile
+
+    @Query(sort: \Exercise.nome) private var exercises: [Exercise]
+
+    var body: some View {
+        TabView {
+            NavigationStack {
+                RoutinesView()
+            }
+            .tabItem { Label(Textos.t("Workouts", "Workouts"), systemImage: "list.bullet.rectangle") }
+
+            NavigationStack {
+                DashboardView(profile: profile)
+            }
+            .tabItem { Label(Textos.t("Ranks", "Ranks"), systemImage: "star.fill") }
+
+            NavigationStack {
+                CalculadoraRankView(profile: profile, exercises: exercises, preselect: nil)
+            }
+            .tabItem { Label(Textos.t("Calcular", "Calculate"), systemImage: "function") }
+
+            NavigationStack {
+                CatalogoView(profile: profile)
+            }
+            .tabItem { Label(Textos.t("Exercícios", "Exercises"), systemImage: "list.bullet") }
+
+            NavigationStack {
+                ProfileView(profile: profile)
+            }
+            .tabItem { Label(Textos.t("Perfil", "Profile"), systemImage: "person.crop.circle") }
         }
     }
 }
