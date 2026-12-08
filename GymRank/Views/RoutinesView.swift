@@ -262,6 +262,7 @@ struct RoutineEditorView: View {
                             HStack(spacing: 6) {
                                 Text(Textos.t("SÉRIE", "SET"))
                                     .frame(width: 34, alignment: .leading)
+                                Text(Textos.t("ANTERIOR", "PREV")).frame(width: 62, alignment: .leading)
                                 Text("KG").frame(maxWidth: .infinity, alignment: .leading)
                                 Text("REPS").frame(maxWidth: .infinity, alignment: .leading)
                                 Spacer().frame(width: 28)
@@ -276,6 +277,10 @@ struct RoutineEditorView: View {
                                         .foregroundStyle(.white)
                                         .frame(width: 34, height: 34)
                                         .background(RoundedRectangle(cornerRadius: 8).fill(Color(hex: "0F1420")))
+                                    Text(anteriorTexto(escolha.standardID, numero, escolha.series))
+                                        .font(.system(size: 12))
+                                        .foregroundStyle(Color.gymMuted)
+                                        .frame(width: 62, alignment: .leading)
                                     campoNumero(escolha.kg(numero), dica: "—") { texto in
                                         mudar(escolha.id) { alvo in
                                             var lista = alvo.kgPorSerie
@@ -398,6 +403,18 @@ struct RoutineEditorView: View {
                         .padding(.leading, 10)
                 }
             }
+    }
+
+
+    private func anteriorTexto(_ standardID: String, _ numero: Int, _ total: Int) -> String {
+        let minhas = todasSeries
+            .filter { $0.exercicioID == standardID }
+            .sorted { $0.data < $1.data }
+        let ultimas = Array(minhas.suffix(max(1, total)))
+        guard numero < ultimas.count else { return "—" }
+        let serie = ultimas[numero]
+        let peso = String(format: "%.1f", serie.pesoKg).replacingOccurrences(of: ".0", with: "")
+        return "\(peso) × \(serie.reps)"
     }
 
     private func carregar() {
