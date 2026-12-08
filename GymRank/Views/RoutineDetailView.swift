@@ -66,13 +66,13 @@ struct RoutineDetailView: View {
         return Array(dia.suffix(max(1, total)))
     }
 
-    private func recorde(_ standardID: String) -> (String, RankPosition)? {
+    private func recorde(_ standardID: String) -> (String, RankPosition, String)? {
         let minhas = todasSeries.filter { $0.exercicioID == standardID }
         guard let melhor = minhas.max(by: { RankEngine.oneRepMax(pesoKg: $0.pesoKg, reps: $0.reps) < RankEngine.oneRepMax(pesoKg: $1.pesoKg, reps: $1.reps) }),
-              let posicao = resumo?.rank(for: standardID)?.position else { return nil }
+              let item = resumo?.rank(for: standardID) else { return nil }
         let peso = String(format: "%.1f", melhor.pesoKg).replacingOccurrences(of: ".0", with: "")
         let um = String(format: "%.1f", RankEngine.oneRepMax(pesoKg: melhor.pesoKg, reps: melhor.reps)).replacingOccurrences(of: ".0", with: "")
-        return ("\(peso) × \(melhor.reps)  ·  \(um) kg", posicao)
+        return ("\(peso) × \(melhor.reps)  ·  \(um) kg", item.position, item.lp.map(String.init) ?? "0")
     }
 
     var body: some View {
@@ -118,10 +118,15 @@ struct RoutineDetailView: View {
                                         Text("\(item.seriesAlvo) " + Textos.t("séries", "sets"))
                                             .font(.caption2)
                                             .foregroundStyle(Color.gymMuted)
-                                        if let (texto, posicao) = recorde(item.standardID) {
-                                            Text(texto + "   " + posicao.nome)
-                                                .font(.system(size: 10, weight: .semibold))
-                                                .foregroundStyle(posicao.rank == .olympia ? AnyShapeStyle(posicao.rank.gradiente) : AnyShapeStyle(posicao.rank.color))
+                                        if let (texto, posicao, lp) = recorde(item.standardID) {
+                                            HStack(spacing: 4) {
+                                                RankBadge(position: posicao, compact: true)
+                                                Text(texto)
+                                                    .font(.system(size: 10, weight: .semibold))
+                                                Text(posicao.nome + " · " + lp + " LP")
+                                                    .font(.system(size: 10, weight: .semibold))
+                                            }
+                                            .foregroundStyle(posicao.rank == .olympia ? AnyShapeStyle(posicao.rank.gradiente) : AnyShapeStyle(posicao.rank.color))
                                         }
                                     }
                                     Spacer()
