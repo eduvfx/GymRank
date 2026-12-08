@@ -608,6 +608,8 @@ struct CampoNumerico: UIViewRepresentable {
         )
         campo.text = valor
         campo.addTarget(context.coordinator, action: #selector(Coordenador.mudou(_:)), for: .editingChanged)
+        let toque = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordenador.tocou(_:)))
+        campo.addGestureRecognizer(toque)
         return campo
     }
 
@@ -623,8 +625,10 @@ struct CampoNumerico: UIViewRepresentable {
             pai.mudar(campo.text ?? "")
         }
 
-        func textFieldDidBeginEditing(_ campo: UITextField) {
-            campo.selectAll(nil)
+        @objc func tocou(_ gesto: UITapGestureRecognizer) {
+            guard let campo = gesto.view as? UITextField else { return }
+            if !campo.isFirstResponder { campo.becomeFirstResponder() }
+            DispatchQueue.main.async { campo.selectAll(nil) }
         }
     }
 }

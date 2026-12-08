@@ -120,8 +120,8 @@ struct RoutineDetailView: View {
                                 }
 
                                 HStack(spacing: 6) {
-                                    Text(Textos.t("SÉRIE", "SET")).frame(width: 44, alignment: .leading)
-                                    Text(Textos.t("ANTERIOR", "PREV")).frame(maxWidth: .infinity, alignment: .leading)
+                                    Text(Textos.t("SÉRIE", "SET")).frame(width: 44, alignment: .center)
+                                    Text(Textos.t("ANTERIOR", "PREV")).frame(maxWidth: .infinity, alignment: .center)
                                     Text("KG").frame(width: 62)
                                     Text("REPS").frame(width: 62)
                                 }
@@ -133,11 +133,11 @@ struct RoutineDetailView: View {
                                         Text("\(numero)")
                                             .font(.system(size: 13))
                                             .foregroundStyle(.white)
-                                            .frame(width: 44, alignment: .leading)
+                                            .frame(width: 44, alignment: .center)
                                         Text(anteriorTexto(item.standardID, numero - 1, item.seriesAlvo))
                                             .font(.system(size: 12))
                                             .foregroundStyle(Color.gymMuted)
-                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                            .frame(maxWidth: .infinity, alignment: .center)
                                         campo("-").frame(width: 62)
                                         campo("-").frame(width: 62)
                                     }

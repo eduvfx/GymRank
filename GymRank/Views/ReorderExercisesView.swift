@@ -30,6 +30,14 @@ struct ReorderExercisesView: View {
                         .font(.system(size: 20, weight: .bold))
                         .foregroundStyle(.white)
                     Spacer()
+                    Button {
+                        escolhas = ordem
+                        fechar()
+                    } label: {
+                        Image(systemName: "checkmark")
+                            .font(.system(size: 18, weight: .bold))
+                            .foregroundStyle(Color.gymAccent)
+                    }
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 18)
@@ -59,21 +67,7 @@ struct ReorderExercisesView: View {
                 .scrollContentBackground(.hidden)
                 .environment(\.editMode, $modoEdicao)
 
-                HStack {
-                    Spacer()
-                    Button {
-                        escolhas = ordem
-                        fechar()
-                    } label: {
-                        Image(systemName: "checkmark")
-                            .font(.system(size: 19, weight: .black))
-                            .foregroundStyle(Color(hex: "0B0E14"))
-                            .frame(width: 44, height: 44)
-                            .background(Circle().fill(Color.gymAccent))
-                    }
-                }
-                .padding(.horizontal, 20)
-                .padding(.vertical, 12)
+
             }
         }
         .onAppear { ordem = escolhas }
