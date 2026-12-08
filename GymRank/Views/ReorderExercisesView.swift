@@ -23,6 +23,8 @@ struct ReorderExercisesView: View {
                         Image(systemName: "xmark")
                             .font(.system(size: 17, weight: .semibold))
                             .foregroundStyle(.white)
+                            .frame(width: 32, height: 32)
+                            .background(RoundedRectangle(cornerRadius: 8).fill(Color.gymCard))
                     }
                     Text(Textos.t("Reordenar exercícios", "Reorder Exercises"))
                         .font(.system(size: 20, weight: .bold))
@@ -57,19 +59,21 @@ struct ReorderExercisesView: View {
                 .scrollContentBackground(.hidden)
                 .environment(\.editMode, $modoEdicao)
 
-                Button {
-                    escolhas = ordem
-                    fechar()
-                } label: {
-                    Text(Textos.t("Guardar", "Save"))
-                        .font(.system(size: 16, weight: .bold))
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 52)
-                        .background(RoundedRectangle(cornerRadius: 26).fill(Color.gymAccent))
-                        .foregroundStyle(Color(hex: "0B0E14"))
+                HStack {
+                    Spacer()
+                    Button {
+                        escolhas = ordem
+                        fechar()
+                    } label: {
+                        Image(systemName: "checkmark")
+                            .font(.system(size: 19, weight: .black))
+                            .foregroundStyle(Color(hex: "0B0E14"))
+                            .frame(width: 44, height: 44)
+                            .background(Circle().fill(Color.gymAccent))
+                    }
                 }
-                .padding(.horizontal, 40)
-                .padding(.vertical, 14)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 12)
             }
         }
         .onAppear { ordem = escolhas }

@@ -49,7 +49,16 @@ struct RoutineDetailView: View {
     }
 
     private func anterior(_ standardID: String) -> WorkoutSet? {
-        todasSeries.last { $0.exercicioID == standardID }
+        let minhas = todasSeries.filter { $0.exercicioID == standardID }
+        return minhas.max { $0.data < $1.data }
+    }
+
+    private func recorde(_ standardID: String) -> String? {
+        let minhas = todasSeries.filter { $0.exercicioID == standardID }
+        guard let melhor = minhas.max(by: { RankEngine.oneRepMax(pesoKg: $0.pesoKg, reps: $0.reps) < RankEngine.oneRepMax(pesoKg: $1.pesoKg, reps: $1.reps) }) else { return nil }
+        let peso = String(format: "%.1f", melhor.pesoKg).replacingOccurrences(of: ".0", with: "")
+        let um = String(format: "%.1f", RankEngine.oneRepMax(pesoKg: melhor.pesoKg, reps: melhor.reps)).replacingOccurrences(of: ".0", with: "")
+        return "\(peso) × \(melhor.reps)  ·  \(um) kg"
     }
 
     var body: some View {
@@ -95,6 +104,11 @@ struct RoutineDetailView: View {
                                         Text("\(item.seriesAlvo) " + Textos.t("séries", "sets"))
                                             .font(.caption2)
                                             .foregroundStyle(Color.gymMuted)
+                                        if let recorde = recorde(item.standardID) {
+                                            Text("PR " + recorde)
+                                                .font(.system(size: 10, weight: .semibold))
+                                                .foregroundStyle(Color(hex: "F0B429"))
+                                        }
                                     }
                                     Spacer()
                                 }
