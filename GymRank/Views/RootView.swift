@@ -121,8 +121,6 @@ struct MainTabView: View {
             .tabItem { Label(Textos.t("Perfil", "Profile"), systemImage: "person.crop.circle") }
         }
     }
-}
-
     @ViewBuilder
     private func barraSessao(_ activa: SessaoGuardada) -> some View {
         TimelineView(.periodic(from: .now, by: 1)) { contexto in
@@ -161,3 +159,4 @@ struct MainTabView: View {
             .onTapGesture { treinoAberto = true }
         }
     }
+}
