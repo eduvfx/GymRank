@@ -14,6 +14,7 @@ final class GymRankUITests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
+        app.launchArguments += ["semSessao"]
         app.launch()
     }
 

@@ -41,6 +41,9 @@ struct RootView: View {
         }
         .onAppear {
             if profiles.first?.isComplete == true { jaCompleto = true }
+            if ProcessInfo.processInfo.arguments.contains("semSessao") {
+                Sessao.limpar()
+            }
             sessao = Sessao.carregar()
         }
         .onChange(of: profiles.first?.isComplete ?? false) { _, novo in
