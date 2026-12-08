@@ -33,6 +33,7 @@ SOURCES = [
     'Views/ProfileView.swift',
     'Views/RoutinesView.swift',
     'Views/RoutineDetailView.swift',
+    'Views/ReorderExercisesView.swift',
     'Views/ActiveWorkoutView.swift',
     'Views/PhotoExerciseView.swift',
     'Views/BodyPartIcon.swift',

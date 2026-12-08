@@ -217,6 +217,7 @@ struct RoutineEditorView: View {
     @State private var reps = 8
     @State private var escolhas: [Escolha] = []
     @State private var escolherExercicio = false
+    @State private var aReordenar = false
     @State private var carregado = false
 
     private var descanso: Int { profiles.first?.descansoSegundos ?? 90 }
@@ -263,6 +264,19 @@ struct RoutineEditorView: View {
                                     }
                                 }
                                 Spacer()
+                                Menu {
+                                    Button { aReordenar = true } label: {
+                                        Label(Textos.t("Reordenar", "Reorder"), systemImage: "arrow.up.arrow.down")
+                                    }
+                                    Button(role: .destructive) {
+                                        escolhas.removeAll { $0.id == escolha.id }
+                                    } label: {
+                                        Label(Textos.t("Remover", "Remove"), systemImage: "trash")
+                                    }
+                                } label: {
+                                    Image(systemName: "ellipsis")
+                                        .foregroundStyle(Color.gymMuted)
+                                }
                             }
                         }
                     }
@@ -283,6 +297,9 @@ struct RoutineEditorView: View {
                         .disabled(nome.trimmingCharacters(in: .whitespaces).isEmpty || escolhas.isEmpty)
                         .accessibilityIdentifier("guardarRotina")
                 }
+            }
+            .sheet(isPresented: $aReordenar) {
+                ReorderExercisesView(escolhas: $escolhas) { aReordenar = false }
             }
             .sheet(isPresented: $escolherExercicio) {
                 ExercicioPickerList(
