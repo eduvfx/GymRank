@@ -147,8 +147,8 @@ final class GymRankUITests: XCTestCase {
         shot("08-treino-tempo-real")
 
         app.buttons["acrescentarExercicio"].tap()
-        XCTAssertTrue(app.buttons["adicionarPorFoto"].waitForExistence(timeout: 8),
-                      "o treino devia permitir acrescentar exercicio por fotografia")
+        XCTAssertTrue(app.staticTexts["Bench Press"].waitForExistence(timeout: 8),
+                      "o treino devia permitir acrescentar exercicio")
         shot("09-acrescentar-exercicio")
     }
 

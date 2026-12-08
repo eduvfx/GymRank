@@ -299,7 +299,6 @@ struct CatalogoTreinoSheet: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @Query private var series: [SerieSessao]
-    @State private var foto = false
 
     init(sessao: TrainingSession, descanso: Int) {
         self.sessao = sessao
@@ -313,7 +312,6 @@ struct CatalogoTreinoSheet: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                botaoFoto
                 ExercicioPickerList(
                     escolhidos: adicionados,
                     onAlternar: { exercicio in
@@ -332,42 +330,7 @@ struct CatalogoTreinoSheet: View {
                     Button("Fechar") { dismiss() }
                 }
             }
-            .sheet(isPresented: $foto) {
-                PhotoExerciseView { nome, standardID, parte in
-                    adicionar(nome: nome, standardID: standardID, parte: parte)
-                    foto = false
-                    dismiss()
-                }
-            }
         }
     }
 
-    private var botaoFoto: some View {
-        Button { foto = true } label: {
-            HStack(spacing: 8) {
-                Image(systemName: "camera.fill")
-                Text(Textos.t("Adicionar por fotografia da máquina", "Add from a photo of the machine"))
-                    .font(.system(size: 14, weight: .semibold))
-            }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 12)
-            .background(RoundedRectangle(cornerRadius: 12).fill(Color.gymAccent))
-            .foregroundStyle(.white)
-        }
-        .padding(12)
-        .accessibilityIdentifier("adicionarPorFoto")
-    }
-
-    private func adicionar(nome: String, standardID: String, parte: BodyPart) {
-        let base = series.count
-        for numero in 1...3 {
-            context.insert(SerieSessao(sessaoUID: sessao.uid,
-                                       standardID: standardID,
-                                       exercicioNome: nome,
-                                       parte: parte,
-                                       ordem: base + numero,
-                                       numero: numero))
-        }
-        try? context.save()
-    }
 }
