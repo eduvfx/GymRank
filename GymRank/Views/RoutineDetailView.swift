@@ -214,9 +214,6 @@ struct RoutineDetailView: View {
                 Text(item.exercicioNome)
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(.white)
-                Text("\(item.seriesAlvo) " + Textos.t("séries", "sets"))
-                    .font(.caption2)
-                    .foregroundStyle(Color.gymMuted)
                 if let (texto, posicao, lp) = recorde(item.standardID) {
                     HStack(spacing: 4) {
                         RankBadge(position: posicao, compact: true)
