@@ -410,7 +410,7 @@ struct RoutineEditorView: View {
         let peso = String(format: "%.1f", melhor.pesoKg).replacingOccurrences(of: ".0", with: "")
         let um = String(format: "%.1f", RankEngine.oneRepMax(pesoKg: melhor.pesoKg, reps: melhor.reps))
             .replacingOccurrences(of: ".0", with: "")
-        let lp = item.lp.map(String.init) ?? "0"
+        let lp = String(item.lp)
         return ("\(peso) × \(melhor.reps)  ·  \(um) kg", item.position, lp)
     }
 

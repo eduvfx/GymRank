@@ -72,7 +72,7 @@ struct RoutineDetailView: View {
               let item = resumo?.rank(for: standardID) else { return nil }
         let peso = String(format: "%.1f", melhor.pesoKg).replacingOccurrences(of: ".0", with: "")
         let um = String(format: "%.1f", RankEngine.oneRepMax(pesoKg: melhor.pesoKg, reps: melhor.reps)).replacingOccurrences(of: ".0", with: "")
-        return ("\(peso) × \(melhor.reps)  ·  \(um) kg", item.position, item.lp.map(String.init) ?? "0")
+        return ("\(peso) × \(melhor.reps)  ·  \(um) kg", item.position, String(item.lp))
     }
 
     var body: some View {
