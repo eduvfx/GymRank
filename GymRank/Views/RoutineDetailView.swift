@@ -48,9 +48,15 @@ struct RoutineDetailView: View {
         Array(Set(itens.compactMap { StandardsData.porId($0.standardID)?.musculo })).sorted { $0.rawValue < $1.rawValue }
     }
 
-    private func anterior(_ standardID: String) -> WorkoutSet? {
-        let minhas = todasSeries.filter { $0.exercicioID == standardID }
-        return minhas.max { $0.data < $1.data }
+    /// Séries do último treino deste workout; sem historico dele, as mais recentes de outros.
+    private func anteriores(_ standardID: String, total: Int) -> [WorkoutSet] {
+        let todas = todasSeries.filter { $0.exercicioID == standardID }
+        let deste = todas.filter { $0.rotinaUID == rotina.uid.uuidString }
+        let base = deste.isEmpty ? todas : deste
+        guard let ultima = base.map({ $0.data }).max() else { return [] }
+        let cal = Calendar.current
+        let dia = base.filter { cal.isDate($0.data, inSameDayAs: ultima) }.sorted { $0.data < $1.data }
+        return Array(dia.suffix(max(1, total)))
     }
 
     private func recorde(_ standardID: String) -> String? {
@@ -128,7 +134,7 @@ struct RoutineDetailView: View {
                                             .font(.system(size: 13))
                                             .foregroundStyle(.white)
                                             .frame(width: 44, alignment: .leading)
-                                        Text(numero == 1 ? anteriorTexto(item.standardID) : "—")
+                                        Text(anteriorTexto(item.standardID, numero - 1, item.seriesAlvo))
                                             .font(.system(size: 12))
                                             .foregroundStyle(Color.gymMuted)
                                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -208,14 +214,16 @@ struct RoutineDetailView: View {
             .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color(hex: "2A3345"), lineWidth: 1))
     }
 
-    private func anteriorTexto(_ standardID: String) -> String {
-        guard let serie = anterior(standardID) else { return "—" }
+    private func anteriorTexto(_ standardID: String, _ numero: Int, _ total: Int) -> String {
+        let lista = anteriores(standardID, total: total)
+        guard numero < lista.count else { return "—" }
+        let serie = lista[numero]
         return "\(String(format: "%.1f", serie.pesoKg).replacingOccurrences(of: ".0", with: "")) × \(serie.reps)"
     }
 
     /// Cria a sessão e uma linha por série-alvo, para o registo em tempo real.
     private func comecar() {
-        let sessao = TrainingSession(rotinaNome: rotina.nome)
+        let sessao = TrainingSession(rotinaNome: rotina.nome, rotinaUID: rotina.uid.uuidString)
         context.insert(sessao)
         var ordem = 0
         for item in itens {

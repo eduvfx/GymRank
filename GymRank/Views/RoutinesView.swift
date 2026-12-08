@@ -256,6 +256,11 @@ struct RoutineEditorView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(escolha.nome).font(.system(size: 14, weight: .semibold))
                                     Text(escolha.parte.nome).font(.caption2).foregroundStyle(.secondary)
+                                    if let recorde = recorde(escolha.standardID) {
+                                        Text("PR " + recorde)
+                                            .font(.system(size: 10, weight: .semibold))
+                                            .foregroundStyle(Color(hex: "F0B429"))
+                                    }
                                 }
                                 Spacer()
                             }
@@ -280,7 +285,7 @@ struct RoutineEditorView: View {
                                     Text(anteriorTexto(escolha.standardID, numero, escolha.series))
                                         .font(.system(size: 12))
                                         .foregroundStyle(Color.gymMuted)
-                                        .frame(width: 62, alignment: .leading)
+                                        .frame(width: 62, alignment: .center)
                                     campoNumero(escolha.kg(numero), dica: "—") { texto in
                                         mudar(escolha.id) { alvo in
                                             var lista = alvo.kgPorSerie
@@ -386,23 +391,20 @@ struct RoutineEditorView: View {
     }
 
     private func campoNumero(_ valor: String, dica: String, mudar: @escaping (String) -> Void) -> some View {
-        TextField("", text: Binding(get: { valor }, set: { mudar($0) }))
-            .keyboardType(.decimalPad)
-            .multilineTextAlignment(.center)
-            .font(.system(size: 13))
-            .foregroundStyle(.white)
+        CampoNumerico(valor: valor, dica: dica, mudar: mudar)
             .frame(maxWidth: .infinity)
             .frame(height: 34)
-            .background(RoundedRectangle(cornerRadius: 8).fill(Color(hex: "0F1420")))
-            .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color(hex: "2A3345"), lineWidth: 1))
-            .overlay(alignment: .leading) {
-                if valor.isEmpty {
-                    Text(dica)
-                        .font(.system(size: 13))
-                        .foregroundStyle(Color.gymMuted)
-                        .padding(.leading, 10)
-                }
-            }
+    }
+
+    private func recorde(_ standardID: String) -> String? {
+        let minhas = todasSeries.filter { $0.exercicioID == standardID }
+        guard let melhor = minhas.max(by: {
+            RankEngine.oneRepMax(pesoKg: $0.pesoKg, reps: $0.reps) < RankEngine.oneRepMax(pesoKg: $1.pesoKg, reps: $1.reps)
+        }) else { return nil }
+        let peso = String(format: "%.1f", melhor.pesoKg).replacingOccurrences(of: ".0", with: "")
+        let um = String(format: "%.1f", RankEngine.oneRepMax(pesoKg: melhor.pesoKg, reps: melhor.reps))
+            .replacingOccurrences(of: ".0", with: "")
+        return "\(peso) × \(melhor.reps)  ·  \(um) kg"
     }
 
 
@@ -581,3 +583,48 @@ struct ExercicioPickerList: View {
         .padding(.vertical, 6)
         .background(RoundedRectangle(cornerRadius: 9).fill(Color(hex: "0F1420")))
     }
+
+struct CampoNumerico: UIViewRepresentable {
+    let valor: String
+    let dica: String
+    let mudar: (String) -> Void
+
+    func makeCoordinator() -> Coordenador { Coordenador(self) }
+
+    func makeUIView(context: Context) -> UITextField {
+        let campo = UITextField()
+        campo.delegate = context.coordinator
+        campo.textAlignment = .center
+        campo.keyboardType = .decimalPad
+        campo.textColor = .white
+        campo.font = .systemFont(ofSize: 13)
+        campo.backgroundColor = UIColor(Color(hex: "0F1420"))
+        campo.layer.cornerRadius = 8
+        campo.layer.borderWidth = 1
+        campo.layer.borderColor = UIColor(Color(hex: "2A3345")).cgColor
+        campo.attributedPlaceholder = NSAttributedString(
+            string: dica,
+            attributes: [.foregroundColor: UIColor(Color(hex: "93A0B5"))]
+        )
+        campo.text = valor
+        campo.addTarget(context.coordinator, action: #selector(Coordenador.mudou(_:)), for: .editingChanged)
+        return campo
+    }
+
+    func updateUIView(_ campo: UITextField, context: Context) {
+        if campo.text != valor { campo.text = valor }
+    }
+
+    final class Coordenador: NSObject, UITextFieldDelegate {
+        var pai: CampoNumerico
+        init(_ pai: CampoNumerico) { self.pai = pai }
+
+        @objc func mudou(_ campo: UITextField) {
+            pai.mudar(campo.text ?? "")
+        }
+
+        func textFieldDidBeginEditing(_ campo: UITextField) {
+            campo.selectAll(nil)
+        }
+    }
+}

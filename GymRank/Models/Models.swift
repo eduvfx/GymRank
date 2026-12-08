@@ -74,9 +74,12 @@ final class WorkoutSet {
     var umRM: Double
     /// Pontuação de rank no momento do registo: mudar o perfil não reescreve o passado.
     var pontuacaoGuardada: Double?
+    /// Workout de onde veio o registo (vazio quando vem da calculadora).
+    var rotinaUID: String = ""
 
     init(exercicioID: String, standardID: String?, pesoKg: Double, reps: Int, series: Int,
-         data: Date = .now, umRM: Double? = nil, pontuacaoGuardada: Double? = nil) {
+         data: Date = .now, umRM: Double? = nil, pontuacaoGuardada: Double? = nil,
+         rotinaUID: String = "") {
         self.exercicioID = exercicioID
         self.standardID = standardID
         self.pesoKg = pesoKg
@@ -85,6 +88,7 @@ final class WorkoutSet {
         self.data = data
         self.umRM = umRM ?? RankEngine.oneRepMax(pesoKg: pesoKg, reps: reps)
         self.pontuacaoGuardada = pontuacaoGuardada
+        self.rotinaUID = rotinaUID
     }
 
     var volume: Double { pesoKg * Double(reps) * Double(series) }
@@ -146,13 +150,15 @@ final class RoutineItem {
 final class TrainingSession {
     var uid: UUID
     var rotinaNome: String
+    var rotinaUID: String = ""
     var inicio: Date
     var fim: Date?
     var concluida: Bool
 
-    init(rotinaNome: String, inicio: Date = .now) {
+    init(rotinaNome: String, inicio: Date = .now, rotinaUID: String = "") {
         self.uid = UUID()
         self.rotinaNome = rotinaNome
+        self.rotinaUID = rotinaUID
         self.inicio = inicio
         self.fim = nil
         self.concluida = false

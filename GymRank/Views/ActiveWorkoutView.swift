@@ -209,7 +209,8 @@ struct ActiveWorkoutView: View {
                                               SnapshotRank.pontuacao(pesoKg: serie.pesoKg, reps: max(1, serie.reps),
                                                                      entry: entry, perfil: perfil)
                                           }
-                                      }))
+                                      },
+                                      rotinaUID: sessao.rotinaUID))
         }
         sessao.fim = .now
         sessao.concluida = true
