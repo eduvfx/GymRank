@@ -365,6 +365,7 @@ enum ExerciciosEstimados {
         "single-leg-seated-curl",
         "cable-wrist-curl",
         "low-cable-crossover",
+        "hack-squat-calf-raise",
     ]
 
     static func contem(_ slug: String) -> Bool { slugs.contains(slug) }

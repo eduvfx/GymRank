@@ -10245,5 +10245,28 @@
   "expoente_bw": 0.225,
   "fonte": "estimado a partir de cable-crossover (x0,9)",
   "imagem": "repdb:cable-fly"
+ },
+ "hack-squat-calf-raise": {
+  "nome": "Hack Squat Calf Raise",
+  "parte_corpo": "Legs",
+  "musculo": "calves",
+  "unidade": "kg",
+  "limiares_homem": {
+   "beginner": 67.5,
+   "novice": 118.8,
+   "intermediate": 187.1,
+   "advanced": 270.8,
+   "elite": 365.8
+  },
+  "limiares_mulher": {
+   "beginner": 38.9,
+   "novice": 76.0,
+   "intermediate": 127.3,
+   "advanced": 192.8,
+   "elite": 266.9
+  },
+  "expoente_bw": 0.211,
+  "fonte": "estimado a partir de sled-press-calf-raise (x0,95)",
+  "imagem": "repdb:leg-press-calf-raise"
  }
 }
