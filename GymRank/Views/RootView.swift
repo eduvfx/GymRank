@@ -17,6 +17,7 @@ struct RootView: View {
     @State private var jaCompleto = false
     @State private var sessao = Sessao.carregar()
     @State private var treinoAberto = false
+    @State private var aCancelar = false
     @Query private var sessoesTreino: [TrainingSession]
     @AppStorage("idioma") private var idioma = "pt"
 
@@ -108,17 +109,25 @@ struct RootView: View {
                 }
                 Spacer()
                 Button {
-                    Sessao.limpar()
-                    sessao = nil
-                    treinoAberto = false
+                    aCancelar = true
                 } label: {
-                    Text("✓")
-                        .font(.system(size: 15, weight: .black))
-                        .foregroundStyle(Color(hex: "0B0E14"))
+                    Text("✕")
+                        .font(.system(size: 14, weight: .bold))
+                        .foregroundStyle(Color(hex: "FF6B6B"))
                         .frame(width: 30, height: 30)
-                        .background(Circle().fill(Color.gymAccent))
+                        .background(Circle().fill(Color(hex: "FF6B6B").opacity(0.15)))
                 }
                 .buttonStyle(.plain)
+                .alert(Textos.t("Cancelar o treino?", "Cancel this workout?"), isPresented: $aCancelar) {
+                    Button(Textos.t("Voltar", "Back"), role: .cancel) { }
+                    Button(Textos.t("Cancelar treino", "Cancel workout"), role: .destructive) {
+                        Sessao.limpar()
+                        sessao = nil
+                        treinoAberto = false
+                    }
+                } message: {
+                    Text(Textos.t("Perdes o que está registado nesta sessão.", "You lose everything recorded in this session."))
+                }
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 9)
