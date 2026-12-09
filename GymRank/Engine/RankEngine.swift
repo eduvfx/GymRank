@@ -364,6 +364,7 @@ enum ExerciciosEstimados {
         "single-leg-lying-curl",
         "single-leg-seated-curl",
         "cable-wrist-curl",
+        "cable-reverse-wrist-curl",
         "low-cable-crossover",
         "hack-squat-calf-raise",
         "neutral-grip-lat-pulldown",

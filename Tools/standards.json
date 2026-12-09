@@ -10291,5 +10291,28 @@
   "expoente_bw": 0.696,
   "fonte": "liftoff: neutral grip vs lat pulldown, mesma carga 41x10 e 107x10 -> +1 nivel constante (x1,052)",
   "imagem": "repdb:lat-pulldown"
+ },
+ "cable-reverse-wrist-curl": {
+  "nome": "Cable Reverse Wrist Curl",
+  "parte_corpo": "Arms",
+  "musculo": "forearm",
+  "unidade": "kg",
+  "limiares_homem": {
+   "beginner": 2.3,
+   "novice": 15.8,
+   "intermediate": 41.8,
+   "advanced": 80.2,
+   "elite": 128.8
+  },
+  "limiares_mulher": {
+   "beginner": 1.1,
+   "novice": 9.0,
+   "intermediate": 24.9,
+   "advanced": 47.5,
+   "elite": 75.7
+  },
+  "expoente_bw": 0.234,
+  "fonte": "liftoff: mesmo desvio do cable wrist curl sobre o wrist curl (x1,13) aplicado ao reverse wrist curl",
+  "imagem": "site:reverse-wrist-curl"
  }
 }
