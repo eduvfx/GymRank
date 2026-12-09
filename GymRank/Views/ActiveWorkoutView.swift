@@ -80,7 +80,13 @@ struct ActiveWorkoutView: View {
             .sheet(isPresented: $mostrarCatalogo) {
                 CatalogoTreinoSheet(sessao: sessao, descanso: descansoPadrao)
             }
-            .onAppear { decorrido = Int(Date.now.timeIntervalSince(sessao.inicio)) }
+            .onAppear {
+                decorrido = Int(Date.now.timeIntervalSince(sessao.inicio))
+                if let activa = Sessao.carregar(), let fim = activa.descansoFim {
+                    let restante = Int(fim.timeIntervalSinceNow.rounded())
+                    if restante > 1 { descanso.iniciar(segundos: restante) }
+                }
+            }
             .onReceive(Timer.publish(every: 1, on: .main, in: .common).autoconnect()) { _ in
                 decorrido = Int(Date.now.timeIntervalSince(sessao.inicio))
             }
@@ -245,7 +251,7 @@ struct SerieLinha: View {
             Spacer()
             botaoConcluir
         }
-        .padding(.vertical, 3)
+        .padding(.vertical, 6)
         .padding(.horizontal, 4)
         .background(RoundedRectangle(cornerRadius: 9)
             .fill(serie.concluida ? Color.green.opacity(0.16) : Color.clear))
