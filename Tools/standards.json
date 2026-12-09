@@ -10114,21 +10114,21 @@
   "musculo": "quads",
   "unidade": "kg",
   "limiares_homem": {
-   "beginner": 23.7,
-   "novice": 37.4,
-   "intermediate": 54.5,
-   "advanced": 75.4,
-   "elite": 98.5
+   "beginner": 21.5,
+   "novice": 34.0,
+   "intermediate": 49.5,
+   "advanced": 68.5,
+   "elite": 89.5
   },
   "limiares_mulher": {
-   "beginner": 13.2,
-   "novice": 20.9,
-   "intermediate": 30.3,
-   "advanced": 41.8,
-   "elite": 55.0
+   "beginner": 12.0,
+   "novice": 19.0,
+   "intermediate": 27.5,
+   "advanced": 38.0,
+   "elite": 50.0
   },
   "expoente_bw": 0.6,
-  "fonte": "estimado a partir do leg extension (strengthlevel), unica perna a 55% do bilateral",
+  "fonte": "liftoff: mesma divisao a metade da carga (17x10 vs 34x10, 70x10 vs 140x10) -> x0,5 do leg extension",
   "imagem": "site:single-leg-extension"
  },
  "single-leg-lying-curl": {
@@ -10229,21 +10229,21 @@
   "musculo": "upper_chest",
   "unidade": "kg",
   "limiares_homem": {
-   "beginner": 6.3,
-   "novice": 16.2,
-   "intermediate": 31.5,
-   "advanced": 51.3,
-   "elite": 75.6
+   "beginner": 4.3,
+   "novice": 11.0,
+   "intermediate": 21.3,
+   "advanced": 34.8,
+   "elite": 51.2
   },
   "limiares_mulher": {
-   "beginner": 3.6,
-   "novice": 9.0,
-   "intermediate": 17.1,
-   "advanced": 27.9,
-   "elite": 40.5
+   "beginner": 2.4,
+   "novice": 6.1,
+   "intermediate": 11.6,
+   "advanced": 18.9,
+   "elite": 27.4
   },
   "expoente_bw": 0.225,
-  "fonte": "estimado a partir de cable-crossover (x0,9)",
+  "fonte": "liftoff: low cable vs cable fly, delta -3 a 7x10 e -4 a 51x7 -> x0,61",
   "imagem": "repdb:cable-fly"
  },
  "hack-squat-calf-raise": {
@@ -10252,21 +10252,21 @@
   "musculo": "calves",
   "unidade": "kg",
   "limiares_homem": {
-   "beginner": 67.5,
-   "novice": 118.8,
-   "intermediate": 187.1,
-   "advanced": 270.8,
-   "elite": 365.8
+   "beginner": 78.1,
+   "novice": 137.5,
+   "intermediate": 216.7,
+   "advanced": 313.5,
+   "elite": 423.5
   },
   "limiares_mulher": {
-   "beginner": 38.9,
-   "novice": 76.0,
-   "intermediate": 127.3,
-   "advanced": 192.8,
-   "elite": 266.9
+   "beginner": 45.1,
+   "novice": 88.0,
+   "intermediate": 147.4,
+   "advanced": 223.3,
+   "elite": 309.1
   },
   "expoente_bw": 0.211,
-  "fonte": "estimado a partir de sled-press-calf-raise (x0,95)",
+  "fonte": "liftoff: hack squat calf vs sled press calf, +1 nivel a 71x10 e 150x10, +2 a 285x7 -> x1,10",
   "imagem": "repdb:leg-press-calf-raise"
  },
  "neutral-grip-lat-pulldown": {
