@@ -476,8 +476,7 @@ struct WorkoutResumoView: View {
 
     private var total: Int { entradas.reduce(0) { $0 + $1.ganho } }
     private var barraGlobal: Double {
-        let resto = total % 100
-        return total > 0 ? Double(max(resto, 1)) / 100 : 0
+        Double(posicaoGeral?.lp ?? 0) / 99
     }
 
     var body: some View {
