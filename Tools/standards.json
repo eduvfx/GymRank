@@ -10183,21 +10183,21 @@
   "musculo": "forearm",
   "unidade": "kg",
   "limiares_homem": {
-   "beginner": 5.4,
-   "novice": 17.1,
-   "intermediate": 36.9,
-   "advanced": 63.9,
-   "elite": 98.1
+   "beginner": 6.8,
+   "novice": 21.4,
+   "intermediate": 46.2,
+   "advanced": 80.0,
+   "elite": 122.9
   },
   "limiares_mulher": {
-   "beginner": 0.9,
-   "novice": 8.1,
-   "intermediate": 21.6,
-   "advanced": 41.4,
-   "elite": 66.6
+   "beginner": 1.1,
+   "novice": 10.1,
+   "intermediate": 27.1,
+   "advanced": 51.9,
+   "elite": 83.4
   },
   "expoente_bw": 0.234,
-  "fonte": "estimado a partir do wrist curl (strengthlevel), cabo a 90% da barra",
+  "fonte": "liftoff: cable wrist vs wrist curl, delta +2/+1/0 a 6x10, 19x10 e 71x7 -> x1,13",
   "imagem": "site:cable-wrist-curl"
  },
  "chest-supported-t-bar-row": {
