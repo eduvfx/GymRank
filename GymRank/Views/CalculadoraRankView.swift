@@ -269,6 +269,10 @@ struct CalculadoraRankView: View {
     }
 
     @ViewBuilder
+    private var calculosDaPagina: [WorkoutSet] {
+        registos.filter { $0.rotinaUID.isEmpty }
+    }
+
     private var historicoCalculos: some View {
         if !calculosLocais.isEmpty {
             SectionTitle(text: Textos.t("Cálculos desta sessão", "This session"))
@@ -276,10 +280,10 @@ struct CalculadoraRankView: View {
                 linhaLocal(calculo)
             }
         }
-        if !registos.isEmpty {
+        if !calculosDaPagina.isEmpty {
             SectionTitle(text: Textos.t("Histórico dos cálculos", "History"))
                 .accessibilityIdentifier("historicoCalculos")
-            ForEach(registos.prefix(20)) { registo in
+            ForEach(calculosDaPagina.prefix(20)) { registo in
                 linhaHistorico(registo)
             }
         }
