@@ -268,7 +268,6 @@ struct CalculadoraRankView: View {
         }
     }
 
-    @ViewBuilder
     private var calculosDaPagina: [WorkoutSet] {
         registos.filter { $0.rotinaUID.isEmpty }
     }
