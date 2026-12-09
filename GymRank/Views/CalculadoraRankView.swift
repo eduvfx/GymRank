@@ -158,6 +158,7 @@ struct CalculadoraRankView: View {
                         .padding(10)
                         .background(RoundedRectangle(cornerRadius: 10).fill(Color.gymCard2))
                         .onChange(of: pesoTexto) { _, novo in
+                            if novo.contains(",") { pesoTexto = novo.replacingOccurrences(of: ",", with: ".") }
                             if let valor = Double(novo.replacingOccurrences(of: ",", with: ".")) {
                                 peso = max(0, min(500, valor))
                             }
