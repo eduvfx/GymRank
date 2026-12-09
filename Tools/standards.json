@@ -10291,5 +10291,28 @@
   "expoente_bw": 0.696,
   "fonte": "estimado a partir de lat-pulldown (x0,95)",
   "imagem": "repdb:lat-pulldown"
+ },
+ "iso-lateral-row": {
+  "nome": "Iso-Lateral Row",
+  "parte_corpo": "Back",
+  "musculo": "upper_back",
+  "unidade": "kg",
+  "limiares_homem": {
+   "beginner": 36.9,
+   "novice": 60.3,
+   "intermediate": 90.0,
+   "advanced": 126.9,
+   "elite": 167.4
+  },
+  "limiares_mulher": {
+   "beginner": 18.9,
+   "novice": 31.5,
+   "intermediate": 47.7,
+   "advanced": 67.5,
+   "elite": 90.0
+  },
+  "expoente_bw": 0.994,
+  "fonte": "estimado a partir de machine-row (x0,9)",
+  "imagem": "repdb:machine-row"
  }
 }
