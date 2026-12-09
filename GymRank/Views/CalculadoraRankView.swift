@@ -272,6 +272,7 @@ struct CalculadoraRankView: View {
         registos.filter { $0.rotinaUID.isEmpty }
     }
 
+    @ViewBuilder
     private var historicoCalculos: some View {
         if !calculosLocais.isEmpty {
             SectionTitle(text: Textos.t("Cálculos desta sessão", "This session"))
