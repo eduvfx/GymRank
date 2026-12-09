@@ -16,12 +16,17 @@ struct ExerciseDetailView: View {
     @Query private var sets: [WorkoutSet]
     @Environment(\.modelContext) private var contexto
     @State private var confirmarApagar = false
+    @State private var aEditarPR = false
 
     private var summary: RankSummary {
         RankSummary.compute(profile: profile, sets: sets, exercises: exercises)
     }
 
     private var chave: String { exercise.standardID }
+
+    private var melhorRegisto: WorkoutSet? {
+        sets.filter { $0.standardID == chave }.max { $0.umRM < $1.umRM }
+    }
 
     private var meu: ExerciseRank? { summary.exercises.first { $0.id == chave } }
 
@@ -64,6 +69,13 @@ struct ExerciseDetailView: View {
         } message: {
             Text(Textos.t("Todos os registos deste exercício são apagados e o rank volta a vazio.", "Every record for this exercise is deleted and the rank resets to empty."))
         }
+        .sheet(isPresented: $aEditarPR) {
+            if let registo = melhorRegisto {
+                EditarPRSheet(registo: registo, entry: exercise.standard, profile: profile) {
+                    try? contexto.save()
+                }
+            }
+        }
         .navigationTitle(exercise.nome)
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -82,6 +94,19 @@ struct ExerciseDetailView: View {
                         SectionTitle(text: musculo.nome)
                     }
                     Spacer()
+                    if melhorRegisto != nil {
+                        Button {
+                            aEditarPR = true
+                        } label: {
+                            Image(systemName: "pencil")
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundStyle(Color.gymAccent)
+                                .padding(6)
+                                .background(Circle().fill(Color.gymAccent.opacity(0.12)))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("editarPR")
+                    }
                     if meu != nil {
                         Button {
                             confirmarApagar = true
@@ -243,4 +268,79 @@ struct ExerciseDetailView: View {
         atual ? posicao.rank.color.opacity(0.5) : Color.gymLine
     }
 
+}
+
+
+struct EditarPRSheet: View {
+    @Bindable var registo: WorkoutSet
+    let entry: StandardEntry?
+    let profile: UserProfile
+    let onGuardar: () -> Void
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var kg: String = ""
+    @State private var reps: String = ""
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section(Textos.t("Peso e repetições do recorde", "Record weight and reps")) {
+                    HStack {
+                        Text("kg")
+                        Spacer()
+                        TextField("kg", text: $kg)
+                            .keyboardType(.decimalPad)
+                            .multilineTextAlignment(.trailing)
+                            .foregroundStyle(.white)
+                    }
+                    HStack {
+                        Text("reps")
+                        Spacer()
+                        TextField("reps", text: $reps)
+                            .keyboardType(.numberPad)
+                            .multilineTextAlignment(.trailing)
+                            .foregroundStyle(.white)
+                    }
+                }
+                Section {
+                    Text(Textos.t("O rank e o LP são recalculados com os valores novos.",
+                                  "Rank and LP are recalculated with the new values."))
+                        .font(.caption)
+                        .foregroundStyle(Color.gymMuted)
+                }
+            }
+            .navigationTitle(Textos.t("Editar recorde", "Edit record"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(Textos.t("Cancelar", "Cancel")) { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(Textos.t("Guardar", "Save")) {
+                        guardar()
+                        dismiss()
+                    }
+                    .bold()
+                }
+            }
+            .onAppear {
+                kg = String(format: "%.1f", registo.pesoKg)
+                if kg.hasSuffix(".0") { kg = String(kg.dropLast(2)) }
+                reps = "\(registo.reps)"
+            }
+        }
+    }
+
+    private func guardar() {
+        guard let peso = Double(kg.replacingOccurrences(of: ",", with: ".")),
+              let repet = Int(reps), repet > 0 else { return }
+        registo.pesoKg = peso
+        registo.reps = repet
+        if let entry {
+            registo.umRM = RankEngine.oneRepMax(pesoKg: peso + profile.pesoKg * entry.fracao, reps: repet)
+            registo.pontuacaoGuardada = SnapshotRank.pontuacao(pesoKg: peso, reps: repet,
+                                                              entry: entry, perfil: profile)
+        }
+        onGuardar()
+    }
 }
