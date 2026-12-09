@@ -30,6 +30,7 @@ struct ActiveWorkoutView: View {
     @State private var decorrido: Int = 0
     @State private var resumoFinal: [EntradaResumoIOS]? = nil
     @State private var aApagar: GrupoSeries? = nil
+    @State private var posicaoGeral: RankPosition? = nil
 
     init(sessao: TrainingSession) {
         self.sessao = sessao
@@ -80,7 +81,7 @@ struct ActiveWorkoutView: View {
                 }
             }
             .sheet(isPresented: Binding(get: { resumoFinal != nil }, set: { if !$0 { resumoFinal = nil } })) {
-                WorkoutResumoView(entradas: resumoFinal ?? []) {
+                WorkoutResumoView(entradas: resumoFinal ?? [], posicaoGeral: posicaoGeral) {
                     resumoFinal = nil
                     dismiss()
                 }
@@ -268,6 +269,11 @@ struct ActiveWorkoutView: View {
         sessao.concluida = true
         try? context.save()
         resumoFinal = calcularEntradas()
+        if let perfil = perfis.first {
+            let todos = (try? context.fetch(FetchDescriptor<WorkoutSet>())) ?? []
+            let catalogo = (try? context.fetch(FetchDescriptor<Exercise>())) ?? []
+            posicaoGeral = RankSummary.compute(profile: perfil, sets: todos, exercises: catalogo).overallPosition
+        }
     }
 
     private func calcularEntradas() -> [EntradaResumoIOS] {
@@ -451,6 +457,7 @@ struct EntradaResumoIOS: Identifiable {
 
 struct WorkoutResumoView: View {
     let entradas: [EntradaResumoIOS]
+    let posicaoGeral: RankPosition?
     let onContinuar: () -> Void
 
     @State private var animar = false
@@ -475,10 +482,10 @@ struct WorkoutResumoView: View {
                              ? "+\(total / 100) ↑ · \(total) LP"
                              : "+\(total) LP")
                             .font(.system(size: 18, weight: .black))
-                            .foregroundStyle(Color(hex: "4ADE80"))
+                            .foregroundStyle(posicaoGeral?.cor ?? Color.gymMuted)
                         Spacer()
                     }
-                    barra(valor: barraGlobal, cor: Color.gymAccent, altura: 10)
+                    barra(valor: barraGlobal, cor: posicaoGeral?.cor ?? Color.gymAccent, altura: 10)
 
                     ForEach(entradas) { entrada in
                         HStack(spacing: 12) {
