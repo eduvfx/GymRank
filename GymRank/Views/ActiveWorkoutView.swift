@@ -32,6 +32,8 @@ struct ActiveWorkoutView: View {
     @State private var aApagar: GrupoSeries? = nil
     @State private var posicaoGeral: RankPosition? = nil
     @State private var ganhoGeralFinal = 0
+    @State private var lpGeralFinal = 0
+    @State private var lpsPorExercicio: [String: Int] = [:]
 
     init(sessao: TrainingSession) {
         self.sessao = sessao
@@ -83,7 +85,9 @@ struct ActiveWorkoutView: View {
                 }
             }
             .sheet(isPresented: Binding(get: { resumoFinal != nil }, set: { if !$0 { resumoFinal = nil } })) {
-                WorkoutResumoView(entradas: resumoFinal ?? [], posicaoGeral: posicaoGeral, ganhoGeral: ganhoGeralFinal) {
+                WorkoutResumoView(entradas: resumoFinal ?? [], posicaoGeral: posicaoGeral,
+                                  ganhoGeral: ganhoGeralFinal, lpGeral: lpGeralFinal,
+                                  lps: lpsPorExercicio) {
                     resumoFinal = nil
                     dismiss()
                 }
@@ -281,6 +285,8 @@ struct ActiveWorkoutView: View {
             let catalogo = (try? context.fetch(FetchDescriptor<Exercise>())) ?? []
             let sumario = RankSummary.compute(profile: perfil, sets: todos, exercises: catalogo)
             posicaoGeral = sumario.overallPosition
+            lpGeralFinal = sumario.overallLP ?? 0
+            lpsPorExercicio = Dictionary(uniqueKeysWithValues: sumario.exercises.map { ($0.id, $0.lp) })
             if let depois = sumario.overall, let antes = antesGeral {
                 ganhoGeralFinal = max(0, Int(((depois - antes) * 100).rounded()))
             }
@@ -470,13 +476,15 @@ struct WorkoutResumoView: View {
     let entradas: [EntradaResumoIOS]
     let posicaoGeral: RankPosition?
     let ganhoGeral: Int
+    let lpGeral: Int
+    let lps: [String: Int]
     let onContinuar: () -> Void
 
     @State private var animar = false
 
     private var total: Int { entradas.reduce(0) { $0 + $1.ganho } }
     private var barraGlobal: Double {
-        Double(posicaoGeral?.lp ?? 0) / 99
+        Double(lpGeral) / 99
     }
 
     var body: some View {
@@ -492,9 +500,12 @@ struct WorkoutResumoView: View {
                         if let posicao = posicaoGeral {
                             RankBadge(position: posicao, compact: false)
                         }
-                        Text("+\(ganhoGeral) LP")
-                            .font(.system(size: 18, weight: .black))
+                        Text("\(lpGeral) LP")
+                            .font(.system(size: 20, weight: .black))
                             .foregroundStyle(posicaoGeral?.cor ?? Color.gymMuted)
+                        Text("+\(ganhoGeral)")
+                            .font(.system(size: 13, weight: .bold))
+                            .foregroundStyle(Color.gymMuted)
                         Spacer()
                     }
                     barra(valor: barraGlobal, cor: posicaoGeral?.cor ?? Color.gymAccent, altura: 10)
@@ -507,9 +518,12 @@ struct WorkoutResumoView: View {
                                     .foregroundStyle(.white)
                                 HStack(spacing: 8) {
                                     RankBadge(position: entrada.posicao, compact: true)
-                                    Text("+\(entrada.ganho) LP")
+                                    Text("\(lps[entrada.id] ?? 0) LP")
                                         .font(.system(size: 12, weight: .bold))
                                         .foregroundStyle(entrada.posicao.cor)
+                                    Text("+\(entrada.ganho)")
+                                        .font(.system(size: 11, weight: .semibold))
+                                        .foregroundStyle(Color.gymMuted)
                                 }
                                 barra(valor: animar ? entrada.fraccao : 0, cor: entrada.posicao.cor, altura: 6)
                             }
