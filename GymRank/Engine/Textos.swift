@@ -13,8 +13,6 @@ enum Idioma: String, CaseIterable, Identifiable {
     }
 }
 
-/// Tradução da interface. O português é a chave; o inglês é a alternativa.
-/// Os nomes dos exercícios ficam iguais nas duas línguas, porque são nomes próprios.
 enum Textos {
     static var idioma: Idioma {
         Idioma(rawValue: UserDefaults.standard.string(forKey: "idioma") ?? "pt") ?? .pt

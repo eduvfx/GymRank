@@ -1,9 +1,3 @@
-//
-//  ExerciseDetailView.swift
-//  GymRank
-//
-//  Detalhe do exercício: posição actual, 1RM e a escada completa de 22 níveis.
-//
 
 import SwiftUI
 import SwiftData
@@ -79,8 +73,6 @@ struct ExerciseDetailView: View {
         .navigationTitle(exercise.nome)
         .navigationBarTitleDisplayMode(.inline)
     }
-
-    // MARK: - Blocos separados (uma expressão enorme rebenta o type-checker)
 
     private var cabecalho: some View {
         GymCard {
@@ -269,7 +261,6 @@ struct ExerciseDetailView: View {
     }
 
 }
-
 
 struct EditarPRSheet: View {
     @Bindable var registo: WorkoutSet

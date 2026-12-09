@@ -1,9 +1,3 @@
-//
-//  ProfileView.swift
-//  GymRank
-//
-//  Perfil: dados que alimentam o cálculo, estado do catálogo e créditos.
-//
 
 import SwiftUI
 import SwiftData

@@ -1,9 +1,3 @@
-//
-//  Theme.swift
-//  GymRank
-//
-//  Linguagem visual: fundo escuro, uma cor por rank e cartões arredondados.
-//
 
 import SwiftUI
 
@@ -29,8 +23,6 @@ extension Color {
 extension Rank {
     var color: Color { Color(hex: hex) }
 
-    /// Cores do rank. No Olympia é um gradiente de cristal (branco dominante);
-    /// nos outros é a mesma cor repetida, para o desenho ser sempre um gradiente.
     var cores: [Color] {
         if self == .olympia {
             return [Color(hex: "FFFFFF"), Color(hex: "DBE7FF"), Color(hex: "B2A0FF"), Color(hex: "E8EEFF"), Color(hex: "FFFFFF")]
@@ -94,7 +86,6 @@ struct RankBadge: View {
     }
 }
 
-/// Anel de progresso do rank geral. No Olympia mostra os pontos acumulados.
 struct RankRing: View {
     let position: RankPosition?
     let progress: Double
@@ -147,7 +138,6 @@ struct RankRing: View {
     }
 }
 
-/// Barra fina de progresso para o nível seguinte.
 struct RankProgressBar: View {
     let position: RankPosition?
     let progress: Double
@@ -169,7 +159,6 @@ struct RankProgressBar: View {
     }
 }
 
-/// Cartão padrão da aplicação.
 struct GymCard<Content: View>: View {
     var padding: CGFloat = 14
     @ViewBuilder var content: Content

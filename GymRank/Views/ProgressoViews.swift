@@ -8,7 +8,6 @@ struct BodyGraph: View {
         musculos.first { $0.muscle == musculo }?.position?.rank.color ?? Color(hex: "56617A")
     }
 
-    /// No Olympia o músculo leva o gradiente de cristal; nos outros, a cor plana do rank.
     private func estilo(_ musculo: Muscle) -> AnyShapeStyle {
         guard let rank = musculos.first(where: { $0.muscle == musculo })?.position?.rank else {
             return AnyShapeStyle(Color(hex: "56617A"))

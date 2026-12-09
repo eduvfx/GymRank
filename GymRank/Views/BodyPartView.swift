@@ -1,9 +1,3 @@
-//
-//  BodyPartView.swift
-//  GymRank
-//
-//  Lista dos exercícios de uma parte do corpo, cada um com a sua posição na escada.
-//
 
 import SwiftUI
 import SwiftData
@@ -64,8 +58,6 @@ struct BodyPartView: View {
         .navigationTitle(muscle?.nome ?? part.nome)
         .navigationBarTitleDisplayMode(.inline)
     }
-
-    // MARK: - Blocos separados (uma expressão enorme rebenta o type-checker)
 
     private var cabecalho: some View {
         GymCard {

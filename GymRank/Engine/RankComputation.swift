@@ -1,10 +1,3 @@
-//
-//  RankComputation.swift
-//  GymRank
-//
-//  Agrega os registos em posições da escada de 22 níveis:
-//  por exercício, por parte do corpo e geral.
-//
 
 import Foundation
 import SwiftData
@@ -18,16 +11,13 @@ struct ExerciseRank: Identifiable {
     let thresholds: RankThresholds
     let lastDate: Date?
 
-    /// Pontos do Olympia (0 nos outros níveis).
     var olympiaPoints: Int { position.isOlympia ? thresholds.olympiaPoints(forUMRM: bestUMRM) : 0 }
 
-    /// LP na mesma escala dos outros ranks: 0...99 em cada nível, sem tecto no Olympia.
     var lp: Int {
         position.isOlympia ? thresholds.olympiaLP(forUMRM: bestUMRM)
                            : min(99, max(0, Int((progress * 100).rounded())))
     }
 
-    /// Pontuação contínua: 0...21 nos níveis normais, sem tecto no Olympia.
     var pontuacaoFixa: Double? = nil
 
     var score: Double {

@@ -1,15 +1,8 @@
-//
-//  ActiveWorkoutView.swift
-//  GymRank
-//
-//  Treino em tempo real: uma linha por série, 1RM ao vivo, descanso e submissão.
-//
 
 import SwiftUI
 import SwiftData
 import Combine
 
-/// Agrupamento das séries da sessão por exercício.
 struct GrupoSeries: Identifiable {
     let nome: String
     let parte: BodyPart
@@ -120,8 +113,6 @@ struct ActiveWorkoutView: View {
             }
         }
     }
-
-    // MARK: - Blocos separados (evita expressões grandes para o type-checker)
 
     private var conteudo: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -241,8 +232,6 @@ struct ActiveWorkoutView: View {
         .background(RoundedRectangle(cornerRadius: 12).fill(Color.gymCard))
     }
 
-    // MARK: - Ações
-
     private func fechar() {
         descanso.parar()
         dismiss()
@@ -318,7 +307,6 @@ struct ActiveWorkoutView: View {
     }
 }
 
-/// Linha editável de uma série.
 struct SerieLinha: View {
     @Bindable var serie: SerieSessao
     let onConcluir: () -> Void
@@ -395,7 +383,6 @@ struct SerieLinha: View {
     }
 }
 
-/// Catálogo para acrescentar exercícios a meio do treino, incluindo por fotografia.
 struct CatalogoTreinoSheet: View {
     let sessao: TrainingSession
     let descanso: Int
@@ -450,8 +437,6 @@ struct CatalogoTreinoSheet: View {
         try? context.save()
     }
 }
-
-
 
 struct EntradaResumoIOS: Identifiable {
     let id: String

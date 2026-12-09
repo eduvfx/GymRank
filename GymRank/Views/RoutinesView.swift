@@ -1,14 +1,7 @@
-//
-//  RoutinesView.swift
-//  GymRank
-//
-//  Separação "Rotinas": lista de rotinas, criação/edição e escolha de exercícios.
-//
 
 import SwiftUI
 import SwiftData
 
-/// Uma escolha de exercício dentro do editor de rotinas (valor imutável, não um modelo).
 struct Escolha: Identifiable, Hashable {
     let id = UUID()
     let nome: String
@@ -200,8 +193,6 @@ struct RoutinesView: View {
     }
 }
 
-// MARK: - Editor de rotina
-
 struct RoutineEditorView: View {
     let rotina: Routine?
 
@@ -383,7 +374,6 @@ struct RoutineEditorView: View {
         }
     }
 
-
     private func cabecalhoEscolha(_ escolha: Escolha) -> some View {
         HStack(spacing: 12) {
             Image(ImagemExercicio.nome(escolha.standardID))
@@ -436,7 +426,6 @@ struct RoutineEditorView: View {
     private func estilo(_ posicao: RankPosition) -> AnyShapeStyle {
         posicao.rank == .olympia ? AnyShapeStyle(posicao.rank.gradiente) : AnyShapeStyle(posicao.rank.color)
     }
-
 
     private func anteriorTexto(_ standardID: String, _ numero: Int, _ total: Int) -> String {
         let minhas = todasSeries
@@ -491,8 +480,6 @@ struct RoutineEditorView: View {
         dismiss()
     }
 }
-
-// MARK: - Lista de exercícios do catálogo (reutilizada no treino)
 
 struct ExercicioPickerList: View {
     let escolhidos: [String]
@@ -661,7 +648,6 @@ struct CampoNumerico: UIViewRepresentable {
             }
             pai.mudar(bruto)
         }
-
 
     }
 }

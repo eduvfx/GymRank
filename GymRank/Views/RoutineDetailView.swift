@@ -1,9 +1,3 @@
-//
-//  RoutineDetailView.swift
-//  GymRank
-//
-//  Detalhe de uma rotina e arranque do treino em tempo real.
-//
 
 import SwiftUI
 import SwiftData
@@ -55,7 +49,6 @@ struct RoutineDetailView: View {
         Array(Set(itens.compactMap { StandardsData.porId($0.standardID)?.musculo })).sorted { $0.rawValue < $1.rawValue }
     }
 
-    /// Séries do último treino deste workout; sem historico dele, as mais recentes de outros.
     private func anteriores(_ standardID: String, total: Int) -> [WorkoutSet] {
         let todas = todasSeries.filter { $0.exercicioID == standardID }
         let deste = todas.filter { $0.rotinaUID == rotina.uid.uuidString }
@@ -202,7 +195,6 @@ struct RoutineDetailView: View {
         dismiss()
     }
 
-
     private func cabecalho(_ item: RoutineItem) -> some View {
         HStack(spacing: 12) {
             Image(ImagemExercicio.nome(item.standardID))
@@ -246,7 +238,6 @@ struct RoutineDetailView: View {
         return "\(String(format: "%.1f", serie.pesoKg).replacingOccurrences(of: ".0", with: "")) × \(serie.reps)"
     }
 
-    /// Cria a sessão e uma linha por série-alvo, para o registo em tempo real.
     private func comecar() {
         Sessao.pedirPermissao()
         _ = Sessao.iniciar(uid: rotina.uid.uuidString, nome: rotina.nome, descanso: descanso)

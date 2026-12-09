@@ -1,9 +1,3 @@
-//
-//  ReorderExercisesView.swift
-//  GymRank
-//
-//  Ecrã próprio para reordenar os exercícios de um workout.
-//
 
 import SwiftUI
 
@@ -66,7 +60,6 @@ struct ReorderExercisesView: View {
                 .listStyle(.plain)
                 .scrollContentBackground(.hidden)
                 .environment(\.editMode, $modoEdicao)
-
 
             }
         }

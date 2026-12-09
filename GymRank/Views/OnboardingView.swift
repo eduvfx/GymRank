@@ -1,9 +1,3 @@
-//
-//  OnboardingView.swift
-//  GymRank
-//
-//  Recolha obrigatória da idade e do peso — sem estes dados não há cálculo de rank.
-//
 
 import SwiftUI
 import SwiftData

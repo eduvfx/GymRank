@@ -1,9 +1,3 @@
-//
-//  HistoryView.swift
-//  GymRank
-//
-//  Histórico de treinos: listar, ver e apagar registos (CRUD).
-//
 
 import SwiftUI
 import SwiftData

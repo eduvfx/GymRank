@@ -1,9 +1,3 @@
-//
-//  DashboardView.swift
-//  GymRank
-//
-//  Painel: rank geral do corpo e rank de cada parte, com o objectivo mais próximo.
-//
 
 import SwiftUI
 import SwiftData

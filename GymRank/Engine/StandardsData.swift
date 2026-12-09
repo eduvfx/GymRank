@@ -1,9 +1,3 @@
-//
-//  StandardsData.swift  —  GERADO POR Tools/gen_standards_ambos.py
-//  Não editar à mão: os valores vêm de Tools/standards.json.
-//
-//  Limiares em kg para o peso de referência (72 kg homens / 68 kg mulheres).
-//  `exp` é o expoente de escala por peso corporal: limiar(BW) = limiar * (BW/BWref)^exp
 
 import Foundation
 

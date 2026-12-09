@@ -1,10 +1,3 @@
-//
-//  RootView.swift
-//  GymRank
-//
-//  Decide entre o assistente de perfil (primeiro arranque) e o separador principal,
-//  e semeia o catálogo de exercícios na primeira execução.
-//
 
 import SwiftUI
 import SwiftData
@@ -59,7 +52,6 @@ struct RootView: View {
         }
     }
 
-    /// Semeia o catálogo com os exercícios que têm rank publicado (pacote incluído, offline).
     private func migrarPontuacoes() {
         guard let perfil = profiles.first else { return }
         let pendentes = registos.filter { $0.pontuacaoGuardada == nil }

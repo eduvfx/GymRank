@@ -1,18 +1,5 @@
-//
-//  RankEngine.swift
-//  GymRank
-//
-//  Motor de ranks. A escada tem 22 níveis:
-//    • Bronze 1-3 · Prata 1-3 · Ouro 1-3 · Platina 1-3 · Diamante 1-3 · Campeão 1-3 · Titã 1-3
-//    • Olympia — nível único, sem divisões, com um sistema de PONTOS INFINITOS
-//      (quanto mais levanta acima do limiar de Elite, mais pontos acumula, sem tecto).
-//
-//  Código puro, sem SwiftData nem SwiftUI, para poder ser testado com os valores reais.
-//
 
 import Foundation
-
-// MARK: - Tipos base
 
 enum Sex: String, Codable, CaseIterable, Identifiable {
     case masculino
@@ -39,7 +26,6 @@ enum BodyPart: String, Codable, CaseIterable, Identifiable {
     }
 }
 
-/// Os oito ranks. Os sete primeiros têm três divisões; o Olympia é um nível único.
 enum Rank: Int, Codable, CaseIterable, Comparable, Identifiable {
     case bronze = 0
     case prata
@@ -104,10 +90,8 @@ enum Rank: Int, Codable, CaseIterable, Comparable, Identifiable {
         }
     }
 
-    /// Quantas divisões este rank tem (Olympia: 1).
     var divisoes: Int { self == .olympia ? 1 : 3 }
 
-    /// Percentil publicado a que corresponde o início deste rank.
     var percentil: String {
         switch self {
         case .bronze: return "abaixo de 5%"
@@ -124,21 +108,18 @@ enum Rank: Int, Codable, CaseIterable, Comparable, Identifiable {
     static func < (lhs: Rank, rhs: Rank) -> Bool { lhs.rawValue < rhs.rawValue }
 }
 
-/// Posição na escada: rank + divisão. São 22 níveis (21 divisões + Olympia).
 struct RankPosition: Equatable, Comparable, Codable, Identifiable {
     let rank: Rank
-    /// 1...3 nos sete primeiros ranks; 1 no Olympia.
+
     let division: Int
 
     var id: Int { index }
 
-    /// 0...21
     var index: Int {
         if rank == .olympia { return RankPosition.total - 1 }
         return rank.rawValue * 3 + (division - 1)
     }
 
-    /// "Diamante 2" ou apenas "Olympia".
     var nome: String { rank == .olympia ? "Olympia" : "\(rank.nome) \(division)" }
 
     var color: String { rank.hex }
@@ -159,12 +140,8 @@ struct RankPosition: Equatable, Comparable, Codable, Identifiable {
     }
 }
 
-// MARK: - Limiares
-
-/// Escada de 22 níveis já ajustada a um utilizador concreto.
 struct RankThresholds: Equatable {
-    /// Limite inferior de cada um dos 22 níveis (cuts[0] = 0, no Bronze 1).
-    /// cuts[21] é a entrada no Olympia.
+
     let cuts: [Double]
 
     var isEmpty: Bool { cuts.count != RankPosition.total }
@@ -177,7 +154,6 @@ struct RankThresholds: Equatable {
         return RankPosition.from(index: idx)
     }
 
-    /// Progresso 0...1 dentro do nível actual. No Olympia devolve 0 (o progresso é por pontos).
     func progress(forUMRM value: Double, position: RankPosition) -> Double {
         guard !isEmpty, !position.isOlympia, position.index < cuts.count - 1 else { return 0 }
         let lo = cuts[position.index]
@@ -186,22 +162,16 @@ struct RankThresholds: Equatable {
         return max(0, min(1, (value - lo) / (hi - lo)))
     }
 
-    /// Pontos infinitos do Olympia: 1000 pontos na entrada e mais 1000 por cada vez
-    /// que o levantamento duplica o limiar de entrada. Sem tecto.
     func olympiaPoints(forUMRM value: Double) -> Int {
         guard olympiaEntry > 0 else { return 0 }
         return max(1000, Int((value / olympiaEntry) * 1000))
     }
 
-    /// LP do Olympia na mesma escala dos outros ranks: 0 ao entrar, 99 ao duplicar
-    /// o limiar de entrada. Sem tecto, porque a escada continua a subir.
     func olympiaLP(forUMRM value: Double) -> Int {
         guard olympiaEntry > 0, value > olympiaEntry else { return 0 }
         return min(999, Int((99 * log2(value / olympiaEntry)).rounded()))
     }
 
-    /// Pontuação contínua usada para agregar:
-    /// 0...21 nos níveis normais; a partir do Olympia cresce sem tecto (21 + excesso).
     func score(forUMRM value: Double) -> Double {
         let p = position(forUMRM: value)
         if p.isOlympia {
@@ -210,14 +180,12 @@ struct RankThresholds: Equatable {
         return Double(p.index) + progress(forUMRM: value, position: p)
     }
 
-    /// Quanto falta, em kg, para o nível seguinte; nil no Olympia (é por pontos).
     func kilosToNext(value: Double) -> (next: RankPosition, falta: Double)? {
         let p = position(forUMRM: value)
         guard let next = p.proximo, next.index < cuts.count else { return nil }
         return (next, max(0, ((cuts[next.index] - value) * 10).rounded() / 10))
     }
 
-    /// Quanto falta, em pontos, para o próximo marco do Olympia (múltiplos de 1000).
     func pontosParaProximoMarco(value: Double) -> Int {
         let pontos = olympiaPoints(forUMRM: value)
         let marco = ((pontos / 1000) + 1) * 1000
@@ -225,11 +193,8 @@ struct RankThresholds: Equatable {
     }
 }
 
-// MARK: - Motor
-
 enum RankEngine {
 
-    /// Coeficiente por faixa etária (modelo da aplicação, documentado no relatório).
     static func ageFactor(_ idade: Int) -> Double {
         switch idade {
         case ..<18: return 0.90
@@ -242,14 +207,12 @@ enum RankEngine {
         }
     }
 
-    /// Factor de escala por peso corporal: (peso / pesoDeReferência)^expoente.
     static func weightFactor(pesoKg: Double, sexo: Sex, exp: Double) -> Double {
         let ref = sexo == .masculino ? StandardsData.maleReferenceWeight : StandardsData.femaleReferenceWeight
         guard pesoKg > 0, ref > 0 else { return 1 }
         return pow(pesoKg / ref, exp)
     }
 
-    /// Limites de início dos oito ranks (Bronze...Olympia), ajustados ao peso e à idade.
     static func rankBoundaries(entry: StandardEntry, sexo: Sex, pesoKg: Double, idade: Int) -> [Double]? {
         let published = sexo == .masculino ? entry.male : entry.female
         let base = published.contains(where: { $0 > 0 }) ? published : entry.male
@@ -261,14 +224,10 @@ enum RankEngine {
         return raw.map { ((($0 * factor) + acrescimo) * 10).rounded() / 10 }
     }
 
-    /// Carga total levantada: no peso corporal conta o peso do utilizador
-    /// vezes a fracção do movimento, mais o peso adicional (0 se não houver).
     static func cargaTotal(pesoAdicional: Double, pesoCorporal: Double, fracao: Double) -> Double {
         max(0, pesoAdicional) + max(0, pesoCorporal) * max(0, fracao)
     }
 
-    /// Escada de 22 níveis: três divisões em cada um dos sete primeiros ranks
-    /// e o Olympia como nível único (aberto, por pontos).
     static func thresholds(entry: StandardEntry, sexo: Sex, pesoKg: Double, idade: Int) -> RankThresholds {
         guard let bounds = rankBoundaries(entry: entry, sexo: sexo, pesoKg: pesoKg, idade: idade),
               bounds.count == 8 else {
@@ -283,13 +242,10 @@ enum RankEngine {
                 cuts.append(((lo + passo * Double(divisao)) * 10).rounded() / 10)
             }
         }
-        cuts.append(bounds[7])          // entrada no Olympia (limiar de Elite)
+        cuts.append(bounds[7])
         return RankThresholds(cuts: cuts)
     }
 
-    /// 1RM estimado por Epley: peso × (1 + reps/30).
-    /// Repartição dos jogadores por nível, ao estilo do Rocket League (doubles):
-    /// percentagem de utilizadores que estão NESTE nível ou acima.
     static let distribuicao: [Double] = [
         100.000, 97.722, 95.881,
         93.035, 88.748, 82.850,
@@ -323,14 +279,11 @@ enum RankEngine {
         return (value * 10).rounded() / 10
     }
 
-    /// Média de pontuações (0...21 nos níveis normais; sem tecto a partir do Olympia).
     static func averageScore(_ scores: [Double]) -> Double? {
         guard !scores.isEmpty else { return nil }
         return scores.reduce(0, +) / Double(scores.count)
     }
 
-    /// Desconto aplicado aos limiares publicados, para os ranks subirem um pouco
-    /// em todos os exercícios. O rank geral continua a ser a média dos músculos.
     static let descontoRanks: Double = 0.9226
 
     static func position(forScore score: Double) -> RankPosition {
@@ -338,24 +291,20 @@ enum RankEngine {
         return RankPosition.from(index: Int(floor(max(0, score))))
     }
 
-    /// Progresso dentro do nível correspondente a uma pontuação agregada.
     static func progress(forScore score: Double) -> Double {
         if score >= 21 { return 0 }
         return max(0, min(1, score - floor(score)))
     }
 
-    /// Pontos agregados quando o resultado é Olympia (média do excesso sobre 21 × 1000).
     static func aggregatePoints(forScore score: Double) -> Int {
         guard score >= 21 else { return 0 }
         return Int(1000 + (score - 21) * 1000)
     }
 
-    /// Falta (em kg) para o próximo nível; nil no Olympia.
     static func kilosToNextLevel(value: Double, thresholds: RankThresholds) -> (next: RankPosition, falta: Double)? {
         thresholds.kilosToNext(value: value)
     }
 }
-
 
 enum ExerciciosEstimados {
     static let slugs: Set<String> = [
@@ -372,7 +321,6 @@ enum ExerciciosEstimados {
 
     static func contem(_ slug: String) -> Bool { slugs.contains(slug) }
 }
-
 
 enum PostoMundial {
     private static let tabelas: [String: (mundo: [(Double, Double)], pt: [(Double, Double)])] = [

@@ -44,7 +44,6 @@ enum Sessao {
         return sessao
     }
 
-    /// Marca o fim do descanso e publica a notificação que o acompanha.
     static func iniciarDescanso(_ sessao: SessaoGuardada, segundos: Int) -> SessaoGuardada {
         var nova = sessao
         nova.descansoFim = Date().addingTimeInterval(TimeInterval(segundos))

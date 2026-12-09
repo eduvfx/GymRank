@@ -1,9 +1,3 @@
-//
-//  RanksView.swift
-//  GymRank
-//
-//  Explicação da escada: 7 ranks com três divisões cada + Olympia com pontos infinitos.
-//
 
 import SwiftUI
 

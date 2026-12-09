@@ -1,9 +1,3 @@
-//
-//  Models.swift
-//  GymRank
-//
-//  Modelo persistente (SwiftData): perfil, exercícios do catálogo e séries registadas.
-//
 
 import Foundation
 import SwiftData
@@ -16,7 +10,7 @@ final class UserProfile {
     var alturaCm: Double
     var sexoRaw: String
     var criadoEm: Date
-    /// Descanso entre séries, configurável no perfil (segundos).
+
     var descansoSegundos: Int
 
     init(nome: String, idade: Int, pesoKg: Double, alturaCm: Double, sexo: Sex,
@@ -35,13 +29,12 @@ final class UserProfile {
         set { sexoRaw = newValue.rawValue }
     }
 
-    /// O perfil só conta como completo quando tem os dados que alimentam o rank.
     var isComplete: Bool { idade > 0 && pesoKg > 0 }
 }
 
 @Model
 final class Exercise {
-    /// Identificador do standard no pacote de dados (ex.: "bench-press"). Todo o catálogo tem rank.
+
     var standardID: String
     var nome: String
     var parteRaw: String
@@ -70,11 +63,11 @@ final class WorkoutSet {
     var reps: Int
     var series: Int
     var data: Date
-    /// 1RM estimado guardado no momento do registo (Epley).
+
     var umRM: Double
-    /// Pontuação de rank no momento do registo: mudar o perfil não reescreve o passado.
+
     var pontuacaoGuardada: Double?
-    /// Workout de onde veio o registo (vazio quando vem da calculadora).
+
     var rotinaUID: String = ""
 
     init(exercicioID: String, standardID: String?, pesoKg: Double, reps: Int, series: Int,
@@ -93,9 +86,6 @@ final class WorkoutSet {
 
     var volume: Double { pesoKg * Double(reps) * Double(series) }
 }
-
-
-// MARK: - Rotinas e treino em tempo real
 
 @Model
 final class Routine {
