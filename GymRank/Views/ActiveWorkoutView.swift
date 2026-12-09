@@ -502,13 +502,13 @@ struct WorkoutResumoView: View {
                         }
                         Text("\(lpGeral) LP")
                             .font(.system(size: 20, weight: .black))
-                            .foregroundStyle(posicaoGeral?.cor ?? Color.gymMuted)
+                            .foregroundStyle(posicaoGeral?.rank.color ?? Color.gymMuted)
                         Text("+\(ganhoGeral)")
                             .font(.system(size: 13, weight: .bold))
                             .foregroundStyle(Color.gymMuted)
                         Spacer()
                     }
-                    barra(valor: barraGlobal, cor: posicaoGeral?.cor ?? Color.gymAccent, altura: 10)
+                    barra(valor: barraGlobal, cor: posicaoGeral?.rank.color ?? Color.gymAccent, altura: 10)
 
                     ForEach(entradas) { entrada in
                         HStack(spacing: 12) {
@@ -520,12 +520,12 @@ struct WorkoutResumoView: View {
                                     RankBadge(position: entrada.posicao, compact: true)
                                     Text("\(lps[entrada.id] ?? 0) LP")
                                         .font(.system(size: 12, weight: .bold))
-                                        .foregroundStyle(entrada.posicao.cor)
+                                        .foregroundStyle(entrada.posicao.rank.color)
                                     Text("+\(entrada.ganho)")
                                         .font(.system(size: 11, weight: .semibold))
                                         .foregroundStyle(Color.gymMuted)
                                 }
-                                barra(valor: animar ? entrada.fraccao : 0, cor: entrada.posicao.cor, altura: 6)
+                                barra(valor: animar ? entrada.fraccao : 0, cor: entrada.posicao.rank.color, altura: 6)
                             }
                         }
                         .padding(12)
