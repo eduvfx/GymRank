@@ -93,7 +93,6 @@ struct RootView: View {
     private func barraSessao(_ activa: SessaoGuardada) -> some View {
         TimelineView(.periodic(from: .now, by: 1)) { contexto in
             let decorrido = max(0, Int(contexto.date.timeIntervalSince(activa.inicio)))
-            let restante = activa.descansoFim.map { max(0, Int($0.timeIntervalSince(contexto.date).rounded())) } ?? 0
             HStack(spacing: 10) {
                 Text(Textos.t("Sessão em curso", "Current session"))
                     .font(.system(size: 13, weight: .semibold))
@@ -101,11 +100,6 @@ struct RootView: View {
                 Text(String(format: "%02d:%02d", decorrido / 60, decorrido % 60))
                     .font(.system(size: 13, weight: .bold))
                     .foregroundStyle(Color.gymAccent)
-                if restante > 0 {
-                    Text("⏱ \(restante)s")
-                        .font(.system(size: 12, weight: .bold))
-                        .foregroundStyle(Color(hex: "F0B429"))
-                }
                 Spacer()
                 Button {
                     Sessao.limpar()

@@ -289,9 +289,10 @@ struct SerieLinha: View {
                 onConcluir()
             }
         } label: {
-            Image(systemName: serie.concluida ? "checkmark.circle.fill" : "circle")
-                .font(.system(size: 20))
-                .foregroundStyle(serie.concluida ? Color.green : Color.gymMuted)
+            Text(serie.concluida ? "✓" : "○")
+                .font(.system(size: serie.concluida ? 22 : 18, weight: .bold))
+                .foregroundStyle(serie.concluida ? Color.gymAccent : Color.gymMuted)
+                .frame(width: 34, height: 34)
         }
         .buttonStyle(.plain)
     }
