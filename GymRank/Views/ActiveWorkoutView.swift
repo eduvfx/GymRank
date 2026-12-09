@@ -28,6 +28,8 @@ struct ActiveWorkoutView: View {
     @StateObject private var descanso = RestTimer()
     @State private var mostrarCatalogo = false
     @State private var decorrido: Int = 0
+    @State private var resumoFinal: [EntradaResumoIOS]? = nil
+    @State private var aApagar: GrupoSeries? = nil
 
     init(sessao: TrainingSession) {
         self.sessao = sessao
@@ -77,6 +79,12 @@ struct ActiveWorkoutView: View {
                         .accessibilityIdentifier("acrescentarExercicio")
                 }
             }
+            .sheet(isPresented: Binding(get: { resumoFinal != nil }, set: { if !$0 { resumoFinal = nil } })) {
+                WorkoutResumoView(entradas: resumoFinal ?? []) {
+                    resumoFinal = nil
+                    dismiss()
+                }
+            }
             .sheet(isPresented: $mostrarCatalogo) {
                 CatalogoTreinoSheet(sessao: sessao, descanso: descansoPadrao)
             }
@@ -86,6 +94,19 @@ struct ActiveWorkoutView: View {
                     let restante = Int(fim.timeIntervalSinceNow.rounded())
                     if restante > 1 { descanso.iniciar(segundos: restante) }
                 }
+            }
+            .alert(Textos.t("Apagar exercício?", "Remove exercise?"), isPresented: Binding(
+                get: { aApagar != nil },
+                set: { if !$0 { aApagar = nil } }
+            )) {
+                Button(Textos.t("Voltar", "Back"), role: .cancel) { aApagar = nil }
+                Button(Textos.t("Apagar", "Delete"), role: .destructive) {
+                    if let grupo = aApagar { apagarExercicio(grupo.nome) }
+                    aApagar = nil
+                }
+            } message: {
+                Text(Textos.t("Sai deste treino e as séries dele são apagadas.",
+                              "It leaves this workout and its sets are deleted."))
             }
             .onReceive(Timer.publish(every: 1, on: .main, in: .common).autoconnect()) { _ in
                 decorrido = Int(Date.now.timeIntervalSince(sessao.inicio))
@@ -146,11 +167,11 @@ struct ActiveWorkoutView: View {
                             .font(.caption2).foregroundStyle(Color.gymMuted)
                     }
                     Button {
-                        apagarExercicio(grupo.nome)
+                        aApagar = grupo
                     } label: {
                         Image(systemName: "trash")
                             .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(Color.gymMuted)
+                            .foregroundStyle(Color(hex: "FF6B6B"))
                     }
                     .buttonStyle(.plain)
                 }
@@ -246,7 +267,35 @@ struct ActiveWorkoutView: View {
         sessao.fim = .now
         sessao.concluida = true
         try? context.save()
-        dismiss()
+        resumoFinal = calcularEntradas()
+    }
+
+    private func calcularEntradas() -> [EntradaResumoIOS] {
+        let guardado = perfis.first
+        var porExercicio: [String: Double] = [:]
+        for serie in series where serie.concluida {
+            guard let entry = StandardsData.porId(serie.standardID), let perfil = guardado else { continue }
+            let pontos = SnapshotRank.pontuacao(pesoKg: serie.pesoKg, reps: max(1, serie.reps),
+                                                entry: entry, perfil: perfil) ?? 0
+            porExercicio[serie.standardID] = max(porExercicio[serie.standardID] ?? 0, pontos)
+        }
+        return porExercicio.compactMap { (id, depois) -> EntradaResumoIOS? in
+            guard let entry = StandardsData.porId(id) else { return nil }
+            let antes = registosAnteriores(id).compactMap { $0.pontuacaoGuardada }.max() ?? 0
+            guard depois > antes else { return nil }
+            return EntradaResumoIOS(
+                id: id,
+                nome: entry.nome,
+                pontosAntes: antes,
+                pontosDepois: depois,
+                posicao: RankEngine.position(forScore: depois),
+            )
+        }.sorted { $0.ganho > $1.ganho }
+    }
+
+    private func registosAnteriores(_ id: String) -> [WorkoutSet] {
+        let tudo = (try? context.fetch(FetchDescriptor<WorkoutSet>())) ?? []
+        return tudo.filter { $0.standardID == id }
     }
 }
 
@@ -381,5 +430,103 @@ struct CatalogoTreinoSheet: View {
                                        numero: numero))
         }
         try? context.save()
+    }
+}
+
+
+
+struct EntradaResumoIOS: Identifiable {
+    let id: String
+    let nome: String
+    let pontosAntes: Double
+    let pontosDepois: Double
+    let posicao: RankPosition
+    var ganho: Int { max(0, Int(((pontosDepois - pontosAntes) * 100).rounded())) }
+    var fraccao: Double {
+        if posicao.isOlympia { return 1 }
+        let resto = pontosDepois - floor(pontosDepois)
+        return pontosDepois > pontosAntes ? resto : 0
+    }
+}
+
+struct WorkoutResumoView: View {
+    let entradas: [EntradaResumoIOS]
+    let onContinuar: () -> Void
+
+    @State private var animar = false
+
+    private var total: Int { entradas.reduce(0) { $0 + $1.ganho } }
+    private var barraGlobal: Double {
+        let resto = total % 100
+        return total > 0 ? Double(max(resto, 1)) / 100 : 0
+    }
+
+    var body: some View {
+        ZStack {
+            Color.gymBackground.ignoresSafeArea()
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text(Textos.t("Treino concluído", "Workout done"))
+                        .font(.system(size: 22, weight: .black))
+                        .foregroundStyle(.white)
+
+                    HStack(spacing: 12) {
+                        Text(total >= 100
+                             ? "+\(total / 100) ↑ · \(total) LP"
+                             : "+\(total) LP")
+                            .font(.system(size: 18, weight: .black))
+                            .foregroundStyle(Color(hex: "4ADE80"))
+                        Spacer()
+                    }
+                    barra(valor: barraGlobal, cor: Color.gymAccent, altura: 10)
+
+                    ForEach(entradas) { entrada in
+                        HStack(spacing: 12) {
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text(entrada.nome)
+                                    .font(.system(size: 15, weight: .semibold))
+                                    .foregroundStyle(.white)
+                                HStack(spacing: 8) {
+                                    RankBadge(position: entrada.posicao, compact: true)
+                                    Text("+\(entrada.ganho) LP")
+                                        .font(.system(size: 12, weight: .bold))
+                                        .foregroundStyle(entrada.posicao.cor)
+                                }
+                                barra(valor: animar ? entrada.fraccao : 0, cor: entrada.posicao.cor, altura: 6)
+                            }
+                        }
+                        .padding(12)
+                        .background(RoundedRectangle(cornerRadius: 14).fill(Color.gymCard))
+                    }
+
+                    Button(action: onContinuar) {
+                        Text(Textos.t("CONTINUAR", "CONTINUE"))
+                            .font(.system(size: 15, weight: .black))
+                            .tracking(1)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 16)
+                            .background(RoundedRectangle(cornerRadius: 26).fill(Color.gymAccent))
+                            .foregroundStyle(Color(hex: "0B0E14"))
+                    }
+                    .padding(.top, 8)
+                }
+                .padding(20)
+            }
+        }
+        .onAppear {
+            withAnimation(.easeOut(duration: 0.9)) { animar = true }
+        }
+    }
+
+    private func barra(valor: Double, cor: Color, altura: CGFloat) -> some View {
+        GeometryReader { geo in
+            ZStack(alignment: .leading) {
+                RoundedRectangle(cornerRadius: altura / 2).fill(Color(hex: "2A3345"))
+                RoundedRectangle(cornerRadius: altura / 2)
+                    .fill(cor)
+                    .frame(width: geo.size.width * min(max(valor, 0), 1))
+            }
+        }
+        .frame(height: altura)
     }
 }
