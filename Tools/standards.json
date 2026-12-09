@@ -10275,44 +10275,21 @@
   "musculo": "lats",
   "unidade": "kg",
   "limiares_homem": {
-   "beginner": 39.9,
-   "novice": 57.0,
-   "intermediate": 77.9,
-   "advanced": 101.6,
-   "elite": 127.3
+   "beginner": 44.2,
+   "novice": 63.1,
+   "intermediate": 86.3,
+   "advanced": 112.6,
+   "elite": 141.0
   },
   "limiares_mulher": {
-   "beginner": 21.8,
-   "novice": 32.3,
-   "intermediate": 44.6,
-   "advanced": 59.8,
-   "elite": 76.0
+   "beginner": 24.2,
+   "novice": 35.8,
+   "intermediate": 49.4,
+   "advanced": 66.3,
+   "elite": 84.2
   },
   "expoente_bw": 0.696,
-  "fonte": "estimado a partir de lat-pulldown (x0,95)",
+  "fonte": "liftoff: neutral grip vs lat pulldown, mesma carga 41x10 e 107x10 -> +1 nivel constante (x1,052)",
   "imagem": "repdb:lat-pulldown"
- },
- "iso-lateral-row": {
-  "nome": "Iso-Lateral Row",
-  "parte_corpo": "Back",
-  "musculo": "upper_back",
-  "unidade": "kg",
-  "limiares_homem": {
-   "beginner": 36.9,
-   "novice": 60.3,
-   "intermediate": 90.0,
-   "advanced": 126.9,
-   "elite": 167.4
-  },
-  "limiares_mulher": {
-   "beginner": 18.9,
-   "novice": 31.5,
-   "intermediate": 47.7,
-   "advanced": 67.5,
-   "elite": 90.0
-  },
-  "expoente_bw": 0.994,
-  "fonte": "estimado a partir de machine-row (x0,9)",
-  "imagem": "repdb:machine-row"
  }
 }
