@@ -14,6 +14,22 @@ struct ProfileView: View {
     @Query private var exercises: [Exercise]
     @Query private var sets: [WorkoutSet]
     @AppStorage("idioma") private var idioma = "pt"
+    @Environment(\.modelContext) private var contexto
+
+    @State private var recalculados = 0
+
+    private func recalcularTudo() {
+        var total = 0
+        for registo in sets {
+            guard let id = registo.standardID, let entry = StandardsData.porId(id) else { continue }
+            registo.pontuacaoGuardada = SnapshotRank.pontuacao(pesoKg: registo.pesoKg,
+                                                              reps: max(1, registo.reps),
+                                                              entry: entry, perfil: profile)
+            total += 1
+        }
+        try? contexto.save()
+        recalculados = total
+    }
 
     private func campo(_ titulo: String, _ valor: String) -> some View {
         VStack(alignment: .leading, spacing: 1) {
@@ -98,6 +114,20 @@ struct ProfileView: View {
                             .foregroundStyle(.white)
                     }
                     .accessibilityIdentifier("editarPerfil")
+
+                    Button {
+                        recalcularTudo()
+                    } label: {
+                        Text(recalculados > 0
+                             ? Textos.t("Recalculadas \(recalculados) séries", "Recalculated \(recalculados) sets")
+                             : Textos.t("Recalcular pontuações", "Recalculate scores"))
+                            .font(.system(size: 14, weight: .bold))
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 12)
+                            .background(RoundedRectangle(cornerRadius: 13).fill(Color.gymAccent.opacity(0.18)))
+                            .foregroundStyle(Color.gymAccent)
+                    }
+                    .accessibilityIdentifier("recalcularPontuacoes")
 
                     GymCard {
                         VStack(alignment: .leading, spacing: 8) {
