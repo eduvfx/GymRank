@@ -66,7 +66,11 @@ struct ActiveWorkoutView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Fechar") { fechar() }
+                    Button { fechar() } label: {
+                        Image(systemName: "chevron.down")
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundStyle(.white)
+                    }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { mostrarCatalogo = true } label: { Image(systemName: "plus.circle") }
@@ -108,9 +112,9 @@ struct ActiveWorkoutView: View {
         GymCard {
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    Text(SessionEngine.formato(decorrido))
+                    Text(descanso.ativo ? SessionEngine.formato(descanso.restante) : SessionEngine.formato(decorrido))
                         .font(.system(size: 22, weight: .heavy, design: .rounded))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(descanso.ativo ? Color.gymAccent : .white)
                     Spacer()
                     Text("\(feitas)/\(series.count) " + Textos.t("séries", "sets"))
                         .font(.caption).foregroundStyle(Color.gymMuted)
@@ -241,6 +245,10 @@ struct SerieLinha: View {
             Spacer()
             botaoConcluir
         }
+        .padding(.vertical, 3)
+        .padding(.horizontal, 4)
+        .background(RoundedRectangle(cornerRadius: 9)
+            .fill(serie.concluida ? Color.green.opacity(0.16) : Color.clear))
     }
 
     private var numero: some View {
@@ -259,6 +267,7 @@ struct SerieLinha: View {
             .frame(width: 58)
             .background(RoundedRectangle(cornerRadius: 7).fill(Color.white.opacity(0.07)))
             .foregroundStyle(.white)
+            .tint(.white)
     }
 
     private var campoReps: some View {
