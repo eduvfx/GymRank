@@ -319,8 +319,12 @@ struct RoutineEditorView: View {
                                 Text("＋ " + Textos.t("ADICIONAR SÉRIE", "ADD SET"))
                                     .font(.system(size: 12, weight: .bold))
                                     .foregroundStyle(Color.gymAccent)
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 10)
+                                    .background(RoundedRectangle(cornerRadius: 10).fill(Color.gymCard))
                             }
                             .buttonStyle(.plain)
+                            .padding(.top, 10)
 
                             HStack(spacing: 14) {
                                 Spacer()

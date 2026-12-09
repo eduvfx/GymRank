@@ -88,6 +88,15 @@ struct RootView: View {
             mudou = true
         }
 
+        for exercise in exercises {
+            guard let entry = StandardsData.porId(exercise.standardID) else { continue }
+            if exercise.parte != entry.parte || exercise.nome != entry.nome {
+                exercise.parte = entry.parte
+                exercise.nome = entry.nome
+                mudou = true
+            }
+        }
+
         if mudou { try? context.save() }
     }
     @ViewBuilder
