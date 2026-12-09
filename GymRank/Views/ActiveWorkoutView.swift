@@ -145,6 +145,14 @@ struct ActiveWorkoutView: View {
                         Text("1RM \(String(format: "%.0f", melhor)) kg")
                             .font(.caption2).foregroundStyle(Color.gymMuted)
                     }
+                    Button {
+                        apagarExercicio(grupo.nome)
+                    } label: {
+                        Image(systemName: "trash")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(Color.gymMuted)
+                    }
+                    .buttonStyle(.plain)
                 }
                 ForEach(grupo.series) { serie in
                     SerieLinha(serie: serie) {
@@ -156,6 +164,13 @@ struct ActiveWorkoutView: View {
                 }
             }
         }
+    }
+
+    private func apagarExercicio(_ nome: String) {
+        for serie in series where serie.exercicioNome == nome {
+            context.delete(serie)
+        }
+        try? context.save()
     }
 
     private func melhor1RM(_ grupo: GrupoSeries) -> Double? {
