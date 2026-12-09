@@ -10091,21 +10091,21 @@
   "musculo": "upper_chest",
   "unidade": "kg",
   "limiares_homem": {
-   "beginner": 38,
-   "novice": 54,
-   "intermediate": 76,
-   "advanced": 100,
-   "elite": 128
+   "beginner": 29.2,
+   "novice": 48.2,
+   "intermediate": 74.0,
+   "advanced": 104.1,
+   "elite": 138.5
   },
   "limiares_mulher": {
-   "beginner": 16,
-   "novice": 26,
-   "intermediate": 40,
-   "advanced": 56,
-   "elite": 76
+   "beginner": 9.5,
+   "novice": 18.9,
+   "intermediate": 31.8,
+   "advanced": 49.0,
+   "elite": 67.9
   },
   "expoente_bw": 0.235,
-  "fonte": "estimado a partir do incline dumbbell press (strengthlevel); foto do site incline hammer press",
+  "fonte": "liftoff: incline iso vs chest press, -2 niveis a 34x10 e -5 (saturado no olympia) a 100x7 -> x0,86",
   "imagem": ""
  },
  "single-leg-extension": {
