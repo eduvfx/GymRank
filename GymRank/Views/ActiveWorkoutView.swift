@@ -169,10 +169,6 @@ struct ActiveWorkoutView: View {
                         Text(grupo.parte.nome).font(.caption2).foregroundStyle(Color.gymMuted)
                     }
                     Spacer()
-                    if let melhor = melhor1RM(grupo) {
-                        Text("1RM \(String(format: "%.0f", melhor)) kg")
-                            .font(.caption2).foregroundStyle(Color.gymMuted)
-                    }
                     Button {
                         aApagar = grupo
                     } label: {
@@ -334,7 +330,6 @@ struct SerieLinha: View {
             numero
             campoPeso
             campoReps
-            valor1RM
             Spacer()
             botaoConcluir
         }
@@ -374,7 +369,7 @@ struct SerieLinha: View {
             .foregroundStyle(.white)
     }
 
-    private var valor1RM: some View {
+    private var valorRemovido: some View {
         Text(serie.umRM > 0 ? String(format: "%.0f", serie.umRM) : "—")
             .font(.caption2)
             .foregroundStyle(Color.gymMuted)
@@ -393,7 +388,7 @@ struct SerieLinha: View {
         } label: {
             Text(serie.concluida ? "✓" : "○")
                 .font(.system(size: serie.concluida ? 22 : 18, weight: .bold))
-                .foregroundStyle(serie.concluida ? Color.gymAccent : Color.gymMuted)
+                .foregroundStyle(serie.concluida ? Color.green : Color.gymMuted)
                 .frame(width: 34, height: 34)
         }
         .buttonStyle(.plain)

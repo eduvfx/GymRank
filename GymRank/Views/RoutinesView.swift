@@ -627,7 +627,7 @@ struct CampoNumerico: UIViewRepresentable {
         campo.textAlignment = .center
         campo.keyboardType = .decimalPad
         campo.textColor = .white
-        campo.font = .systemFont(ofSize: 13)
+        campo.font = .systemFont(ofSize: 15)
         campo.backgroundColor = UIColor(Color(hex: "0F1420"))
         campo.layer.cornerRadius = 8
         campo.layer.borderWidth = 1
@@ -652,7 +652,14 @@ struct CampoNumerico: UIViewRepresentable {
         init(_ pai: CampoNumerico) { self.pai = pai }
 
         @objc func mudou(_ campo: UITextField) {
-            pai.mudar(campo.text ?? "")
+            let bruto = campo.text ?? ""
+            if bruto.contains(",") {
+                let limpo = bruto.replacingOccurrences(of: ",", with: ".")
+                campo.text = limpo
+                pai.mudar(limpo)
+                return
+            }
+            pai.mudar(bruto)
         }
 
 

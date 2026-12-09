@@ -416,7 +416,7 @@ struct CalculadoraRankView: View {
                 .font(.caption2)
                 .foregroundStyle(Color.gymMuted)
         }
-        Text(Textos.t("1RM = peso × (1 + repetições/30).", "1RM = weight × (1 + reps/30)."))
+        Text(Textos.t("O rank tem em conta o peso e as repetições.", "Rank takes weight and reps into account."))
             .font(.caption2)
             .foregroundStyle(Color.gymMuted)
     }
@@ -463,7 +463,7 @@ struct CalculadoraRankView: View {
         let standardID = exercicio.standardID
         let existentes = registos.filter { $0.standardID == standardID }
         if let melhor = existentes.map({ $0.umRM }).max(), melhor >= umRM - 0.05 {
-            mensagem = String(format: "Já tens um registo igual ou melhor (%.1f kg de 1RM). Não substituí nada.", melhor)
+            mensagem = Textos.t("Já tens um registo igual ou melhor. Não substituí nada.", "You already have an equal or better record. Nothing was replaced.")
             return
         }
         context.insert(WorkoutSet(exercicioID: standardID,

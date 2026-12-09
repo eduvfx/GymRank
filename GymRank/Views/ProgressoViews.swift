@@ -305,7 +305,7 @@ struct StreakChip: View {
 struct GraficoEvolucao: View {
     let pontos: [EvolucaoDia]
 
-    @State private var periodo = "1M"
+    @AppStorage("trendPeriodo") private var periodo = "1M"
     @State private var escolhido: EvolucaoDia?
 
     private let opcoes: [(String, String, TimeInterval)] = [

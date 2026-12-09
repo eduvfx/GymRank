@@ -164,7 +164,7 @@ struct ExerciseDetailView: View {
     @ViewBuilder
     private var detalhe: some View {
         if let meu {
-            if !linha1RM(meu).isEmpty {
+            if false {
                 Text(linha1RM(meu))
                     .font(.caption)
                     .foregroundStyle(Color.gymMuted)

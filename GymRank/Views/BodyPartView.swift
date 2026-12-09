@@ -154,7 +154,7 @@ struct BodyPartView: View {
         var base = "\(peso) kg × \(serie.reps) reps"
         guard let posicao else { return base }
         let umRM = String(format: "%.1f", posicao.bestUMRM)
-        return "\(base) · 1RM \(umRM) kg"
+        return base
     }
 
     static let formatter: DateFormatter = {
