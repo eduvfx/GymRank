@@ -261,7 +261,7 @@ struct RoutineEditorView: View {
                             HStack(spacing: 6) {
                                 Text(Textos.t("SÉRIE", "SET"))
                                     .frame(width: 34, alignment: .leading)
-                                Text(Textos.t("ANTERIOR", "PREV")).frame(width: 62, alignment: .leading)
+                                Text(Textos.t("ANTERIOR", "PREV")).frame(width: 62, alignment: .center)
                                 Text("KG").frame(maxWidth: .infinity, alignment: .leading)
                                 Text("REPS").frame(maxWidth: .infinity, alignment: .leading)
                                 Spacer().frame(width: 28)

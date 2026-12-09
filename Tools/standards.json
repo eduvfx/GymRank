@@ -10268,5 +10268,28 @@
   "expoente_bw": 0.211,
   "fonte": "estimado a partir de sled-press-calf-raise (x0,95)",
   "imagem": "repdb:leg-press-calf-raise"
+ },
+ "neutral-grip-lat-pulldown": {
+  "nome": "Neutral Grip Lat Pulldown",
+  "parte_corpo": "Back",
+  "musculo": "lats",
+  "unidade": "kg",
+  "limiares_homem": {
+   "beginner": 39.9,
+   "novice": 57.0,
+   "intermediate": 77.9,
+   "advanced": 101.6,
+   "elite": 127.3
+  },
+  "limiares_mulher": {
+   "beginner": 21.8,
+   "novice": 32.3,
+   "intermediate": 44.6,
+   "advanced": 59.8,
+   "elite": 76.0
+  },
+  "expoente_bw": 0.696,
+  "fonte": "estimado a partir de lat-pulldown (x0,95)",
+  "imagem": "repdb:lat-pulldown"
  }
 }
