@@ -31,6 +31,7 @@ struct ActiveWorkoutView: View {
     @State private var resumoFinal: [EntradaResumoIOS]? = nil
     @State private var aApagar: GrupoSeries? = nil
     @State private var posicaoGeral: RankPosition? = nil
+    @State private var ganhoGeralFinal = 0
 
     init(sessao: TrainingSession) {
         self.sessao = sessao
@@ -39,6 +40,7 @@ struct ActiveWorkoutView: View {
                         sort: [SortDescriptor(\SerieSessao.ordem)])
     }
 
+    private var perfilAtual: UserProfile? { perfis.first }
     private var descansoPadrao: Int { perfis.first?.descansoSegundos ?? 90 }
     private var concluidas: [Bool] { series.map { $0.concluida } }
     private var progresso: Double { SessionEngine.progresso(concluidas) }
@@ -81,7 +83,7 @@ struct ActiveWorkoutView: View {
                 }
             }
             .sheet(isPresented: Binding(get: { resumoFinal != nil }, set: { if !$0 { resumoFinal = nil } })) {
-                WorkoutResumoView(entradas: resumoFinal ?? [], posicaoGeral: posicaoGeral) {
+                WorkoutResumoView(entradas: resumoFinal ?? [], posicaoGeral: posicaoGeral, ganhoGeral: ganhoGeralFinal) {
                     resumoFinal = nil
                     dismiss()
                 }
@@ -249,6 +251,11 @@ struct ActiveWorkoutView: View {
     private func submeter() {
         descanso.parar()
         Sessao.limpar()
+        let antesGeral = perfilAtual.flatMap { perfil in
+            RankSummary.compute(profile: perfil,
+                                sets: (try? context.fetch(FetchDescriptor<WorkoutSet>())) ?? [],
+                                exercises: (try? context.fetch(FetchDescriptor<Exercise>())) ?? []).overall
+        }
         for serie in series where serie.concluida {
             context.insert(WorkoutSet(exercicioID: serie.standardID,
                                       standardID: serie.standardID,
@@ -269,10 +276,14 @@ struct ActiveWorkoutView: View {
         sessao.concluida = true
         try? context.save()
         resumoFinal = calcularEntradas()
-        if let perfil = perfis.first {
+        if let perfil = perfilAtual {
             let todos = (try? context.fetch(FetchDescriptor<WorkoutSet>())) ?? []
             let catalogo = (try? context.fetch(FetchDescriptor<Exercise>())) ?? []
-            posicaoGeral = RankSummary.compute(profile: perfil, sets: todos, exercises: catalogo).overallPosition
+            let sumario = RankSummary.compute(profile: perfil, sets: todos, exercises: catalogo)
+            posicaoGeral = sumario.overallPosition
+            if let depois = sumario.overall, let antes = antesGeral {
+                ganhoGeralFinal = max(0, Int(((depois - antes) * 100).rounded()))
+            }
         }
     }
 
@@ -458,6 +469,7 @@ struct EntradaResumoIOS: Identifiable {
 struct WorkoutResumoView: View {
     let entradas: [EntradaResumoIOS]
     let posicaoGeral: RankPosition?
+    let ganhoGeral: Int
     let onContinuar: () -> Void
 
     @State private var animar = false
@@ -478,9 +490,10 @@ struct WorkoutResumoView: View {
                         .foregroundStyle(.white)
 
                     HStack(spacing: 12) {
-                        Text(total >= 100
-                             ? "+\(total / 100) ↑ · \(total) LP"
-                             : "+\(total) LP")
+                        if let posicao = posicaoGeral {
+                            RankBadge(position: posicao, compact: false)
+                        }
+                        Text("+\(ganhoGeral) LP")
                             .font(.system(size: 18, weight: .black))
                             .foregroundStyle(posicaoGeral?.cor ?? Color.gymMuted)
                         Spacer()
