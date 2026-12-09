@@ -360,7 +360,7 @@ struct SerieLinha: View {
             .frame(width: 58)
             .background(RoundedRectangle(cornerRadius: 7).fill(Color.white.opacity(0.07)))
             .foregroundStyle(.white)
-            .tint(.white)
+            .tint(Color.gymAccent)
     }
 
     private var campoReps: some View {
