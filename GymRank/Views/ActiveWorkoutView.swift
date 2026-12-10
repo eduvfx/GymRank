@@ -527,7 +527,7 @@ struct WorkoutResumoView: View {
             }
         }
         .onAppear {
-            withAnimation(.easeOut(duration: 0.9)) { animar = true }
+            withAnimation(.easeOut(duration: 1.5)) { animar = true }
         }
     }
 

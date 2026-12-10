@@ -54,7 +54,7 @@ struct RoutinesView: View {
                         .buttonStyle(.plain)
                     }
 
-                    ForEach(rotinas) { rotina in
+                    ForEach(rotinas.sorted { $0.nome.localizedCaseInsensitiveCompare($1.nome) == .orderedAscending }) { rotina in
                         HStack(spacing: 6) {
                             NavigationLink {
                                 RoutineDetailView(rotina: rotina)
