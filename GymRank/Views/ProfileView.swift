@@ -117,7 +117,7 @@ struct ProfileView: View {
                         }
                     }
 
-                    Text(Textos.t("Ilustrações: RepDB (repdb.dev) · Ranks: Strength Level (2026) · 1RM: Epley", "Illustrations: RepDB (repdb.dev) · Ranks: Strength Level (2026) · 1RM: Epley"))
+                    Text(Textos.t("Ilustrações: RepDB (repdb.dev) · Ranks: Strength Level (2026)", "Illustrations: RepDB (repdb.dev) · Ranks: Strength Level (2026)"))
                         .font(.system(size: 9))
                         .foregroundStyle(Color.gymMuted.opacity(0.75))
                         .frame(maxWidth: .infinity, alignment: .center)

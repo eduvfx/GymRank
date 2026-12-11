@@ -156,11 +156,6 @@ struct ExerciseDetailView: View {
     @ViewBuilder
     private var detalhe: some View {
         if let meu {
-            if false {
-                Text(linha1RM(meu))
-                    .font(.caption)
-                    .foregroundStyle(Color.gymMuted)
-            }
             VStack(spacing: 2) {
                 if meu.position.isOlympia, PostoMundial.tem(chave),
                    let posto = PostoMundial.posto(exercicio: chave, umRM: meu.bestUMRM, pesoKg: profile.pesoKg) {

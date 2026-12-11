@@ -60,7 +60,7 @@ struct RanksView: View {
                                 .font(.caption2).foregroundStyle(Color.gymMuted)
                             Text(Textos.t("Catálogo: ", "Catalogue: ") + "\(StandardsData.all.count) " + Textos.t("exercícios com limiares de força publicados (Strength Level, 2026).", "exercises with published strength standards (Strength Level, 2026)."))
                                 .font(.caption2).foregroundStyle(Color.gymMuted)
-                            Text(Textos.t("1RM estimado pela fórmula de Epley.", "1RM estimated with the Epley formula."))
+                            Text(Textos.t("O rank tem em conta o peso e as repetições.", "Rank takes weight and reps into account."))
                                 .font(.caption2).foregroundStyle(Color.gymMuted)
                         }
                     }

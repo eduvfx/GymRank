@@ -32,7 +32,7 @@ struct ProgressTabView: View {
                 VStack(alignment: .leading, spacing: 14) {
                     GymCard {
                         VStack(alignment: .leading, spacing: 10) {
-                            SectionTitle(text: "1RM estimado por exercício")
+                            SectionTitle(text: Textos.t("Evolução por exercício", "Progress by exercise"))
                             if comDados.isEmpty {
                                 Text(Textos.t("Sem registos ainda. Regista um treino para veres a evolução.", "No records yet. Log a workout to see the trend."))
                                     .font(.caption).foregroundStyle(Color.gymMuted)

@@ -46,8 +46,6 @@ struct HistoryView: View {
                                 Text("\(String(format: "%.1f", item.pesoKg)) kg × \(item.reps) × \(item.series) · "
                                      + item.data.formatted(date: .abbreviated, time: .omitted))
                                     .font(.caption2).foregroundStyle(Color.gymMuted)
-                                Text("1RM \(String(format: "%.1f", item.umRM)) kg")
-                                    .font(.caption2).foregroundStyle(Color.gymMuted)
                             }
                             Spacer()
                             if let p = posicao(de: item) { RankBadge(position: p, compact: true) }
